@@ -188,11 +188,13 @@ palette and lights, all sounds and music, and the UI theme.
 
 **Done when.**
 
-- [ ] No placeholder art or sound remains (a check lists none).
-- [ ] `CREDITS.md` lists every pack and license.
-- [ ] Screenshots at 06:00, 12:00, 18:30 and during the flood are
-  attached to the milestone's last PR.
-- [ ] `npx flagstone validate` passes.
+- [x] No placeholder art or sound remains (a check lists none:
+  `tests/art.test.ts`, `tests/sound.test.ts`).
+- [x] `CREDITS.md` lists every file and its source (all made in code;
+  no pack is used).
+- [x] Screenshots at 06:00, 12:00, 18:30 and during the flood are
+  attached to the milestone's last PR (`captures/m5.ts`).
+- [x] `npx flagstone validate` passes.
 
 **Playtest.** One loop with sound on: is the bell heard everywhere in
 town, and does the flood feel urgent without being loud?

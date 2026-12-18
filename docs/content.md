@@ -14,7 +14,7 @@ and evidence are flags.
 
 | Id | Name | Size (tiles) | Floors | Contents | Milestone |
 |----|------|--------------|--------|----------|-----------|
-| `calder` (M1 part) | Calder: High Street and mill | 128 x 96 map, M1 paints the western half (about 64 x 96) | 0, 1, 2 | Drowsy Heron (hall, bed rooms on floor 1, 20 bed marks), the square with the well, market stalls and the Tide Tower (base, ringing chamber on floor 1, belfry on floor 2), Marrow Clockworks, the Guild Hall with Pryce's office, the Post Office, Corrin Mill (floor, yard, sluice wheel, millrace grate), the Crooked Pike (bar, back room), the first stretch of Low Lane. Map property lighting outdoor; music none (the `loop` module plays music). Tileset tags: `water` for river tiles. | M1 |
+| `calder` (M1 part) | Calder: High Street and mill | 128 x 96 map, M1 paints the western half (about 64 x 96) | 0, 1, 2 | Drowsy Heron (hall, bed rooms on floor 1, 20 bed marks), the square with the well, market stalls and the Tide Tower (base, ringing chamber on floor 1, belfry on floor 2), Marrow Clockworks, the Guild Hall with Pryce's office, the Post Office, Corrin Mill (floor, yard, sluice wheel, millrace grate), the Crooked Pike (bar, back room), the first stretch of Low Lane. Map property lighting outdoor; music none (the `loop` module plays music). Tilesets `town` and `calder` (`art-scripts/town.mjs`); tags `water` on the river, still water and flood tiles, `flood` on the flood water. | M1 |
 | `calder` (full) | Calder | 128 x 96 | 0, 1, 2 | Adds Low Town (Low Lane, Tully House and window, Hollis yard), the Chapel of Still Water (nave, yard, steps, loft on floor 1), the Pike's window seat, the Old Bridge, the Ferry Landing and Gideon's hut, the Weir Road with the milestone and the warden's lodge, the weir and spillway (north edge), the Rookery path, hill gate and Rookery Hill (east edge). Flood area: every Low Town tile below the "flood line", listed as three wave regions (`flood_1`, `flood_2`, `flood_3`) by placed `calder_flood` areas. | M2 (Low Town, bridge, ferry, weir), M3 (chapel, hill) |
 | `calder_mere` | Calder Mere | 64 x 64 | 0 | Rookery Hill as an island above a still lake (water tiles, blocking), the hill bench, seven memorial stones along the shore, a small path ring. Fixed pale morning ambient. Spawn at the bench. | M4 |
 
@@ -321,7 +321,7 @@ witness name, loop), `today` (world today flags), `warned`,
 | `crowd_murmur` | ambient | yes | Square, 08:00-17:00 | M5 |
 | `door` | effects | yes | Door pairs | M5 |
 | `page_turn` | effects | no | Journal open | M5 |
-| `music_dawn`, `music_morning`, `music_afternoon`, `music_dusk`, `music_flood` | music | no | Phase music (`loop` client) | M5 (placeholders from M1) |
+| `music_dawn`, `music_morning`, `music_afternoon`, `music_dusk`, `music_flood` | music | no | Phase music (`loop` client) | M5 |
 | `music_ending`, `music_mere` | music | no | Ending scene, `calder_mere` map music | M5 |
 
 ### Lights (lighting module)

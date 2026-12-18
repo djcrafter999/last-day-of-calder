@@ -107,7 +107,8 @@ north animations (`walk_south`, `idle_north`, ...), and one row becomes
 `idle` (frame 0) and `walk` (the row). A character sprite needs `idle` and
 `walk`. Items share a sheet and pick a frame with `"animation"`.
 
-The template's placeholder art is in `content/tilesets/placeholder-tileset.png`
+This game draws its art in code (`art-scripts/`, see docs/art-sources.md); the
+template's placeholder art was in `content/tilesets/placeholder-tileset.png`
 (12 tiles: grass, dirt, sand, floor, wall, water, tree, door, stairs up,
 stairs down, portal, roof) and `content/sprites/placeholder-*.png`.
 

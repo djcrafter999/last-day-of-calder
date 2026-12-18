@@ -488,12 +488,31 @@ journal (J) with three tabs (Memories, Today, The Town; T turns the page), and t
 panel. The quest tracker (top right) and quest log (L) are the quests
 module's own.
 
+The UI theme (`modules/loop/theme.ts`, art-and-audio.md "UI feel") is a
+stylesheet the loop client adds: every window is cream paper with a
+brass border and serif type, the dialogue window is wide with large type
+and the speaker's name in red capitals, and the chat is paper tabs over a
+dark ink wash. The board stays chalk on slate. Sorrow headings carry
+their sign (`icons.ts`), memories show whether they were heard or
+witnessed, and the clock is a brass face with hour marks and the red
+flood mark. A test checks the text contrast (WCAG AA) of each panel.
+
 ### Sound of the day
 
 Per-hour music and the bell (R39) are cues the `loop` module plays
 through the audio module: the client part switches a named music loop at
-each phase (dawn 06-09, morning 09-13, afternoon 13-17, dusk 17-20,
-flood), and the server plays the hour bell or clunk from the tower.
+each phase (dawn 06-09, morning 09-13, afternoon 13-17, dusk 17 to the
+flood, flood; `musicFor` in `shared.ts`), only on `calder`, and stops it
+when the ending's `music_ending` plays. `calder_mere` has map music
+`music_mere`. The server plays the hour bell (heard everywhere) or the
+clunk (positional, range 40) from the tower.
+
+Ambience is placed in `AMBIENT` (`shared.ts`): the river along its
+course and the millrace, the mill wheel, and the market crowd in the
+square from 08:00 to 17:00. The client plays each clip again as it ends,
+positioned at the source's tile nearest the player, while the player is
+within 14 tiles on floor 0. Opening the journal turns a page. All sounds
+and music are synthesized (`sound-scripts/`).
 
 ## Progression and economy
 
