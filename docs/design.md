@@ -282,7 +282,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   click per secret.
 - **R37.** A character with no `first_bell` state gets it from Tamsin at
   first talk, at any hour. Tamsin's opening line names the hour, how
-  many sorrows are mended and how many secrets are on the board.
+  many sorrows are mended and how many secrets are on the board. (The
+  engine's dialogue text takes only `{player}` and `{speaker}`, so the
+  counts come as Tamsin's line in chat, from the `news` action, right
+  under her dialogue; until the first memory it also names the next
+  overheard secret still ahead today.)
 - **R38.** The HUD shows the game time as a clock face with the hour,
   the loop number and the flood hour. At 19:00 the warning chime plays;
   from 19:50 the screen edges darken.

@@ -174,7 +174,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     for (const quest of loopQuests()) if (['active', 'ready'].includes(quests.state(entity, quest))) quests.abandon(entity, quest);
     const bed = bedFor(name);
     if (bed !== undefined && instance.mapId === config.map) instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
+    const woke = flags.get(entity, 'loop.last') !== 0;
     flags.set(entity, 'loop.last', loopNumber);
+    if (woke) quests.progress(entity, 'custom', 'woke_again');
   };
 
   /** The reset list (R4), in order. */
@@ -315,6 +317,30 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     hear(s.player, str(s, 'secret'));
   });
   dialogue.action('open_board', (s) => openBoard(s.player));
+
+  // Tamsin's news (R37): the hour, how many sorrows are mended, how many secrets are pinned, and while the
+  // first_bell asks for a memory, the next overheard secret still ahead today (the tracker's suggestion).
+  const FIRST_BELL = `${NS}:first_bell`;
+  const nextSecret = (m: number): string | undefined => {
+    let best: { at: number; text: string } | undefined;
+    for (const [id, s] of ctx.content('calder_secret')) {
+      const win = windowOf(id);
+      if (s.kind !== 'over' || win === undefined || s.sorrow === 'rhymes') continue;
+      const at = minutesOf(win.from);
+      if (minutesOf(win.to) > m && (best === undefined || at < best.at)) best = { at, text: `${s.board} (${(win.place ?? '').replace(/_/g, ' ')}, from ${win.from})` };
+    }
+    return best?.text;
+  };
+  dialogue.action('news', (s) => {
+    const name = s.speaker === null ? '' : (s.instance.entities.get(s.speaker, Name)?.name ?? '');
+    const pinned = Object.keys(w.board).length;
+    const m = minutes();
+    let text = `${name}: "It's ${clockOf(m)} by the tower. ${w.mended.length} of seven troubles mended, folk say, and ${pinned} ${pinned === 1 ? 'note' : 'notes'} on the board."`;
+    const stage = quests.objectives(s.player, FIRST_BELL)[0];
+    const lead = nextSecret(m);
+    if ((stage?.text === 'Read the board' || stage?.text === 'Remember something') && lead !== undefined) text += ` Something to listen for: ${lead}`;
+    chat.system(text, [s.player]);
+  });
   ctx.onPlayerArrive((_instance, entity) => sendJournal(entity));
 
   // Talkable objects (the Wakers' Board; the gear bench and the belfry bell in M3).
@@ -363,6 +389,14 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     for (const key of [...listening.keys()]) if (!seen.has(key)) listening.delete(key);
   };
 
+  // first_bell stage 3: stand in the square after seven, before the flood.
+  const watchDusk = (instance: MapInstance) => {
+    const square = schedule.place('square');
+    if (square === undefined) return;
+    for (const e of instance.index.inArea(square.floor, square.x - 6, square.y - 4, square.x + 6, square.y + 8))
+      if (instance.entities.has(e, PlayerControlled)) quests.progress(e, 'custom', 'dusk_watched');
+  };
+
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
@@ -398,6 +432,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const phase = phaseAt(m);
       if (phase === 'flood') flood(instance, m);
       listen(instance, m);
+      if (phase === 'day' && m >= 19 * 60) watchDusk(instance);
       if (phase !== lastPhase) {
         lastPhase = phase;
         broadcast();
