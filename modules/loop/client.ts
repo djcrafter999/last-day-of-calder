@@ -48,6 +48,7 @@ const where = (m: MemoryLine) => `${m.place.replace(/_/g, ' ')}, ${m.from}-${m.t
 
 // On the login page (before any module starts): a "How to play" link that opens the guide.
 if (typeof document !== 'undefined' && document.getElementById('calder-guide-link') === null) {
+  document.title = 'The Last Day of Calder'; // the login screen's heading and the tab
   const overlay = el('div', 'position:fixed;inset:0;background:rgba(20,18,14,0.6);display:none;z-index:30;align-items:center;justify-content:center;');
   const card = el('div', `${PAPER}padding:14px 18px;width:min(560px,90vw);max-height:80vh;overflow-y:auto;font-size:14px;line-height:1.4;position:relative;`);
   const close = el('button', 'position:absolute;top:8px;right:10px;font-family:Georgia,serif;cursor:pointer;', 'Close');
