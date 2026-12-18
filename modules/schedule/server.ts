@@ -4,7 +4,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { type MapInstance, Movement, Position, findPath } from '@flagstone-engine/sim';
+import { type MapInstance, MoveBlockedEvent, Movement, Position, findPath } from '@flagstone-engine/sim';
 import { type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
 
 const minutesOf = (text: string) => {
@@ -158,6 +158,12 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
 
   /** Where each idle, not-arrived townsperson has stood still, and for how many checks. */
   const still = new Map<EntityId, { x: number; y: number; floor: number; n: number }>();
+  // A townsperson whose way is blocked (a player in a doorway) waits 3 seconds before trying again:
+  // each failed try is a search of the whole map for a way round (#65).
+  const blockedUntil = new Map<EntityId, number>();
+  ctx.on(MoveBlockedEvent, (instance, { entity }) => {
+    if (instance.mapId === config.map) blockedUntil.set(entity as EntityId, instance.tick + ctx.world.ticksFor(3000));
+  });
   /** Steps one tile aside from whoever blocks the way to `to`, if a tile to the side is free; true if it moved. */
   const sidestep = (instance: MapInstance, e: EntityId, pos: Place, to: Place) => {
     const steps: [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -223,7 +229,8 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
             continue;
           }
         } else still.delete(e);
-        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e))) {
+        const waiting = (blockedUntil.get(e) ?? 0) > instance.tick;
+        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e) && !waiting)) {
           current.set(id, key);
           // Several townsfolk can share a place (the Pike's bar): stand beside whoever is on the mark.
           walk(instance, e, instance.isOccupied(to.x, to.y, to.floor, e) ? (instance.findFreeTile(to) ?? to) : to);

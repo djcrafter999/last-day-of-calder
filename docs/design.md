@@ -376,6 +376,10 @@ everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a doorway
 would wait for each other for ever: after three still seconds, the one
 with a free tile to its side steps aside, and both walks go on.
+A townsperson whose way is blocked (a player standing in a doorway)
+waits 3 seconds before trying again: each failed try makes the engine
+search the whole map for a way round, and retrying every second made a
+busy town's ticks four times slower.
 
 ### Memories, secrets and the board
 
