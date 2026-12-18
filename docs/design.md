@@ -1,0 +1,444 @@
+# The Last Day of Calder: design
+
+What the game is. Read this before changing the game, and keep it
+current: when a rule, map or system changes, change it here in the same
+commit. Plans and bugs are issues in this repository, not notes here.
+
+All content ids in this file are short forms of
+`last-day-of-calder:<name>`; `content.md` lists every one in full.
+
+## Pitch
+
+Calder is a river town on the last day before its dam breaks, and the
+day will not end. Every 29 real minutes the bell tolls, the water comes,
+and the town wakes again at six in the morning with no memory of it,
+except for the players: travellers who slept at the Drowsy Heron inn and
+woke inside the loop. Townsfolk keep their routines to the minute, so a
+player who learns that the courier stops on the Old Bridge at noon, or
+that the miller reads his debt note in the yard at seven, can be there
+next time. What players learn are **memories**, the only thing that
+survives the reset, and memories open new answers in conversations.
+Seven townspeople carry a sorrow that stops the town from listening; mend
+all seven and the players can try the last day properly: warn the town,
+hold four places at once at half past seven, and lead everyone up
+Rookery Hill before the water comes. It is for players who like
+mysteries, notebooks and planning with friends more than fighting, and it
+is fun because each loop you go further than the last, and because the
+hardest moments need two or four people acting at once in different
+corners of town.
+
+## Pillars
+
+1. **Time is the puzzle.** Every secret happens at a place and an hour.
+   Knowing when matters more than knowing where.
+2. **Memory is the only progress.** Players carry knowledge, never items
+   or power. A new answer in a conversation is the reward.
+3. **Together you change the ending.** Knowledge is shared freely; the
+   decisive moments need people in different places at the same time.
+4. **Melancholy, with hope.** Every sorrow is human-sized and is mended
+   by listening, never by force. The ending is bittersweet, not tragic.
+
+## Players and sessions
+
+- **Players per world:** 4-20. A world is one server running one shared
+  town. It stays fun with 2 players (every quest can be finished with 2,
+  using townsfolk helpers in the finale); 4-8 is the sweet spot.
+- **How players relate:** fully co-operative. There is no combat and no
+  way to undo another player's progress (R28). Players share what they
+  find on the Wakers' Board, post plans with `/plan`, and split up to be
+  in two places at once.
+- **First 10 minutes:** a new character wakes in a bed at the Drowsy
+  Heron at whatever hour the loop is at (R7). Tamsin the innkeeper looks
+  at them strangely ("Have we met? You have the look of someone who's
+  already had breakfast."), starts `first_bell` and shows the Wakers'
+  Board, where earlier players' discoveries are already pinned. The HUD
+  clock and the journal (key J) are introduced in two lines each.
+  The quest sends the player to overhear one secret (Hal reading his
+  debt note at seven, or, if it is past seven, Sedge's rhyme on the Old
+  Bridge or any secret still ahead today, chosen by the hour). Then it
+  asks them to watch the dusk from the square. The first reset happens
+  within their first half hour, and waking again at 06:00 with the
+  memory still in their journal is the moment the game explains itself.
+- **A typical session:** 1-2 loops (30-60 minutes). At dawn players
+  read the board and their journals, agree in chat who goes where
+  ("I'll take the bridge at noon, you watch the weir road at nine"),
+  follow leads, and talk to townsfolk at the right hours. At dusk they
+  regroup, then the bell and the water, and the next morning.
+- **Long-term goals:** mend all seven sorrows (world-wide, per Cycle),
+  break the loop in the finale, read every townsperson's farewell in the
+  epilogue, collect Sedge's seven rhymes and titles, and come back for
+  the next Cycle, where four secrets move to new places and times.
+
+## Core loop
+
+- **Minute to minute:** check the clock, walk to where someone will be,
+  stand close enough to overhear, or talk and pick the answer your
+  memories allow. A chime and a journal line confirm a new memory.
+- **Loop (about 29 real minutes):** dawn planning, a day of leads,
+  timed meetings with other players, dusk, the flood, the reset. Each
+  loop players try a sorrow's whole chain in one day, because quest
+  progress, `today.*` flags and the town's state reset at the flood.
+- **Long loop (a Cycle, several evenings of play):** memories open
+  sorrow quests; mended sorrows stay mended for the Cycle and change
+  the town (a delayed flood, an earlier bell, helpers for the finale);
+  all seven open the finale; the ending moves everyone to the epilogue
+  map; a new Cycle rolls fresh variants.
+
+## Rules
+
+Each rule has a scenario test named `R<n>: <short rule>` (see
+`backlog.md`). Times are game time on the lighting clock unless they say
+"real".
+
+### Clock and loop
+
+- **R1.** The loop runs on the lighting module's clock with a day length
+  of 2,880,000 ms: one game hour is 2 real minutes, one game minute is
+  2 real seconds. Every loop starts at 06:00.
+- **R2.** The flood hour is 20:00. Once sorrow S1 is mended in this
+  Cycle it is 20:30.
+- **R3.** The flood phase lasts 30 game minutes (1 real minute). Water
+  tile overrides spread over Low Town in 3 waves at flood +0, +10 and
+  +20 game minutes. Water tiles are walkable at move cost 3. During the
+  flood no secret can be witnessed and no quest progresses, except the
+  finale's last stage.
+- **R4. The reset.** At the end of the flood phase the `loop` module
+  does exactly this, in this order:
+  1. Stops every open dialogue.
+  2. For every online character: clears every flag whose name starts
+     with `today.`; abandons every active quest on the loop-quest list
+     (R8); moves the character to its bed mark in the Drowsy Heron
+     (floor 1; bed marks are handed out in login order, 20 of them,
+     shared round-robin past 20); sets `loop.last` to the new loop
+     number.
+  3. Clears the world's today state in the module store: today world
+     flags, the warned set, completed moments, helper assignments and
+     plans.
+  4. Clears every tile override on the `calder` map (the flood water and
+     anything a sorrow changed).
+  5. Despawns every townsperson and crowd NPC and spawns each at its
+     06:00 routine stop.
+  6. Sets the lighting time to 06:00.
+  7. Adds 1 to the world's loop number.
+  8. Plays the wake sound to everyone and sends one system chat line:
+     "Morning. The same morning. Loop <n>."
+- **R5. What survives the reset:** flags starting `memory.`, `deed.`,
+  `title.`, `cycle.`, `loop.` and `seen.`; non-loop quests
+  (`first_bell`, `side_sedges_rhymes`, `second_morning`); and the
+  world's Cycle state (mended sorrows, the board, the seed and variants,
+  the loop number).
+- **R6.** A character that was offline during a reset gets step 2 of R4
+  on its next login, before it enters the world, whenever its
+  `loop.last` differs from the world's loop number.
+- **R7. Joining mid-loop.** A character that logs out and back in during
+  the same loop keeps its today state and its position. A new character
+  appears at the Drowsy Heron's bed marks at the current hour. Nothing
+  about the world waits for a player.
+- **R8.** Every sorrow quest, the finale and the four short side quests
+  are **loop quests**: repeatable, and abandoned by the reset. The list
+  is kept as content (a `loop_quest` tag on the quest's entry in the
+  `calder_sorrow` and side-quest tables of `content.md`), not in code.
+- **R9.** The loop keeps running with nobody online: the clock, routines
+  and resets do not pause.
+- **R10.** Admin commands: `loop:state` (cycle, loop number, time, flood
+  hour, mended, warned count), `loop:skip <HH:MM>` (move the clock
+  forward within the current loop only), `loop:reset` (run R4 now),
+  `loop:mend <sorrow>` and `loop:unmend <sorrow>` (for testing),
+  `loop:cycle new [seed]` (R34).
+
+### Townsfolk routines
+
+- **R11.** Every townsperson follows its routine (`content.md`,
+  Routines): a list of stops, each a time and a place mark. At a stop's
+  time the NPC walks to the stop by pathfinding at its own speed
+  (townsfolk step every 500 ms, players every 250 ms). Routines leave at
+  least 10 game minutes between stops so walks finish before the next.
+- **R12.** While a player talks to a townsperson, its walk pauses. After
+  30 real seconds of pause it says its routine's leaving line ("The mill
+  won't wait, friend.") and the dialogue closes.
+- **R13.** A townsperson's place at any time is reproducible: after a
+  reset or a server restart each one is put at the stop its routine says
+  for the current time.
+- **R14.** Townsfolk use door pairs: an NPC that arrives on a door mark
+  is moved to the paired door mark, as a portal moves a player.
+- **R15.** A routine can be overridden. A **today override** (Ned walks
+  to the ferry with a player, a warned townsperson goes up Rookery Hill
+  at 19:00) lasts until the reset. A **Cycle override** (the mended
+  miller opens the sluices at 10:00 each loop) replaces stops for the
+  rest of the Cycle.
+
+### Memories and secrets
+
+- **R16.** A memory flag is 1 (heard) or 2 (witnessed). Witnessing a
+  secret sets its flag to 2; reading it on the Wakers' Board sets it to
+  1 if it is unset. A memory flag is never lowered by play.
+- **R17.** An **overheard** secret is witnessed by standing inside its
+  area (a placed `calder_listen` area, usually 3 x 3 to 5 x 5 tiles)
+  for 10 real seconds during its time window. A **spoken** secret is
+  witnessed by a dialogue choice that is only shown in its window.
+- **R18.** The first character to witness a secret in a Cycle pins it to
+  the Wakers' Board with their name and the loop number. The board shows
+  every pinned secret's text, place and time.
+- **R19.** Dialogue choices that rest on a memory say which kind they
+  need: most need heard (1 or more); choices that begin "I saw..." need
+  witnessed (2).
+- **R20.** A new or upgraded memory plays the memory chime, adds a
+  journal line, and sends the player one system line ("You will remember
+  this: Hal reads a debt note at seven.").
+
+### Sorrows
+
+- **R21.** A sorrow's quest starts only from its gating dialogue choice,
+  only when the player holds its gating memory (1 or more), its
+  prerequisite sorrows are mended (R26), and the sorrow is not yet
+  mended in this Cycle.
+- **R22. Shared progress.** When a sorrow stage's world event happens
+  (Ned turns back on the bridge, Pryce tears up the note), every
+  character with that sorrow's quest active gets the progress, wherever
+  they are.
+- **R23.** A sorrow is mended when its final stage completes within one
+  loop. The world records it as mended for the Cycle, and every
+  character with the quest active at that moment gets `deed.<sorrow>`
+  and the quest's completion.
+- **R24. Mended effects** (for the rest of the Cycle):
+
+  | Sorrow | Effect |
+  |--------|--------|
+  | S1 The Miller's Debt | Hal opens the sluices at 10:00 each loop: the flood hour becomes 20:30 (R2). Hal can be a finale helper at the sluice wheel. |
+  | S2 The Courier's Letter | Gideon announces at 13:45 in the square that the county has the warning; townsfolk talk about it. S5 can start. |
+  | S3 The Widow's Lamp | Maren's lamp hangs at the Rookery Hill gate from 18:00 (a placed light). Maren can be a finale helper at the hill gate. |
+  | S4 The Twins' Quarrel | Bram and Bess keep the carters' yard together; their cart waits at the Old Bridge from 18:30. The twins can be a finale helper at the bridge. |
+  | S5 The Warden's Shame | The town believes the warning: every townsperson gains the "Go up the hill at seven" answer (needed for warnings, R29). |
+  | S6 The Bellringer's Fear | The hour bell rings every hour again (R39), and Pip rings the warning bell at 19:00. Warned townsfolk start up the hill at 18:45 instead of 19:00. |
+  | S7 The Clockmaker's Grief | Elias offers the finale, `the_last_bell`, at dawn. Wren stays in town instead of leaving on the 19:00 ferry. |
+
+- **R25.** The decisive moments of S4, S5 and S6 need two different
+  characters, each at a different mark.
+- **R26. Prerequisites:** S5 needs S1 and S2 mended; S7 needs S1 to S6;
+  the finale needs S7. S1, S2, S3, S4 and S6 have none.
+- **R27. Moments.** A moment is checked once a real second during its
+  window. It completes when every one of its marks has, within 1 tile,
+  a character whose quest is at the moment's stage (or an assigned
+  helper, where the moment allows helpers). A character counts for one
+  mark only.
+- **R28. No griefing by dialogue.** World-wide today flags can only be
+  set, never cleared, by players, and no dialogue choice reverses a
+  townsperson's override set by another player. A player's unhelpful
+  choices only close doors for themselves, for this loop.
+
+### The finale
+
+- **R29. Warnings.** With S5 mended, any player can warn a townsperson
+  by choosing "Go up Rookery Hill at seven. Please." Fifteen townsfolk
+  can be warned (everyone but Elias). Warning someone whose sorrow is
+  mended needs nothing more; the seven without a sorrow of their own (Tamsin, Pryce, Ada, Lettice,
+  Gideon, Moll, Sedge) need the player to hold the memory named
+  in their warning line in `content.md`, Dialogues. A warned
+  townsperson gets a today override: up the hill at 19:00 (18:45 with
+  S6 mended). The finale's first stage needs 12 of the 15 warned
+  before 19:00.
+- **R30. The four marks.** Between 19:30 and 19:40 the four finale
+  marks must be held at once: the sluice wheel, the belfry, the Old
+  Bridge, and the Rookery Hill gate. The belfry must be a player. At
+  most 2 marks may be held by helpers (Hal at the sluice wheel, the
+  twins at the bridge, Maren at the hill gate), and a helper must have
+  been asked before 18:00 that loop. At least 2 different players are
+  needed.
+- **R31. Success.** If the finale's stages are complete at 20:00, there
+  is no reset. The ending scene plays (story.md, Act 5), every character
+  with the finale active gets `deed.last_bell` and the title
+  `title.last_bell`, and at the end of the scene every online player is
+  moved to `calder_mere` at 06:00 and `second_morning` starts for them.
+  The town map is sealed: logins and the inn's portal lead to the mere
+  until a new Cycle.
+- **R32. Failure** of the finale is a normal reset. Mended sorrows stay.
+
+### Cycles
+
+- **R33.** A Cycle has a seed. Each secret with variants (`pryce_forgery`,
+  `dead_letter`, `ring_found`, `weir_crack`) uses the variant the seed
+  picks, for the whole Cycle.
+- **R34.** A new Cycle starts with `loop:cycle new`, or automatically 48
+  real hours after an ending (config). It clears the mended set, the
+  board and the seal, sets the loop number to 1, rolls a new seed and
+  runs a reset. Each character, on its next login, clears its `memory.*`
+  flags and its `side_sedges_rhymes` progress and gets `cycle.seen` set
+  to the new Cycle; `deed.*`, `title.*` and `cycle.endings` are kept.
+
+### Players together
+
+- **R35.** `/plan <text>` posts the player's plan for this loop (at most
+  120 characters, one per player; a new one replaces the old). Plans
+  show on the Wakers' Board panel and as one system line to everyone.
+  The reset clears them.
+- **R36.** The Wakers' Board (an object in the Drowsy Heron's hall)
+  opens the board panel: pinned secrets by sorrow, mended sorrows,
+  today's plans and the warned count. Taking a heard memory from it is a
+  click per secret.
+- **R37.** A character with no `first_bell` state gets it from Tamsin at
+  first talk, at any hour. Tamsin's opening line names the hour, how
+  many sorrows are mended and how many secrets are on the board.
+- **R38.** The HUD shows the game time as a clock face with the hour,
+  the loop number and the flood hour. At 19:00 the warning chime plays;
+  from 19:50 the screen edges darken.
+- **R39.** The tower bell tolls the hour at 06:00. Elias jams it at
+  07:00, so until S6 is mended every later hour gives only a dull
+  clunk from the tower. With S6 mended the bell tolls every hour.
+- **R40.** Chat: local lines reach 12 tiles; the global channel is the
+  town-wide channel; whispers are on.
+
+## Systems
+
+### Loop and reset (game-local module `loop`)
+
+Owns the Cycle and the loop: reads the lighting clock every real second
+(`lighting.time()`), works out the phase (day, flood, reset), runs the
+flood waves and the reset list (R1-R10), and keeps the world state in its
+module store: Cycle number and seed, chosen variants, loop number, flood
+hour, mended sorrows, the board, and today's world flags, warned set,
+moments, helpers and plans. It registers the dialogue conditions and
+actions every dialogue uses:
+
+| Name | Kind | Meaning |
+|------|------|---------|
+| `hour` | condition | Game time is within `from`-`to` (HH:MM, inclusive start, exclusive end). |
+| `mended` | condition | A sorrow is mended in this Cycle. |
+| `today` | condition | A world today flag is set. |
+| `warned` | condition | A townsperson is warned this loop. |
+| `pinned` | condition | A secret is pinned on the board. |
+| `variant` | condition | This Cycle's variant of a secret is A or B. |
+| `witness` | action | Sets a memory to 2 and pins it if first (R16-R18). |
+| `set_today` | action | Sets a world today flag and fires its effects (R22). |
+| `warn` | action | Adds a townsperson to the warned set and gives the override (R29). |
+| `ask_helper` | action | Assigns a helper to a finale mark (R30). |
+| `moment_ready` | action | Marks the player as at a moment's stage (R27). |
+
+### Routines (game-local module `schedule`)
+
+Moves townsfolk through their routines (R11-R15). Each townsperson has a
+`calder_routine` content object: stops with a time, a place mark and an
+idle line shown over their head while there. The module computes where
+each NPC should be from the clock, queues walks, handles door pairs,
+pauses during talks, applies today and Cycle overrides, and places
+everyone correctly after a reset or a restart. Routines are data, so
+writers can move a stop without code.
+
+### Memories, secrets and the board
+
+Secrets are `calder_secret` content: the memory flag, the sorrow, the
+kind (overheard or spoken), the place and window (per variant where it
+has variants), the board text and the journal line. Overheard secrets use
+placed `calder_listen` areas that the `loop` module watches; spoken ones
+are dialogue choices with an `hour` condition and a `witness` action. The
+board and journal are client panels of the `loop` module.
+
+### Sorrows and moments
+
+Each sorrow is a quest (stages as in `story.md`) plus a `calder_sorrow`
+content row: gating memory, prerequisites, the world today flags its
+stages use, its mended effects and helpers. A `calder_moment` content
+object describes each place-and-time convergence: marks, window,
+whether helpers count, and the custom quest objective it advances.
+
+### Journal and HUD
+
+Client panels from the `loop` module: the clock HUD (top centre), the
+journal (J) with three tabs (Memories, Today, The Town), and the board
+panel. The quest tracker (top right) and quest log (L) are the quests
+module's own.
+
+### Sound of the day
+
+Per-hour music and the bell (R39) are cues the `loop` module plays
+through the audio module: the client part switches a named music loop at
+each phase (dawn 06-09, morning 09-13, afternoon 13-17, dusk 17-20,
+flood), and the server plays the hour bell or clunk from the tower.
+
+## Progression and economy
+
+There is no XP, level, currency or item in this game (no stats or
+inventory module). Progression is:
+
+- **Memories:** 37 secrets (30 story secrets and 7 rhymes). A first
+  player typically witnesses 4-6 per loop.
+- **Mended sorrows:** world-wide, per Cycle. Pacing target for a group
+  of 4 playing 2 loops an evening: S1-S3 in the first evening, S4-S6 in
+  the second and third, S7 and the finale in the fourth (about 8 hours
+  of play for a first Cycle). A solo player can mend S1-S3 in about 2
+  hours.
+- **Deeds and titles:** `deed.<sorrow>` for each sorrow a character took
+  part in, `title.last_bell` for the ending, `title.rhyme_keeper` for all
+  seven rhymes, `title.keeper` for finishing `second_morning`. Titles
+  show in the journal's Town tab and as a suffix in chat (via the chat
+  filter hook).
+
+## Multiplayer
+
+- **Parties and guilds:** none. Groups form in chat. The town is small
+  enough that everyone is a few minutes' walk away.
+- **Sharing:** the board shares secrets as heard memories; `/plan`
+  shares intentions; shared progress (R22) means anyone on a sorrow
+  benefits when anyone else completes a stage.
+- **Needing each other:** S4, S5 and S6 and the finale need people in
+  two or four places at once (R25, R30).
+- **Griefing:** there is nothing to steal and no fighting. Players can
+  only set world flags, never clear them (R28). Chat has the engine's
+  mute and flood limits.
+- **Logging out mid-loop:** today progress stays until the reset; a
+  logout during a moment simply leaves that mark empty.
+- **A quiet server:** every quest works with 2 players; the finale's
+  helpers (R30) cover two marks.
+
+## Maps
+
+| Map | Floors | What it is | Instance policy | Connects to |
+|-----|--------|------------|-----------------|-------------|
+| `calder` | 3 (0 ground, 1 upper rooms and the tower's ringing chamber, 2 the belfry) | The whole town: Drowsy Heron, square and tower, High Street, Low Town, the mill and millrace, the chapel, the Old Bridge, the ferry landing, the weir road and weir, Rookery Hill. Interiors sit inside building footprints with roofs. | shared | `calder_mere` (only after an ending) |
+| `calder_mere` | 1 | The morning after: Rookery Hill as an island above a still lake where the town was, seven memorial stones, the hill bench. | shared | `calder` (sealed until a new Cycle) |
+
+Distances matter: from the square, the inn is 12 tiles, the chapel 30,
+the mill 35, the Old Bridge 40, the ferry 55, Rookery Hill gate 45 and
+the weir 90 (about 22 real seconds, 11 game minutes, at a player's
+pace). The weir run in S5 depends on this.
+
+## Modules
+
+Engine modules on: **flags, npc, chat, quests, dialogue, lighting,
+audio**. No stats, combat, inventory, shops, skills, trade, parties,
+guilds, pvp, instances, building, particles or weather. Game-local
+modules: **`loop`** (Cycle, loop, reset, memories, board, moments,
+finale, journal and HUD) and **`schedule`** (routines). See
+`docs/engine-notes.md` for config.
+
+## UI and controls
+
+- Click to walk, WASD or arrows to step; E to talk; numbered answers in
+  the dialogue window.
+- J opens the journal; B opens the board panel when within 3 tiles of
+  the Wakers' Board; L the quest log; O the sound window; Enter to chat.
+- `/plan <text>`, `/hour` (prints the time and the flood hour) are
+  player commands from the `loop` module.
+- The HUD clock is the most important UI element; it must be readable at
+  a glance and show minutes in 10-minute steps.
+
+## Out of scope
+
+- Combat, items, crafting, money, levels.
+- Voice or portraits in dialogue (a later portrait panel is possible but
+  not planned).
+- Multiple towns or chapters at launch; new sorrow sets are post-launch
+  content.
+- Changing history outside the loop: the dam always breaks.
+- Mobile and gamepad (the engine is keyboard and mouse).
+
+## Open questions
+
+- Is 29 real minutes the right loop length? Playtests in M3 decide;
+  `dayLengthMs` and the flood hour are config, so changing it means
+  re-checking the routine timings only.
+- Should the board give heard memories automatically on waking instead
+  of a click each? Start with clicks (it teaches the board), revisit
+  after M3 playtests.
+- Should a single player ever be able to finish S4-S6 with helpers? Not
+  at launch; revisit if servers are quiet.
+
