@@ -1,0 +1,9 @@
+{
+  "sorrow": "s1",
+  "kind": "over",
+  "place": "mill_yard",
+  "from": "07:00",
+  "to": "07:30",
+  "board": "Hal reads a guild debt note in the mill yard at seven.",
+  "remember": "Hal reads a debt note at seven."
+}

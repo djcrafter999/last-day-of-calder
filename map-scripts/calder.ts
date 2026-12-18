@@ -164,6 +164,15 @@ export default (b: MapBuilder): string => {
   // Low Lane, west end.
   mark(m, 'low_lane', 32, 66);
 
+  // Listen areas of overheard secrets (R17), centred on their place.
+  const listen = (id: string, secret: string, x: number, y: number, size: number, floor = 0, variant?: 'A' | 'B') =>
+    m.place({ id, type: 'calder_listen', x, y, floor, props: { secret, width: size, height: size, ...(variant ? { variant } : {}) } });
+  listen('listen_hal_debt', 'hal_debt', 16, 62, 5);
+  listen('listen_pryce_forgery_a', 'pryce_forgery', 26, 33, 3, 1, 'A');
+  listen('listen_pryce_forgery_b', 'pryce_forgery', 45, 60, 3, 0, 'B');
+  listen('listen_rhyme_mill', 'rhyme_mill', 32, 66, 5);
+  listen('listen_rhyme_lamp', 'rhyme_lamp', 40, 61, 5);
+
   // The flood (R3): three waves over Low Town, nearest the river first. Walls and the river stay as they are.
   for (const [wave, y, h] of [
     [1, 66, 6],

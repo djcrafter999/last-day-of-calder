@@ -1,0 +1,21 @@
+{
+  "sorrow": "s1",
+  "kind": "over",
+  "place": "guild_office",
+  "from": "11:00",
+  "to": "11:30",
+  "variants": {
+    "A": {
+      "place": "guild_office",
+      "from": "11:00",
+      "to": "11:30"
+    },
+    "B": {
+      "place": "pike_backroom",
+      "from": "12:00",
+      "to": "12:30"
+    }
+  },
+  "board": "Pryce practises Hal's signature.",
+  "remember": "Pryce practises Hal's signature."
+}

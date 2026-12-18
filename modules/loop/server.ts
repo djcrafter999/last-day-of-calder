@@ -6,7 +6,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
-import type { MapInstance } from '@flagstone-engine/sim';
+import { type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
 import { defineServer } from '@flagstone-engine/server';
 import {
@@ -14,6 +14,8 @@ import {
   type LoopState,
   type Phase,
   HourStruck,
+  MemoryGained,
+  type Secret,
   StateChanged,
   clockOf,
   loopModule,
@@ -201,6 +203,73 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     broadcast();
   };
 
+  // Secrets and memories (R16-R20).
+  const secret = (id: string): Secret | undefined => ctx.content('calder_secret').get(id.includes(':') ? id : `${NS}:${id}`);
+  const short = (id: string) => id.split(':').pop() ?? id;
+  const variant = (id: string) => w.variants[short(id)] ?? 'A';
+  /** The window (and place) of a secret in this Cycle's variant. */
+  const windowOf = (id: string) => {
+    const s = secret(id);
+    if (s === undefined) return undefined;
+    return s.variants?.[variant(id)] ?? { place: s.place, from: s.from, to: s.to };
+  };
+  const nameOf = (entity: EntityId) => ctx.players().find((p) => p.entity === entity)?.name ?? '';
+  const remember = (entity: EntityId, id: string, level: 1 | 2) => {
+    const s = secret(id);
+    const flag = `memory.${short(id)}`;
+    if (s === undefined || flags.get(entity, flag) >= level) return false;
+    flags.set(entity, flag, level);
+    if (ctx.has('audio')) ctx.use('audio').play(`${NS}:memory_chime`, null, [entity]);
+    ctx.notify(MemoryGained, { secret: short(id), level, text: s.board }, [entity]);
+    chat.system(`You will remember this: ${s.remember}`, [entity]);
+    return true;
+  };
+  const witness = (entity: EntityId, id: string) => {
+    if (phaseAt(minutes()) === 'flood') return false;
+    const changed = remember(entity, id, 2);
+    if (w.board[short(id)] === undefined && secret(id) !== undefined) {
+      w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
+      save('board');
+    }
+    if (changed) quests.progress(entity, 'custom', 'first_memory');
+    return changed;
+  };
+  const hear = (entity: EntityId, id: string) => remember(entity, id, 1);
+  dialogue.action('witness', (s) => {
+    witness(s.player, str(s, 'secret'));
+  });
+
+  // Listen areas (R17): seconds inside an active area, per character; 10 witness.
+  const listening = new Map<string, number>();
+  const listen = (instance: MapInstance, m: number) => {
+    if (phaseAt(m) === 'flood') {
+      listening.clear();
+      return;
+    }
+    const seen = new Set<string>();
+    for (const area of ctx.placed('calder_listen')) {
+      if (area.mapId !== config.map) continue;
+      const { secret: id, variant: v, width, height } = area.props;
+      if (v !== undefined && v !== variant(id)) continue;
+      const win = windowOf(id);
+      if (win === undefined || m < minutesOf(win.from) || m >= minutesOf(win.to)) continue;
+      const x0 = area.entity.x - Math.floor(width / 2);
+      const y0 = area.entity.y - Math.floor(height / 2);
+      const floor = area.entity.floor ?? 0;
+      for (const e of instance.index.inArea(floor, x0, y0, x0 + width - 1, y0 + height - 1)) {
+        if (!instance.entities.has(e, PlayerControlled)) continue;
+        const pos = instance.entities.get(e, Position);
+        if (pos === undefined || pos.floor !== floor) continue;
+        const key = `${e}|${area.entity.id}`;
+        seen.add(key);
+        const n = (listening.get(key) ?? 0) + 1;
+        listening.set(key, n);
+        if (n === config.listenSeconds) witness(e, id);
+      }
+    }
+    for (const key of [...listening.keys()]) if (!seen.has(key)) listening.delete(key);
+  };
+
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
@@ -229,6 +298,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       }
       const phase = phaseAt(m);
       if (phase === 'flood') flood(instance, m);
+      listen(instance, m);
       if (phase !== lastPhase) {
         lastPhase = phase;
         broadcast();
@@ -331,6 +401,11 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     unmend,
     reset,
     skip,
+    memory: (entity, id) => flags.get(entity, `memory.${short(id)}`),
+    witness,
+    hear,
+    board: () => w.board,
+    variant,
     onReset: (fn) => resetListeners.push(fn),
     onHour: (fn) => hourListeners.push(fn),
   };

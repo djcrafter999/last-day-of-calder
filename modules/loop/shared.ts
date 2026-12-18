@@ -1,4 +1,5 @@
 import { z } from '@flagstone-engine/schema';
+import type { EntityId } from '@flagstone-engine/schema';
 import { defineEvent, defineModule } from '@flagstone-engine/sim';
 
 /** A time of day, `HH:MM`. */
@@ -128,6 +129,13 @@ export const HourStruck = defineEvent({
   broadcast: false,
 });
 
+/** A new or upgraded memory, sent to its holder (R20): the journal adds a line. */
+export const MemoryGained = defineEvent({
+  name: 'loop:memory',
+  schema: z.strictObject({ secret: z.string(), level: z.number().int().min(1).max(2), text: z.string() }),
+  broadcast: false,
+});
+
 export const loopModule = defineModule({
   id: 'loop',
   version: '0.1.0',
@@ -141,7 +149,7 @@ export const loopModule = defineModule({
     calder_moment: MomentSchema,
   },
   entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
-  events: { StateChanged, HourStruck },
+  events: { StateChanged, HourStruck, MemoryGained },
 });
 
 /** What other modules and scripts get from ctx.use('loop'). */
@@ -162,6 +170,16 @@ export interface LoopApi {
   reset(): void;
   /** Moves the clock forward within this loop; false if the time is not ahead of now. */
   skip(to: string): boolean;
+  /** A character's memory of a secret: 0 none, 1 heard, 2 witnessed (R16). */
+  memory(entity: EntityId, secret: string): number;
+  /** Witnesses a secret: memory 2, pinned if first in the Cycle (R16, R18, R20). False during the flood. */
+  witness(entity: EntityId, secret: string): boolean;
+  /** Hears a secret (from the board): memory 1 if unset (R16). */
+  hear(entity: EntityId, secret: string): boolean;
+  /** Pinned secrets: secret -> first witness's name and the loop. */
+  board(): Readonly<Record<string, { by: string; loop: number }>>;
+  /** This Cycle's variant of a secret (R33). */
+  variant(secret: string): 'A' | 'B';
   /** Runs `fn` after each reset, with the new loop number. */
   onReset(fn: (loop: number) => void): void;
   /** Runs `fn` when a game hour begins. */
