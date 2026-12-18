@@ -2,10 +2,6 @@
   "image": "objects.png",
   "frameWidth": 64,
   "frameHeight": 64,
-  "anchor": {
-    "x": 0.5,
-    "y": 0.95
-  },
   "animations": {
     "idle": {
       "frames": [0],
