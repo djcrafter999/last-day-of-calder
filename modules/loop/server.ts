@@ -4,7 +4,7 @@ import type { DialogueScope } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
-import type {} from '@flagstone-engine/quests/shared';
+import { QuestCompleted } from '@flagstone-engine/quests/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
@@ -192,6 +192,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.today = [];
     w.warned = [];
     w.moments_done = [];
+    ready.clear();
     w.helpers = {};
     w.plans = {};
     // 4. Tile overrides (the flood). 5. Townsfolk to their 06:00 stops. 6. The clock.
@@ -389,6 +390,84 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     for (const key of [...listening.keys()]) if (!seen.has(key)) listening.delete(key);
   };
 
+  // Sorrows: shared progress (R22), mending (R23, R24), moments (R27).
+  const sorrows = () => [...ctx.content('calder_sorrow').entries()].map(([id, s]) => ({ ...s, id: short(id) }));
+  const sorrowOf = (quest: string) => sorrows().find((s) => s.quest === quest);
+  const setToday = (flag: string): boolean => {
+    if (w.today.includes(flag)) return false;
+    w.today = [...w.today, flag];
+    save('today');
+    const m = minutes();
+    for (const sorrow of sorrows()) {
+      if (!sorrow.today.includes(flag)) continue;
+      for (const p of ctx.players())
+        if (quests.state(p.entity, sorrow.quest) === 'active') quests.progress(p.entity, 'custom', flag);
+      for (const o of sorrow.overrides[flag] ?? [])
+        schedule.override(o.npc, { stops: o.stops.map((st) => ({ at: st.at === 'now' ? clockOf(m) : st.at, place: st.place })) });
+    }
+    return true;
+  };
+  dialogue.action('set_today', (s) => {
+    if (phaseAt(minutes()) !== 'flood') setToday(str(s, 'flag'));
+  });
+  dialogue.condition('sorrow_open', (s) => {
+    const sorrow = sorrows().find((x) => x.id === str(s, 'sorrow'));
+    if (sorrow === undefined || w.mended.includes(sorrow.id)) return false;
+    if (!sorrow.requires.every((r) => w.mended.includes(r))) return false;
+    if (flags.get(s.player, `memory.${sorrow.gate}`) < 1) return false;
+    return quests.canStart(s.player, sorrow.quest).ok;
+  });
+  ctx.on(QuestCompleted, (_instance, { entity, quest }) => {
+    const sorrow = sorrowOf(quest);
+    if (sorrow === undefined) return;
+    sendJournal(entity as EntityId);
+    if (!mend(sorrow.id)) return;
+    play('mended_sting');
+    chat.system(`${sorrow.name}: mended. The town feels it, though it could not say how.`, 'all');
+  });
+
+  /** Moments (R27): each mark needs, within a tile, a different character at the moment's stage (or its NPC). */
+  const ready = new Map<string, Set<EntityId>>();
+  dialogue.action('moment_ready', (s) => {
+    const id = str(s, 'moment');
+    ready.set(id, new Set([...(ready.get(id) ?? []), s.player]));
+  });
+  const atStage = (entity: EntityId, quest: string, advances: string) => {
+    if (quests.state(entity, quest) !== 'active') return false;
+    const def = quests.quest(quest);
+    const want = def?.stages.flatMap((st) => st.objectives).find((o) => 'custom' in o && o.custom === advances);
+    if (want === undefined) return false;
+    return quests.objectives(entity, quest).some((o) => o.text === want.text && !o.done);
+  };
+  const moments = (instance: MapInstance, m: number) => {
+    for (const [fullId, mo] of ctx.content('calder_moment')) {
+      const id = short(fullId);
+      if (w.moments_done.includes(id) || m < minutesOf(mo.from) || m >= minutesOf(mo.to)) continue;
+      const used = new Set<EntityId>();
+      let players = 0;
+      const held = mo.marks.every((mark) => {
+        const at = schedule.place(mark.place);
+        if (at === undefined) return false;
+        const near = instance.index.inArea(at.floor, at.x - 1, at.y - 1, at.x + 1, at.y + 1);
+        if (mark.npc !== undefined) {
+          const npcE = schedule.entity(mark.npc);
+          if (npcE === undefined || !near.includes(npcE)) return false;
+        }
+        const who = near.find(
+          (e) => !used.has(e) && instance.entities.has(e, PlayerControlled) && atStage(e, mo.quest, mo.advances),
+        );
+        if (who === undefined) return false;
+        used.add(who);
+        players += 1;
+        return true;
+      });
+      if (!held || players < mo.players) continue;
+      w.moments_done = [...w.moments_done, id];
+      save('moments_done');
+      setToday(mo.advances);
+    }
+  };
+
   // first_bell stage 3: stand in the square after seven, before the flood.
   const watchDusk = (instance: MapInstance) => {
     const square = schedule.place('square');
@@ -432,6 +511,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const phase = phaseAt(m);
       if (phase === 'flood') flood(instance, m);
       listen(instance, m);
+      if (phase === 'day') moments(instance, m);
       if (phase === 'day' && m >= 19 * 60) watchDusk(instance);
       if (phase !== lastPhase) {
         lastPhase = phase;
@@ -540,6 +620,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     hear,
     board: () => w.board,
     variant,
+    setToday,
+    today: () => w.today,
     onReset: (fn) => resetListeners.push(fn),
     onHour: (fn) => hourListeners.push(fn),
   };

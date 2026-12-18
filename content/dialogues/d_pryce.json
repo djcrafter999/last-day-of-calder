@@ -1,0 +1,96 @@
+{
+  "npc": "last-day-of-calder:pryce",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "16:30"
+          }
+        },
+        {
+          "check": "today",
+          "args": {
+            "flag": "debt_torn"
+          },
+          "not": true
+        }
+      ],
+      "to": "yard"
+    },
+    {
+      "to": "brush"
+    }
+  ],
+  "nodes": {
+    "brush": {
+      "text": "Augustin Pryce, of the guild. I'm busy, as you see. Paper is paper.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "yard": {
+      "text": "Ah, a witness. Good. Corrin, the note is plain. Three hundred, your hand, the guild's seal. Paper is paper.",
+      "choices": [
+        {
+          "text": "That seal was cut last month. Ada knows it, and now so does Hal.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s1_millers_debt",
+              "is": "active"
+            },
+            {
+              "flag": "memory.pryce_forgery",
+              "min": 1
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 2
+            }
+          ],
+          "to": "torn"
+        },
+        {
+          "text": "That seal looks new.",
+          "if": [
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 2,
+              "not": true
+            }
+          ],
+          "to": "bluff"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "bluff": {
+      "text": "Looks? Looks are for painters. Good day."
+    },
+    "torn": {
+      "text": "I... the die was... Last month. Yes. Well. There may have been an error in the guild's records. An error. Consider it withdrawn.",
+      "do": [
+        {
+          "run": "set_today",
+          "args": {
+            "flag": "debt_torn"
+          }
+        }
+      ],
+      "next": "torn_2"
+    },
+    "torn_2": {
+      "text": "(He tears the note in half, then again, and walks off toward the guild hall without looking back.)"
+    }
+  }
+}

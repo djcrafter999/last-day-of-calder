@@ -1,7 +1,182 @@
 {
   "npc": "last-day-of-calder:hal",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "17:30"
+          }
+        }
+      ],
+      "to": "sluice"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "07:30"
+          }
+        }
+      ],
+      "to": "early"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        }
+      ],
+      "to": "pike"
+    },
+    {
+      "to": "mill"
+    }
+  ],
   "nodes": {
-    "hello": { "text": "Morning. Flour in the air, debt in the post. What is it?" }
+    "early": {
+      "text": "Morning. Flour in the air, debt in the post. Not now, friend. I've a letter to read and no wish to read it.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike": {
+      "text": "Half a pint and a quiet corner, that's all I ask of noon.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill": {
+      "text": "Three hundred. Sorry. Talking to myself. What is it?",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "start": {
+      "text": "The guild. Three hundred, signed in my own hand, they say. I never signed it. I'd remember three hundred. Pryce brought it round himself, all sorrow and ledgers. If it's paid by Michaelmas the mill's his.",
+      "next": "start_2"
+    },
+    "start_2": {
+      "text": "If you can find how he made it, I'd... I don't know what I'd do. Sleep, maybe."
+    },
+    "mended": {
+      "text": "Sluices open at ten, every day now. The river's that bit lower by evening. Don't ask me how I know it matters. It does."
+    },
+    "sluice": {
+      "text": "Look at her. Open these and the mill stops for the night. Pryce would have the mill by morning.",
+      "do": [
+        {
+          "run": "witness",
+          "args": {
+            "secret": "hal_sluice"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": "The note's torn. Pryce has nothing. Open them, Hal.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s1_millers_debt",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "debt_torn"
+              }
+            }
+          ],
+          "to": "open"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "open": {
+      "text": "Torn. Torn! Then help me with the wheel, friend. Stand there and don't let go till she turns.",
+      "do": [
+        {
+          "run": "moment_ready",
+          "args": {
+            "moment": "m_sluice"
+          }
+        }
+      ]
+    }
   }
 }

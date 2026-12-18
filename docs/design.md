@@ -321,6 +321,10 @@ actions every dialogue uses:
 | `warn` | action | Adds a townsperson to the warned set and gives the override (R29). |
 | `ask_helper` | action | Assigns a helper to a finale mark (R30). |
 | `moment_ready` | action | Marks the player as at a moment's stage (R27). |
+| `sorrow_open` | condition | A sorrow's quest can start now: gating memory held, prerequisites mended, not mended, quest startable (R21, R26). |
+| `hear` | action | Sets a memory to 1 if unset (the board, R36). |
+| `open_board` | action | Opens the board panel and counts `board_read`. |
+| `news` | action | The speaker's chat line with the hour and counts (R37). |
 
 ### Routines (game-local module `schedule`)
 
@@ -345,9 +349,12 @@ board and journal are client panels of the `loop` module.
 
 ### Sorrows and moments
 
-Each sorrow is a quest (stages as in `story.md`) plus a `calder_sorrow`
-content row: gating memory, prerequisites, the world today flags its
-stages use, its mended effects and helpers. A `calder_moment` content
+Each sorrow is a quest (stages as in `story.md`, `autoComplete`, so the
+last stage completes it) plus a `calder_sorrow` content row: gating
+memory, prerequisites, the world today flags its stages use, the today
+overrides each flag gives, and its helper. The first completion of a
+sorrow quest in a Cycle records it mended; its Cycle overrides are
+routine stops tagged with the sorrow. A `calder_moment` content
 object describes each place-and-time convergence: marks, window,
 whether helpers count, and the custom quest objective it advances.
 

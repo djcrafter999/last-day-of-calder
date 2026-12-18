@@ -1,0 +1,64 @@
+import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
+import type { EntityId } from '@flagstone-engine/schema';
+import { Position } from '@flagstone-engine/sim';
+import type { TestWorld } from '@flagstone-engine/testkit';
+import { expect } from 'vitest';
+import type {} from '../modules/loop/shared.ts';
+import type {} from '../modules/schedule/shared.ts';
+
+export const NS = 'last-day-of-calder:';
+export type Bot = Awaited<ReturnType<TestWorld['bot']>>;
+
+/** Where a townsperson stands now. */
+export const whereIs = (world: TestWorld, npc: string) => {
+  const e = world.server.modules.use('schedule').entity(`${NS}${npc}`);
+  return e === undefined ? undefined : world.instance(`${NS}calder`)?.entities.get(e as EntityId, Position);
+};
+
+/** Walks next to a townsperson (following one who is walking) and talks to them; returns the open dialogue. */
+export const talkTo = async (world: TestWorld, bot: Bot, npc: string) => {
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const e = world.server.modules.use('schedule').entity(`${NS}${npc}`);
+    const pos = whereIs(world, npc);
+    if (e === undefined || pos === undefined) throw new Error(`${npc} is not in town`);
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const) {
+      const r = await bot.moveTo(pos.x + dx, pos.y + dy);
+      if (r.ok) break;
+    }
+    const talk = await bot.intent('dialogue:talk', { entity: e });
+    if (talk.ok) {
+      await world.advance({ ticks: 1 });
+      return bot.self().get(OpenDialogue);
+    }
+  }
+  throw new Error(`could not reach ${npc} to talk`);
+};
+
+/** The answers of the open dialogue. */
+export const choices = (bot: Bot) => bot.self().get(OpenDialogue)?.choices ?? [];
+
+/** Picks the answer containing `text`. */
+export const choose = async (world: TestWorld, bot: Bot, text: string) => {
+  const i = choices(bot).findIndex((c) => c.includes(text));
+  if (i < 0) throw new Error(`no answer "${text}" in ${JSON.stringify(choices(bot))}`);
+  expect(await bot.intent('dialogue:choose', { choice: i })).toEqual({ ok: true });
+  await world.advance({ ticks: 1 });
+  return bot.self().get(OpenDialogue);
+};
+
+/** Puts a bot within a tile of a place mark. */
+export const goTo = async (world: TestWorld, bot: Bot, place: string, dx = 0, dy = 0) => {
+  const p = world.server.modules.use('schedule').place(place);
+  if (p === undefined) throw new Error(`no place ${place}`);
+  const r = await bot.intent('core:moveTo', { x: p.x + dx, y: p.y + dy, floor: p.floor });
+  expect(r).toEqual({ ok: true });
+  await bot.waitFor(() => bot.self().x === p.x + dx && bot.self().y === p.y + dy && bot.self().floor === p.floor, {
+    what: place,
+    timeoutTicks: 4000,
+  });
+};

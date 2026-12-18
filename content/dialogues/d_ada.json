@@ -1,0 +1,59 @@
+{
+  "npc": "last-day-of-calder:ada",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "16:00"
+          }
+        }
+      ],
+      "to": "office"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "Post's shut, dear, or it should be. What can I do for you?",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "office": {
+      "text": "Letters in, letters out, and all of them wet this week. What can I do for you?",
+      "choices": [
+        {
+          "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "seal"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "seal": {
+      "text": "That seal's from the new die. Cut last month, I franked the first letter with it myself. But the note's dated last year... well, isn't that odd."
+    }
+  }
+}

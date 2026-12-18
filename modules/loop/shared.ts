@@ -57,10 +57,13 @@ export const SorrowSchema = z.strictObject({
   requires: z.array(z.string()).default([]).describe('Sorrows that must be mended first (R26).'),
   today: z.array(z.string()).default([]).describe('World today flags its stages use.'),
   helper: z.strictObject({ npc: z.string(), place: z.string() }).optional().describe('Finale helper once mended (R30).'),
-  stages: z
-    .record(z.string(), z.number().int().min(0))
+  overrides: z
+    .record(
+      z.string(),
+      z.array(z.strictObject({ npc: z.string(), stops: z.array(z.strictObject({ at: z.string(), place: z.string().nullable() })) })),
+    )
     .default({})
-    .describe('World today flag -> custom objective it advances for everyone on the quest (R22).'),
+    .describe('World today flag -> today overrides it gives (R15); `at: "now"` is the moment the flag is set.'),
 });
 export type Sorrow = z.output<typeof SorrowSchema>;
 
@@ -225,6 +228,9 @@ export interface LoopApi {
   board(): Readonly<Record<string, { by: string; loop: number }>>;
   /** This Cycle's variant of a secret (R33). */
   variant(secret: string): 'A' | 'B';
+  /** Sets a world today flag: shared progress and overrides (R22). Players can never clear one (R28). */
+  setToday(flag: string): boolean;
+  today(): readonly string[];
   /** Runs `fn` after each reset, with the new loop number. */
   onReset(fn: (loop: number) => void): void;
   /** Runs `fn` when a game hour begins. */
