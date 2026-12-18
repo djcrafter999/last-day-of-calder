@@ -26,7 +26,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   const full = (id: string) => (id.includes(':') ? id : `${NS}:${id}`);
 
   let tagCheck: (tag: string) => boolean = (tag) => tag.startsWith('!') || tag.endsWith('=A');
-  const today = new Map<string, TodayOverride>();
+  // Today overrides are saved, so a restart mid-loop keeps who was sent where (R13).
+  const today = new Map<string, TodayOverride>(Object.entries((ctx.store.get('today') ?? {}) as Record<string, TodayOverride>));
+  const saveToday = () => ctx.store.set('today', Object.fromEntries(today));
   /** Townsfolk in town: NPC content ID -> entity. */
   const people = new Map<string, EntityId>();
   /** The stop each NPC is walking to or standing at, as `at place`. */
@@ -102,6 +104,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
 
   const resetAll = () => {
     today.clear();
+    saveToday();
     placeAll();
   };
   const placeAll = () => {
@@ -182,7 +185,8 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       if (instance.mapId !== config.map || instance.instanceKey !== 'shared') return;
       if (!booted) {
         booted = true;
-        resetAll();
+        placeAll(); // keeps the saved today overrides
+
         return;
       }
       const marks = places();
@@ -245,6 +249,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       const first = Math.min(...o.stops.map((st) => minutesOf(st.at)));
       const kept = (today.get(full(id))?.stops ?? []).filter((st) => minutesOf(st.at) < first);
       today.set(full(id), { stops: [...kept, ...o.stops].sort((a, b) => minutesOf(a.at) - minutesOf(b.at)) });
+      saveToday();
       current.delete(full(id));
     },
     resetAll,

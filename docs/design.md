@@ -168,7 +168,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   could reach; the town has none at present.
 - **R15.** A routine can be overridden. A **today override** (Ned walks
   to the ferry with a player, a warned townsperson goes up Rookery Hill
-  at 19:00) lasts until the reset. A **Cycle override** (the mended
+  at 19:00) lasts until the reset, and is saved, so it survives a server
+  restart mid-loop. A **Cycle override** (the mended
   miller opens the sluices at 10:00 each loop) replaces stops for the
   rest of the Cycle.
 
