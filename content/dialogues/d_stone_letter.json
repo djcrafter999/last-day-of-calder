@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s2",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Ned Fallow, courier. The letter reached the county, a day too late, and still it reached.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_letter"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Ned Fallow, courier. The letter reached the county, a day too late, and still it reached. Under it, in a boy's hand: \"{player} turned me round on the bridge. Thank you.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_letter"
+          }
+        }
+      ]
+    }
+  }
+}
