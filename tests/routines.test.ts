@@ -77,7 +77,7 @@ scenario(
         if (!at(world, npc, stop.place)) missed.push(`${npc} not at ${stop.place} by ${loop.time()}`);
       }
     }
-    expect(missed).toEqual([]);
+    expect(missed.join("; ")).toBe("");
     // By now the flood has begun, and a skip waits for the next morning: start a new loop first.
     world.command('loop:reset');
     world.command('loop:skip 19:10');
@@ -87,3 +87,12 @@ scenario(
   },
   120_000,
 );
+
+scenario('routines: at 16:05 Bram is on the Old Bridge and Bess on the chapel steps', async (t) => {
+  const world = await t.startGame(game);
+  await world.advance({ seconds: 2 });
+  world.command('loop:skip 15:40');
+  await world.advance({ seconds: 50 });
+  expect(at(world, 'bram', 'bridge_mid')).toBe(true);
+  expect(at(world, 'bess', 'chapel_steps')).toBe(true);
+});

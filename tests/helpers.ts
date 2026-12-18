@@ -79,4 +79,4 @@ export const put = async (world: TestWorld, bot: Bot, x: number, y: number, floo
 
 /** Seeds whose rolls are all A (pryce_forgery, dead_letter, weir_crack) or all B. */
 export const SEED_ALL_A = 10;
-export const SEED_ALL_B = 11;
+export const SEED_ALL_B = 15;

@@ -197,6 +197,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     flags.set(entity, 'loop.last', loopNumber);
     flags.set(entity, 'cycle.seen', w.cycle);
     if (woke) quests.progress(entity, 'custom', 'woke_again');
+    sendJournal(entity);
   };
 
   /** The reset list (R4), in order. */
@@ -299,6 +300,16 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       },
       [entity],
     );
+  };
+  /** Resends a journal when a character's today notes, deeds or titles change (dialogue sets those flags). */
+  const journalKeys = new Map<EntityId, string>();
+  const syncJournals = () => {
+    for (const p of ctx.players()) {
+      const key = ['today.', 'deed.', 'title.'].map((pre) => Object.keys(flags.all(p.entity, pre)).sort().join(',')).join('|');
+      if (journalKeys.get(p.entity) === key) continue;
+      journalKeys.set(p.entity, key);
+      sendJournal(p.entity);
+    }
   };
   const boardData = (open: boolean) => ({
     pins: Object.entries(w.board).flatMap(([id, pin]) => {
@@ -668,6 +679,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (phase === 'day') moments(instance, m);
       if (phase === 'day' && m >= 19 * 60) watchDusk(instance);
       beats(instance, m);
+      syncJournals();
       if (phase !== lastPhase) {
         lastPhase = phase;
         broadcast();
