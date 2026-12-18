@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s1",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Hal Brennan, miller. He kept the sluices open to the last turn of the wheel.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_mill"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Hal Brennan, miller. He kept the sluices open to the last turn of the wheel. And beneath, fresh-cut: \"{player} tore up the lie. The wheel turned for us.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_mill"
+          }
+        }
+      ]
+    }
+  }
+}

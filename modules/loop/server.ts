@@ -15,6 +15,7 @@ import {
   type Phase,
   BoardIntent,
   BoardSent,
+  Fade,
   HourStruck,
   JournalSent,
   MemoryGained,
@@ -191,8 +192,15 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const resetCharacter = (instance: MapInstance, entity: EntityId, name: string, loopNumber: number) => {
     for (const flag of Object.keys(flags.all(entity, 'today.'))) flags.clear(entity, flag);
     for (const quest of loopQuests()) if (['active', 'ready'].includes(quests.state(entity, quest))) quests.abandon(entity, quest);
+    // A new Cycle (R34): memories and the rhymes' progress are forgotten; deeds, titles and endings stay.
+    if (flags.get(entity, 'cycle.seen') !== w.cycle) {
+      for (const flag of Object.keys(flags.all(entity, 'memory.'))) flags.clear(entity, flag);
+      const rhymes = `${NS}:${config.rhymesQuest}`;
+      if (['active', 'ready'].includes(quests.state(entity, rhymes))) quests.abandon(entity, rhymes);
+    }
     const bed = bedFor(name);
-    if (bed !== undefined && instance.mapId === config.map) instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
+    if (bed !== undefined && (instance.mapId === config.map || instance.mapId === config.mereMap))
+      instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
     const woke = flags.get(entity, 'loop.last') !== 0;
     flags.set(entity, 'loop.last', loopNumber);
     flags.set(entity, 'cycle.seen', w.cycle);
@@ -216,6 +224,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     ready.clear();
     w.helpers = {};
     w.plans = {};
+    stoodChecked = false;
     // 4. Tile overrides (the flood). 5. Townsfolk to their 06:00 stops. 6. The clock.
     const instance = town();
     if (instance !== undefined) drain(instance);
@@ -631,32 +640,49 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     for (const [fullId, mo] of ctx.content('calder_moment')) {
       const id = short(fullId);
       if (w.moments_done.includes(id) || m < minutesOf(mo.from) || m >= minutesOf(mo.to)) continue;
-      const used = new Set<EntityId>();
-      let players = 0;
-      const held = mo.marks.every((mark) => {
+      // Who could hold each mark: players at the stage (and ready), or its asked helper (R27, R30).
+      const options = mo.marks.map((mark) => {
         const at = schedule.place(mark.place);
-        if (at === undefined) return false;
+        if (at === undefined) return [];
         const near = instance.index.inArea(at.floor, at.x - 1, at.y - 1, at.x + 1, at.y + 1);
         if (mark.npc !== undefined) {
           const npcE = schedule.entity(mark.npc);
-          if (npcE === undefined || !near.includes(npcE)) return false;
+          if (npcE === undefined || !near.includes(npcE)) return [];
         }
-        const who = near.find(
+        const out: (EntityId | 'helper')[] = near.filter(
           (e) =>
-            !used.has(e) &&
             instance.entities.has(e, PlayerControlled) &&
             atStage(e, mo.quest, mo.advances) &&
             (!mark.ready || (ready.get(id)?.has(e) ?? false)),
         );
-        if (who === undefined) return false;
-        used.add(who);
-        players += 1;
-        return true;
+        const helper = helperOf(mark.place);
+        const helperE = helper === undefined ? undefined : schedule.entity(`${NS}:${helper}`);
+        if (!mark.playerOnly && mo.helpers > 0 && helperE !== undefined && near.includes(helperE)) out.push('helper');
+        return out;
       });
-      if (!held || players < mo.players) continue;
+      // A small search: every mark held by a different player or a helper, helpers within their limit.
+      const used = new Set<EntityId>();
+      const fits = (i: number, players: number, helpers: number): boolean => {
+        if (i === options.length) return players >= mo.players;
+        for (const o of options[i] ?? []) {
+          if (o === 'helper') {
+            if (helpers < mo.helpers && fits(i + 1, players, helpers + 1)) return true;
+          } else if (!used.has(o)) {
+            used.add(o);
+            const ok = fits(i + 1, players + 1, helpers);
+            used.delete(o);
+            if (ok) return true;
+          }
+        }
+        return false;
+      };
+      if (!fits(0, 0, 0)) continue;
       w.moments_done = [...w.moments_done, id];
       save('moments_done');
       setToday(mo.advances);
+      // A quest that is not a sorrow's (the finale) gets the progress here; sorrows get it from setToday (R22).
+      if (sorrowOf(mo.quest) === undefined)
+        for (const p of ctx.players()) if (atStage(p.entity, mo.quest, mo.advances)) quests.progress(p.entity, 'custom', mo.advances);
     }
   };
 
@@ -668,9 +694,116 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (instance.entities.has(e, PlayerControlled)) quests.progress(e, 'custom', 'dusk_watched');
   };
 
+  // The finale's end (R31): standing firm, the ending scene, the seal; and the next Cycle (R34).
+  let stoodChecked = false;
+  let lastRun = -1;
+  let endingAt: number | null = null;
+  const finaleMarks = () => ctx.content('calder_moment').get(`${NS}:m_last_bell`)?.marks.map((k) => k.place) ?? [];
+  const near = (instance: MapInstance, e: EntityId, place: string, range: number) => {
+    const at = schedule.place(place);
+    const pos = instance.entities.get(e, Position);
+    return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
+  };
+  /** Stage 3 at the flood hour: on Rookery Hill or at a finale mark. True if anyone's finale is now complete. */
+  const standFirm = (instance: MapInstance) => {
+    let done = false;
+    for (const p of ctx.players()) {
+      if (!atStage(p.entity, FINALE(), 'stood_firm')) continue;
+      if (near(instance, p.entity, config.hillPlace, config.hillRange) || finaleMarks().some((place) => near(instance, p.entity, place, 1)))
+        quests.progress(p.entity, 'custom', 'stood_firm');
+      if (quests.state(p.entity, FINALE()) === 'done') done = true;
+    }
+    if (done) {
+      endingAt = 0;
+      finalists = ctx.players().filter((p) => ['active', 'ready', 'done'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
+    }
+    return done;
+  };
+  let finalists: EntityId[] = [];
+  const torches: EntityId[] = [];
+  /** The ending scene (story.md, Act 5), one step a real second: see design.md, The ending. */
+  const endingSecond = (instance: MapInstance) => {
+    const t = endingAt ?? 0;
+    endingAt = t + 1;
+    const ending = [...ctx.content('calder_ending').values()][0];
+    const lines = (ending?.lines ?? []).filter((l) => w.warned.includes(short(l.npc)) && npcEntity(short(l.npc)) !== undefined);
+    const linesFrom = 10;
+    const fadeAt = linesFrom + lines.length * 3 + 2;
+    if (t === 0) {
+      for (const at of config.hillTorches) {
+        const e = instance.entities.create();
+        instance.entities.set(e, Unsaved, {});
+        instance.entities.set(e, Position, { x: at.x, y: at.y, floor: 0, facing: 'south' });
+        lighting.setLight(e, { radius: 4, color: '#ffb060', intensity: 1, flicker: 0.15 });
+        torches.push(e);
+      }
+      play('bell_toll');
+      play('music_ending');
+      chat.system('The bell rings out over Calder. In the belfry, Elias rings, and rings.', 'all');
+    }
+    if (t === 3 || t === 6 || t === 9) {
+      if (t === 3) play('flood_roar');
+      layWave(instance, t / 3);
+      play('bell_toll');
+    }
+    const i = (t - linesFrom) / 3;
+    if (t >= linesFrom && Number.isInteger(i) && i < lines.length) {
+      const l = lines[i];
+      const e = l === undefined ? undefined : npcEntity(short(l.npc));
+      if (l !== undefined && e !== undefined) chat.say(instance, e, 'local', l.line);
+    }
+    if (t === fadeAt) ctx.notify(Fade, { to: 'white' }, 'all');
+    if (t === fadeAt + 3) finishEnding(instance);
+  };
+  const finishEnding = (instance: MapInstance) => {
+    endingAt = null;
+    for (const e of torches) if (instance.entities.exists(e)) instance.entities.destroy(e);
+    torches.length = 0;
+    for (const e of finalists) {
+      flags.set(e, 'deed.last_bell', Math.max(1, flags.get(e, 'deed.last_bell')));
+      flags.set(e, 'title.last_bell', 1);
+      flags.set(e, 'cycle.endings', flags.get(e, 'cycle.endings') + 1);
+    }
+    finalists = [];
+    w.sealed = true;
+    w.ended_at = 0;
+    save('sealed', 'ended_at');
+    for (const p of ctx.players()) {
+      dialogue.close(p.entity);
+      const from = ctx.world.instanceOf(p.entity);
+      from?.requestTransfer(p.entity, { map: config.mereMap as MapId, ...config.mereSpawn, floor: 0 });
+      const epilogue = `${NS}:${config.epilogueQuest}`;
+      if (quests.state(p.entity, epilogue) === 'none') quests.start(p.entity, epilogue);
+      sendJournal(p.entity);
+    }
+    lighting.setTime(config.dayStart);
+    broadcast();
+    refreshBoard();
+    chat.system('Morning. A different morning.', 'all');
+    afterFade = 2;
+  };
+  let afterFade = 0;
+  /** Real seconds until the next Cycle starts on its own, while sealed. */
+  const cycleIn = () => Math.max(0, Math.ceil(config.newCycleAfterMs / 1000) - (w.ended_at ?? 0));
+  /** While sealed: the fade lifts, and after `newCycleAfterMs` the next Cycle starts (R34). */
+  const sealedSecond = () => {
+    if (afterFade > 0 && --afterFade === 0) ctx.notify(Fade, { to: 'clear' }, 'all');
+    w.ended_at = (w.ended_at ?? 0) + 1;
+    if (w.ended_at % 60 === 0) save('ended_at');
+    if (config.newCycleAfterMs > 0 && w.ended_at * 1000 >= config.newCycleAfterMs) newCycle();
+  };
+  dialogue.condition('stones_heard', (s) =>
+    quests.objectives(s.player, `${NS}:${config.epilogueQuest}`).some((o) => o.text === 'Sit with Elias and Wren' && !o.done),
+  );
+
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
+    // After an ending (R31) the town is sealed: everyone arrives in the mere.
+    if (w.sealed) {
+      if (instance.mapId === config.map) instance.requestTransfer(entity, { map: config.mereMap as MapId, ...config.mereSpawn, floor: 0 });
+      return;
+    }
     if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
   });
 
@@ -681,8 +814,27 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     id: 'loop:clock',
     every: ctx.world.ticksFor(1000),
     run: (instance) => {
-      if (instance.mapId !== config.map || instance.instanceKey !== 'shared') return;
+      if (instance.instanceKey !== 'shared' || (instance.mapId !== config.map && instance.mapId !== config.mereMap)) return;
+      // While sealed: once a real second for the world, whichever of the two maps is running.
+      if (w.sealed) {
+        if (ctx.world.tick !== lastRun) sealedSecond();
+        lastRun = ctx.world.tick;
+        return;
+      }
+      if (instance.mapId !== config.map) return;
       const m = minutes();
+      if (endingAt !== null) {
+        endingSecond(instance);
+        return;
+      }
+      // The flood hour: the finale's last stage, and on a complete finale the ending instead of the flood (R31).
+      if (!stoodChecked && m >= floodStart() && m < floodEnd()) {
+        stoodChecked = true;
+        if (standFirm(instance)) {
+          endingSecond(instance);
+          return;
+        }
+      }
       // Past the end of the flood (or before dawn, after a long stop): the reset.
       if (m >= floodEnd() || m < dayStart) {
         reset();
@@ -750,6 +902,55 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   dialogue.condition('mended', (s) => w.mended.includes(str(s, 'sorrow')));
   dialogue.condition('today', (s) => w.today.includes(str(s, 'flag')));
   dialogue.condition('warned', (s) => w.warned.includes(str(s, 'npc')));
+
+  // Warnings (R29): fifteen townsfolk can be told to go up Rookery Hill; before seven, once S5 is mended.
+  const FINALE = () => `${NS}:${config.finaleQuest}`;
+  const warnBy = () => (w.mended.includes(config.earlyWarnSorrow) ? config.warnHourEarly : config.warnHour);
+  const warn = (npc: string, by: EntityId | null) => {
+    if (w.warned.includes(npc) || !w.mended.includes(config.warnSorrow) || phaseAt(minutes()) === 'flood') return false;
+    if (minutes() >= minutesOf(config.warnBefore)) return false;
+    w.warned = [...w.warned, npc];
+    save('warned');
+    // An asked helper is counted, but goes to their mark instead of the hill.
+    if (!helperNpcs().includes(npc)) schedule.override(`${NS}:${npc}`, { stops: [{ at: warnBy(), place: config.hillPlace }] });
+    for (const p of ctx.players()) if (quests.state(p.entity, FINALE()) === 'active') quests.progress(p.entity, 'custom', 'warned');
+    refreshBoard();
+    if (by !== null) chat.system(`${w.warned.length} of ${config.warnable} warned.`, [by]);
+    return true;
+  };
+  dialogue.action('warn', (s) => {
+    warn(str(s, 'npc'), s.player);
+  });
+  const ROUTINE = 'routine';
+  const twinsOf = (npc: string) => (npc === 'bram' || npc === 'bess' ? ['bram', 'bess'] : [npc]);
+  const helperNpcs = () => Object.values(w.helpers).flatMap(twinsOf);
+  // Helpers (R30): Hal, the twins and Maren, once their sorrow is mended, hold a finale mark if asked before 18:00.
+  const helperOf = (place: string) => w.helpers[place];
+  dialogue.condition('helper_free', (s) => helperOf(str(s, 'place')) === undefined);
+  const askHelper = (npc: string, place: string) => {
+    if (helperOf(place) !== undefined || minutes() >= minutesOf(config.helpersBefore) || phaseAt(minutes()) === 'flood') return false;
+    const sorrow = sorrows().find((x) => x.helper?.place === place);
+    if (sorrow === undefined || !w.mended.includes(sorrow.id)) return false;
+    w.helpers = { ...w.helpers, [place]: npc };
+    save('helpers');
+    // The twins go together; the one asked is the one who counts.
+    // Already warned, they keep to their routine instead of the hill until they go to the mark.
+    for (const t of twinsOf(npc))
+      schedule.override(`${NS}:${t}`, {
+        stops: [
+          ...(w.warned.includes(t) && minutesOf(warnBy()) < minutesOf(config.helpersGo) ? [{ at: warnBy(), place: ROUTINE }] : []),
+          { at: config.helpersGo, place },
+        ],
+      });
+    return true;
+  };
+  dialogue.action('ask_helper', (s) => {
+    askHelper(str(s, 'npc'), str(s, 'place'));
+  });
+  /** Starting the finale counts the townsfolk warned so far today. */
+  dialogue.action('warned_catchup', (s) => {
+    for (let i = 0; i < w.warned.length; i++) quests.progress(s.player, 'custom', 'warned');
+  });
   dialogue.condition('pinned', (s) => w.board[str(s, 'secret')] !== undefined);
   dialogue.condition('variant', (s) => (w.variants[str(s, 'secret')] ?? 'A') === (str(s, 'is') || 'A'));
 
@@ -761,7 +962,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     description: 'Shows the Cycle, loop number, time, flood hour, mended sorrows and warned count.',
     run: () => ({
       ok: true,
-      output: `Cycle ${w.cycle}, loop ${w.loop}, ${clockOf(minutes())} (${phaseAt(minutes())}), flood ${floodHour()}, mended [${w.mended.join(', ')}], warned ${w.warned.length}.`,
+      output: `Cycle ${w.cycle}, loop ${w.loop}, ${clockOf(minutes())} (${phaseAt(minutes())}), flood ${floodHour()}, mended [${w.mended.join(', ')}], warned ${w.warned.length}${w.sealed ? `, sealed; new Cycle in ${cycleIn()} s` : ''}.`,
     }),
   });
   ctx.command({
@@ -836,6 +1037,41 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     run: () => ({ ok: true, output: `It is ${clockOf(minutes())}, loop ${w.loop}. The flood comes at ${floodHour()}.` }),
   });
 
+  // Admin commands for the finale (testing and support).
+  ctx.command({
+    name: 'loop:warn',
+    role: 'admin',
+    usage: '<npc...>',
+    description: 'Warns townsfolk up Rookery Hill, as a player would (R29).',
+    run: (names) => {
+      const done = names.filter((n) => warn(n, null));
+      return { ok: done.length > 0, output: `Warned ${done.join(', ') || 'nobody'}: ${w.warned.length} of ${config.warnable}.` };
+    },
+  });
+  ctx.command({
+    name: 'loop:helper',
+    role: 'admin',
+    usage: '<npc> <place>',
+    description: 'Asks a finale helper to hold a mark (R30).',
+    run: ([npc, place]) =>
+      npc !== undefined && place !== undefined && askHelper(npc, place)
+        ? { ok: true, output: `${npc} will hold ${place} at ${config.helpersGo}.` }
+        : { ok: false, output: 'Usage: loop:helper <hal|bram|bess|maren> <sluice_wheel|bridge_mid|hill_gate>, before 18:00, their sorrow mended.' },
+  });
+  ctx.command({
+    name: 'loop:ending',
+    role: 'admin',
+    usage: '',
+    description: 'Plays the ending now (R31) and seals the town, as a completed finale would.',
+    run: () => {
+      const instance = town();
+      if (instance === undefined || w.sealed || endingAt !== null) return { ok: false, output: 'The town is sealed or the ending is already playing.' };
+      endingAt = 0;
+      finalists = ctx.players().filter((p) => ['active', 'ready', 'done'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
+      return { ok: true, output: 'The ending begins.' };
+    },
+  });
+
   /** Starts a new Cycle (R34, the world part): new seed and variants, Cycle state cleared, then the reset. */
   const newCycle = (seed?: number) => {
     w.cycle += 1;
@@ -847,14 +1083,22 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.ended_at = null;
     w.loop = 0;
     save('cycle', 'seed', 'variants', 'mended', 'board', 'sealed', 'ended_at', 'loop');
+    const instance = town();
+    if (instance !== undefined) drain(instance);
     reset();
   };
   ctx.command({
     name: 'loop:cycle',
     role: 'admin',
-    usage: 'new [seed]',
-    description: 'Starts a new Cycle, with a random seed or the one given.',
+    usage: 'new [seed] | after <seconds>',
+    description: 'Starts a new Cycle now (a random seed or the one given), or, after an ending, in so many real seconds.',
     run: ([verb, seed]) => {
+      if (verb === 'after') {
+        if (!w.sealed || seed === undefined || !/^\d+$/.test(seed)) return { ok: false, output: 'Usage, after an ending: loop:cycle after <seconds>' };
+        w.ended_at = Math.max(0, Math.ceil(config.newCycleAfterMs / 1000) - Number(seed));
+        save('ended_at');
+        return { ok: true, output: `A new Cycle starts in ${seed} seconds.` };
+      }
       if (verb !== 'new' || (seed !== undefined && !/^\d+$/.test(seed))) return { ok: false, output: 'Usage: loop:cycle new [seed]' };
       newCycle(seed === undefined ? undefined : Number(seed) >>> 0);
       return { ok: true, output: `Cycle ${w.cycle} (seed ${w.seed}): ${Object.entries(w.variants).map(([k, v]) => `${k}=${v}`).join(', ')}.` };
@@ -882,6 +1126,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     variant,
     setToday,
     today: () => w.today,
+    warn: (npc) => warn(npc, null),
+    warned: () => w.warned,
+    askHelper,
+    sealed: () => w.sealed,
+    cycleIn,
+    ending: () => endingAt !== null,
     onReset: (fn) => resetListeners.push(fn),
     onHour: (fn) => hourListeners.push(fn),
   };

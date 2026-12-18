@@ -60,20 +60,161 @@
       ],
       "choices": [
         {
+          "text": "Elias and Wren again?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:30",
+                "to": "08:30"
+              }
+            },
+            {
+              "flag": "memory.quarrel",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s7"
+              }
+            }
+          ],
+          "to": "s7_start"
+        },
+        {
+          "text": "Has Wren left anything with you?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "farewell_note"
+              }
+            }
+          ],
+          "to": "note_told"
+        },
+        {
+          "text": "Wren left you a note for her father.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_note",
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_note"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_note"
+              }
+            }
+          ],
+          "to": "note_given"
+        },
+        {
           "text": "What is this place?",
           "to": "place"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "I'll manage.",
@@ -107,16 +248,157 @@
       ],
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Elias and Wren again?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:30",
+                "to": "08:30"
+              }
+            },
+            {
+              "flag": "memory.quarrel",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s7"
+              }
+            }
+          ],
+          "to": "s7_start"
+        },
+        {
+          "text": "Has Wren left anything with you?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "farewell_note"
+              }
+            }
+          ],
+          "to": "note_told"
+        },
+        {
+          "text": "Wren left you a note for her father.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_note",
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_note"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_note"
+              }
+            }
+          ],
+          "to": "note_given"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "It did come. And it will again, unless we stop it.",
@@ -138,6 +420,31 @@
         {
           "run": "news"
         }
+      ],
+      "choices": [
+        {
+          "text": "Elias and Wren again?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:30",
+                "to": "08:30"
+              }
+            },
+            {
+              "flag": "memory.quarrel",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s7"
+              }
+            }
+          ],
+          "to": "s7_start"
+        }
       ]
     },
     "day": {
@@ -154,10 +461,105 @@
         {
           "run": "news"
         }
+      ],
+      "choices": [
+        {
+          "text": "Has Wren left anything with you?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "farewell_note"
+              }
+            }
+          ],
+          "to": "note_told"
+        },
+        {
+          "text": "Wren left you a note for her father.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_note",
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_note"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_note"
+              }
+            }
+          ],
+          "to": "note_given"
+        },
+        {
+          "text": "Goodbye."
+        }
       ]
     },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    "s7_start": {
+      "text": "Elias and Wren again. Every morning the same words. You'd think one of them would learn a new one.",
+      "choices": [
+        {
+          "text": "What are they really fighting about?",
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s7_clockmakers_grief"
+            }
+          ],
+          "to": "s7_started"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "s7_started": {
+      "text": "Not the bread, love. Ask Wren where she goes with that box of hers. Ask her when."
+    },
+    "note_told": {
+      "text": "How did you... She gave me this at supper. \"For Father, after.\" After what, I said. She wouldn't say."
+    },
+    "note_given": {
+      "text": "Take it, then. It's not mine to keep. But don't let her be on that ferry when he reads it. Please."
+    },
+    "warn_ok": {
+      "text": "You know about the note, so you know more than most. I'll bring the bread."
+    },
+    "warn_no": {
+      "text": "Leave my inn on a feeling? Give me a reason, love, not a feeling."
     }
   }
 }

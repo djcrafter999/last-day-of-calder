@@ -4,6 +4,42 @@
     {
       "if": [
         {
+          "check": "today",
+          "args": {
+            "flag": "wren_stays"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "home"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s7"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "home"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "06:00",
@@ -106,16 +142,77 @@
       "text": "Not now. Please.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -126,16 +223,77 @@
       "text": "Morning. Tamsin does a good loaf. Don't tell my father I said anything nice about anything.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -146,16 +304,77 @@
       "text": "Just looking at the glass on the stalls. It's all bad glass. Bubbles in everything.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -166,16 +385,77 @@
       "text": "It's quiet here. I like quiet. You can hear yourself decide things.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -186,16 +466,77 @@
       "text": "Bess lets me watch the carts go out. Don't ask why.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -218,16 +559,77 @@
           "to": "glass"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -241,16 +643,77 @@
       "text": "Supper. Last one here. ...Of the day, I mean. Last one of the day.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -273,16 +736,106 @@
           "to": "leaves"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "He should hear it from you, not a note.",
+          "if": [
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:30",
+                "to": "19:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            }
+          ],
+          "to": "stays"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -296,24 +849,172 @@
       "text": "Hello.",
       "choices": [
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
         }
       ]
     },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    "stays": {
+      "text": "...You've read it? No. Don't tell me. Gideon, go without me. I'm going home. If he begs, I'll stay. Maybe I want him to."
+    },
+    "home": {
+      "text": "Harrowgate can wait a day. He's my father. Even when he's being a clock.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "wren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "wren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "warn_ok": {
+      "text": "I'm not leaving. So I'd best stay alive, hadn't I? Up the hill."
+    },
+    "warn_no": {
+      "text": "Up the hill? I'll be on the ferry by then."
     }
   }
 }

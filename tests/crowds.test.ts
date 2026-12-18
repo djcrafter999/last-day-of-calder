@@ -29,10 +29,11 @@ scenario('Crowds: three market folk and three Low Town neighbours wander, after 
   const alice = await world.bot('alice');
   await world.advance({ seconds: 1 });
   const one = crowd('crowd_market')[0] as EntityId;
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 20; i++) {
     const p = town().entities.get(one, Position)!;
-    await alice.moveTo(p.x + 1, p.y);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) if ((await alice.moveTo(p.x + dx, p.y + dy)).ok) break;
     if ((await alice.intent('dialogue:talk', { entity: one })).ok) break;
+    await world.advance({ seconds: 1 });
   }
   await world.advance({ ticks: 1 });
   expect(alice.self().get(OpenDialogue)?.text).toContain('Apples, onions');

@@ -1,0 +1,30 @@
+{
+  "npc": "last-day-of-calder:wren_mere",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "last-day-of-calder:second_morning",
+          "is": "none"
+        }
+      ],
+      "to": "hello_new"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "hello_new": {
+      "text": "You're awake. Everyone else is down by the stones. Go and read them. They're for you, mostly.",
+      "do": [
+        {
+          "startQuest": "last-day-of-calder:second_morning"
+        }
+      ]
+    },
+    "hello": {
+      "text": "Father keeps checking his watch. I keep telling him it doesn't matter now. It's tomorrow."
+    }
+  }
+}

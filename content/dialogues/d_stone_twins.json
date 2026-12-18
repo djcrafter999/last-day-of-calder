@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s4",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Bram and Bess Hollis, carters. They held the bridge together.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_twins"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Bram and Bess Hollis, carters. They held the bridge together. And a line in chalk: \"{player} made us stand in the same place. Took long enough.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_twins"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "npc": "last-day-of-calder:elias_mere",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "last-day-of-calder:second_morning",
+          "is": "active"
+        },
+        {
+          "check": "stones_heard"
+        }
+      ],
+      "to": "last"
+    },
+    {
+      "to": "wait"
+    }
+  ],
+  "nodes": {
+    "wait": {
+      "text": "Go and hear them all first. They waited long enough to be heard."
+    },
+    "last": {
+      "text": "You've heard them. Good.",
+      "next": "last_2"
+    },
+    "last_2": {
+      "text": "(He takes the watch from his pocket, and stops it.) There. It's tomorrow.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "sat_with_elias"
+          }
+        }
+      ]
+    }
+  }
+}

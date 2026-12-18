@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s3",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Tobin and Maren Tully. Her lamp lit the way up the hill.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_lamp"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Tobin and Maren Tully. Her lamp lit the way up the hill. Scratched below: \"Thank you, {player}. He wrote to me. I read it in time.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_lamp"
+          }
+        }
+      ]
+    }
+  }
+}

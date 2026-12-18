@@ -60,16 +60,73 @@
           "to": "sung"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -85,8 +142,11 @@
     "sung": {
       "text": "You've got 'em all! Every word. You're a Rhyme-Keeper now, young 'un. Sing 'em loud."
     },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    "warn_ok": {
+      "text": "The clock's rhyme, you heard it. Then up we go, before the water reads the hour."
+    },
+    "warn_no": {
+      "text": "Sedge goes where the rhymes go. Sing me the clock one first."
     }
   }
 }

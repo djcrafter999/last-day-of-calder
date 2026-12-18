@@ -241,7 +241,10 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       tagCheck = check;
     },
     override: (id, o) => {
-      today.set(full(id), o);
+      // A later override takes over from its first stop; an earlier one's stops before that still hold.
+      const first = Math.min(...o.stops.map((st) => minutesOf(st.at)));
+      const kept = (today.get(full(id))?.stops ?? []).filter((st) => minutesOf(st.at) < first);
+      today.set(full(id), { stops: [...kept, ...o.stops].sort((a, b) => minutesOf(a.at) - minutesOf(b.at)) });
       current.delete(full(id));
     },
     resetAll,

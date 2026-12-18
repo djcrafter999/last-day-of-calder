@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s7",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Elias Marrow, clockmaker. He let the day end.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_clock"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Elias Marrow, clockmaker. He let the day end. Fine, careful letters: \"For {player}, who brought my daughter home.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_clock"
+          }
+        }
+      ]
+    }
+  }
+}

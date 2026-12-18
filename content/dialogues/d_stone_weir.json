@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s5",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Osric Hale, warden. He said it to the town, at the well, in time.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_weir"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Osric Hale, warden. He said it to the town, at the well, in time. Smaller, as if he carved it himself: \"{player} made me say it. I'm glad.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_weir"
+          }
+        }
+      ]
+    }
+  }
+}

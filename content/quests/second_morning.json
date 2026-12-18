@@ -1,0 +1,63 @@
+{
+  "name": "Second Morning",
+  "description": "Calder Mere, the morning after. The stones along the shore have something to say.",
+  "repeatable": false,
+  "stages": [
+    {
+      "text": "Hear the seven stones.",
+      "objectives": [
+        {
+          "custom": "stone_mill",
+          "count": 1,
+          "text": "The mill stone"
+        },
+        {
+          "custom": "stone_letter",
+          "count": 1,
+          "text": "The letter stone"
+        },
+        {
+          "custom": "stone_lamp",
+          "count": 1,
+          "text": "The lamp stone"
+        },
+        {
+          "custom": "stone_twins",
+          "count": 1,
+          "text": "The twins' stone"
+        },
+        {
+          "custom": "stone_weir",
+          "count": 1,
+          "text": "The weir stone"
+        },
+        {
+          "custom": "stone_bell",
+          "count": 1,
+          "text": "The bell stone"
+        },
+        {
+          "custom": "stone_clock",
+          "count": 1,
+          "text": "The clock stone"
+        }
+      ]
+    },
+    {
+      "text": "Sit with Elias and Wren.",
+      "objectives": [
+        {
+          "custom": "sat_with_elias",
+          "count": 1,
+          "text": "Sit with Elias and Wren"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "title.keeper": 1
+    }
+  },
+  "autoComplete": true
+}

@@ -27,6 +27,22 @@ export const LoopConfigSchema = z.strictObject({
   floodMinutes: z.number().int().min(1).default(30).describe('Game minutes the flood phase lasts (R3).'),
   waveMinutes: z.array(z.number().int().min(0)).default([0, 10, 20]).describe('Game minutes after the flood hour each wave rises (R3).'),
   listenSeconds: z.number().int().min(1).default(10).describe('Real seconds in a listen area that witness a secret (R17).'),
+  warnSorrow: z.string().default('s5').describe('The sorrow that unlocks warnings (R24, R29).'),
+  earlyWarnSorrow: z.string().default('s6').describe('The sorrow that sends the warned up early (R24).'),
+  warnBefore: Clock.default('19:00').describe('Warnings count until this time (R29).'),
+  warnHour: Clock.default('19:00').describe('When a warned townsperson starts up the hill (R29).'),
+  warnHourEarly: Clock.default('18:45').describe('The same, once the early-warn sorrow is mended.'),
+  warnable: z.number().int().min(1).default(15).describe('How many townsfolk can be warned (shown with the count).'),
+  hillPlace: z.string().default('rookery_hill').describe('Where the warned go.'),
+  helpersBefore: Clock.default('18:00').describe('Helpers must be asked before this time (R30).'),
+  helpersGo: Clock.default('19:15').describe('When asked helpers walk to their marks (R30).'),
+  hillRange: z.number().int().min(0).default(8).describe('Tiles from the hill mark that count as on Rookery Hill (R31 stage 3).'),
+  hillTorches: z.array(z.strictObject({ x: z.number().int(), y: z.number().int() })).default([]).describe('Where the ending lights the hill torches.'),
+  mereMap: z.string().default('last-day-of-calder:calder_mere').describe('Where the ending sends everyone (R31).'),
+  mereSpawn: z.strictObject({ x: z.number().int(), y: z.number().int() }).default({ x: 32, y: 29 }).describe('Where players arrive in the mere.'),
+  epilogueQuest: z.string().default('second_morning').describe('The epilogue quest (short ID).'),
+  rhymesQuest: z.string().default('side_sedges_rhymes').describe('Cleared by a new Cycle (R34).'),
+  finaleQuest: z.string().default('the_last_bell').describe('The finale quest (short ID).'),
   newCycleAfterMs: z.number().int().min(0).default(48 * 3_600_000).describe('Real ms after an ending before a new Cycle starts (R34); 0 never.'),
 });
 export type LoopConfig = z.output<typeof LoopConfigSchema>;
@@ -93,6 +109,15 @@ export const MomentSchema = z.strictObject({
   players: z.number().int().min(1).default(1).describe('Different players needed.'),
 });
 export type Moment = z.output<typeof MomentSchema>;
+
+/** `calder_ending`: the last lines of the ending scene, in the order they are spoken (R31). */
+export const EndingSchema = z.strictObject({
+  lines: z
+    .array(z.strictObject({ npc: z.string(), line: z.string().max(80) }))
+    .min(1)
+    .describe('One per warnable townsperson, in speaking order; each under 80 characters.'),
+});
+export type Ending = z.output<typeof EndingSchema>;
 
 /** Placed `calder_listen`: the area of an overheard secret. */
 export const ListenProps = z.strictObject({
@@ -186,6 +211,9 @@ export const BoardSent = defineEvent({
   broadcast: false,
 });
 
+/** The ending's white fade (R31): `white` fades the screen out, `clear` brings it back. */
+export const Fade = defineEvent({ name: 'loop:fade', schema: z.strictObject({ to: z.enum(['white', 'clear']) }), broadcast: false });
+
 /** `loop:board {}`: open the board panel (within 3 tiles of the Wakers' Board). */
 export const BoardIntent = defineIntent({ name: 'loop:board', schema: z.strictObject({}) });
 /** `loop:take {secret}`: take a pinned secret to heart from the board (R36). */
@@ -202,12 +230,13 @@ export const loopModule = defineModule({
     calder_sorrow: SorrowSchema,
     calder_loop_quest: LoopQuestSchema,
     calder_moment: MomentSchema,
+    calder_ending: EndingSchema,
   },
   // Secrets and sorrows stay on the server: the journal and board events carry what a player knows.
-  serverOnlyContent: ['calder_secret', 'calder_sorrow', 'calder_loop_quest', 'calder_moment'],
+  serverOnlyContent: ['calder_secret', 'calder_sorrow', 'calder_loop_quest', 'calder_moment', 'calder_ending'],
   entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
   intents: { BoardIntent, TakeIntent },
-  events: { StateChanged, HourStruck, MemoryGained, JournalSent, BoardSent },
+  events: { StateChanged, HourStruck, MemoryGained, JournalSent, BoardSent, Fade },
 });
 
 /** What other modules and scripts get from ctx.use('loop'). */
@@ -245,6 +274,18 @@ export interface LoopApi {
   /** Sets a world today flag: shared progress and overrides (R22). Players can never clear one (R28). */
   setToday(flag: string): boolean;
   today(): readonly string[];
+  /** Warns a townsperson (R29), as if by dialogue; false if already warned, too late, or warnings are locked. */
+  warn(npc: string): boolean;
+  /** Asks a finale helper (R30) to hold a mark; false if taken, too late, or their sorrow is not mended. */
+  askHelper(npc: string, place: string): boolean;
+  /** True from the ending until a new Cycle (R31): logins arrive in the mere, no reset runs. */
+  sealed(): boolean;
+  /** Real seconds until the next Cycle starts on its own, while sealed (R34). */
+  cycleIn(): number;
+  /** True while the ending scene plays. */
+  ending(): boolean;
+  /** Townsfolk warned this loop (short NPC IDs). */
+  warned(): readonly string[];
   /** Runs `fn` after each reset, with the new loop number. */
   onReset(fn: (loop: number) => void): void;
   /** Runs `fn` when a game hour begins. */

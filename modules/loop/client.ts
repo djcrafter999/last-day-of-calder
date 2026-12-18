@@ -1,6 +1,6 @@
 import { defineClient } from '@flagstone-engine/client';
 import type { z } from '@flagstone-engine/schema';
-import { BoardIntent, BoardSent, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf } from './shared.ts';
+import { BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
 type Board = z.output<(typeof BoardSent)['schema']>;
@@ -239,6 +239,13 @@ export const loop = defineClient(loopModule, (ctx) => {
   ctx.bind('KeyB', "Wakers' Board", () => {
     if (boardPanel.isOpen) boardPanel.close();
     else void ctx.send(BoardIntent, {});
+  });
+
+  // The ending's white fade (R31).
+  const white = el('div', 'position:fixed;inset:0;pointer-events:none;background:#fffdf6;opacity:0;transition:opacity 3s;z-index:20;');
+  document.body.append(white);
+  ctx.on(Fade, (f) => {
+    white.style.opacity = f.to === 'white' ? '1' : '0';
   });
 
   ctx.on(StateChanged, (s) => {

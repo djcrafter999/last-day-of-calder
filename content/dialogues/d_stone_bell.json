@@ -1,0 +1,40 @@
+{
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "deed.s6",
+          "min": 1
+        }
+      ],
+      "to": "thanks"
+    },
+    {
+      "to": "stone"
+    }
+  ],
+  "nodes": {
+    "stone": {
+      "text": "Pip Asher rang the bell at seven, and was not afraid.",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_bell"
+          }
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Pip Asher rang the bell at seven, and was not afraid. Then, wobbly: \"{player} was right behind me. Every rung.\"",
+      "do": [
+        {
+          "run": "progress",
+          "args": {
+            "objective": "stone_bell"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "from": "19:30",
+  "to": "19:40",
+  "quest": "last-day-of-calder:the_last_bell",
+  "advances": "marks_held",
+  "marks": [
+    {
+      "place": "sluice_wheel"
+    },
+    {
+      "place": "belfry",
+      "playerOnly": true
+    },
+    {
+      "place": "bridge_mid"
+    },
+    {
+      "place": "hill_gate"
+    }
+  ],
+  "helpers": 2,
+  "players": 2
+}

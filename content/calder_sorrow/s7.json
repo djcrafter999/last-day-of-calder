@@ -1,0 +1,30 @@
+{
+  "name": "The Clockmaker's Grief",
+  "quest": "last-day-of-calder:s7_clockmakers_grief",
+  "gate": "quarrel",
+  "requires": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "today": [
+    "wren_stays",
+    "elias_reconciled"
+  ],
+  "overrides": {
+    "wren_stays": [
+      {
+        "npc": "last-day-of-calder:wren",
+        "stops": [
+          {
+            "at": "now",
+            "place": "workshop"
+          }
+        ]
+      }
+    ]
+  }
+}
