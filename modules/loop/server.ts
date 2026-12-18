@@ -600,7 +600,34 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (want === undefined) return false;
     return quests.objectives(entity, quest).some((o) => o.text === want.text && !o.done);
   };
+  /** Glowing mark tiles (M3 risk): a pale light on each mark of a two-player moment while its window is open. */
+  const markLights = new Map<string, EntityId>();
+  const glowMarks = (instance: MapInstance, m: number) => {
+    const want = new Set<string>();
+    for (const [fullId, mo] of ctx.content('calder_moment')) {
+      const id = short(fullId);
+      if (mo.players < 2 || w.moments_done.includes(id) || m < minutesOf(mo.from) || m >= minutesOf(mo.to)) continue;
+      for (const mark of mo.marks) want.add(mark.place);
+    }
+    for (const [place, e] of markLights)
+      if (!want.has(place)) {
+        if (instance.entities.exists(e)) instance.entities.destroy(e);
+        markLights.delete(place);
+      }
+    for (const place of want) {
+      const known = markLights.get(place);
+      if (known !== undefined && instance.entities.exists(known)) continue;
+      const at = schedule.place(place);
+      if (at === undefined) continue;
+      const e = instance.entities.create();
+      instance.entities.set(e, Unsaved, {});
+      instance.entities.set(e, Position, { x: at.x, y: at.y, floor: at.floor, facing: 'south' });
+      lighting.setLight(e, { radius: 2, color: '#9fd8ff', intensity: 0.8, flicker: 0.15 });
+      markLights.set(place, e);
+    }
+  };
   const moments = (instance: MapInstance, m: number) => {
+    glowMarks(instance, m);
     for (const [fullId, mo] of ctx.content('calder_moment')) {
       const id = short(fullId);
       if (w.moments_done.includes(id) || m < minutesOf(mo.from) || m >= minutesOf(mo.to)) continue;

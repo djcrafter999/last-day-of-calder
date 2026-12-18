@@ -3,6 +3,7 @@ import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
+import { LightSource } from '@flagstone-engine/lighting/shared';
 import { expect } from 'vitest';
 import { type Bot, choose, put, talkTo, whereIs } from './helpers.ts';
 
@@ -151,4 +152,29 @@ scenario('R24 (S6), R39: mended, the bell tolls at nine; Pip climbs to the belfr
   expect(await arrives(world, 'pip', 'belfry', 60)).toBe(true);
   await skip(world, '19:10');
   expect(await arrives(world, 'pip', 'tower_base', 60)).toBe(true);
+});
+
+// ---------- M3 risk: glowing marks ----------
+scenario('Two-player moments: each mark glows during its window, and not after', async (t) => {
+  const world = await t.startGame(game);
+  await world.bot('alice');
+  const town = world.instance('last-day-of-calder:calder')!;
+  const lightsAt = (place: string) => {
+    const p = world.server.modules.use('schedule').place(place)!;
+    return town.index.inArea(p.floor, p.x, p.y, p.x, p.y).filter((e) => town.entities.has(e, LightSource)).length;
+  };
+  await skip(world, '15:59');
+  await world.advance({ seconds: 2 });
+  expect(lightsAt('bridge_mid')).toBe(0);
+  await skip(world, '16:01');
+  await world.advance({ seconds: 2 });
+  expect(lightsAt('bridge_mid')).toBe(1);
+  expect(lightsAt('chapel_steps')).toBe(1);
+  await skip(world, '16:20');
+  await world.advance({ seconds: 2 });
+  expect(lightsAt('bridge_mid')).toBe(0);
+  await skip(world, '18:01');
+  await world.advance({ seconds: 2 });
+  expect(lightsAt('spillway')).toBe(1);
+  expect(lightsAt('pike_bar')).toBe(1);
 });

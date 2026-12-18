@@ -332,7 +332,22 @@ actions every dialogue uses:
 | `hear` | action | Sets a memory to 1 if unset (the board, R36). |
 | `open_board` | action | Opens the board panel and counts `board_read`. |
 | `news` | action | The speaker's chat line with the hour and counts (R37). |
-| `progress` | action | Counts one of the player's own custom objectives (`got_dead_letter`, `riddle`, `told_ada`, `parcel`, `hymns_delivered`). |
+| `progress` | action | Counts one of the player's own custom objectives (`got_dead_letter`, `riddle`, `told_ada`, `parcel`, `hymns_delivered`, `boat_returned`, `sung`). |
+| `npc_at` | condition | A townsperson stands within `range` tiles of a place mark (`not` inverts): the gear bench only while Elias is away. |
+| `memories` | condition | The player holds at least `min` memories whose secret starts with `prefix` (Sedge's rhymes). |
+| `rhymes_catchup` | action | On starting Sedge's Rhymes, counts the rhymes already witnessed. |
+
+A secret may name a flag it `sets` on its witness: seeing the breach at
+the spillway sets `today.saw_breach`, which Osric's confession needs. Witnessing a `rhymes`
+secret counts one `rhyme` objective of Sedge's Rhymes, which is an
+ordinary quest and survives the reset.
+
+The journal is resent to its owner on arrival, after a reset, and within
+a real second whenever its today notes, deeds or titles change.
+
+Titles in chat: a chat filter appends a player's best title to each of
+their lines, " (Keeper of Calder)" over " (Ringer of the Last Bell)" over
+" (Rhyme-Keeper)".
 
 ### Routines (game-local module `schedule`)
 
@@ -375,16 +390,32 @@ set, the letter splashes off the Old Bridge at 12:00 (positional
 `splash`); while `ned_turned` is set and before 13:00, Ned reaching the
 ferry landing with an S2 waker within 5 tiles sets `letter_delivered`;
 with S2 mended, Gideon tells the square the county's news at 13:45;
-and from 18:00 Maren's lamp (a light) burns in her window, or at the
-hill gate once S3 is mended.
+from 18:00 Maren's lamp (a light) burns in her window, or at the
+hill gate once S3 is mended; both twins within 2 tiles of the well with an
+S4 waker within 6 sets `twins_reconciled`; once `osric_confessed` is set
+the market crowd walks to the well and one of them speaks; once
+`pip_rang` is set the bell tolls; and with S4 mended the Hollis cart (a
+sprite) stands at the bridge from 18:30, where the twins wait by it.
+
+A moment mark with `ready` counts only a player who has picked the
+dialogue choice that runs `moment_ready` this loop (Osric's "Say it to
+the town", Pip's "Every rung"). While a two-player moment's window is
+open, each of its marks glows (a pale blue light, radius 2), so players
+who split up can find their tile; the glow goes out when the window
+closes or the moment is done.
+
+Mended effects of S4-S6 (R24): the twins work Hollis Yard at 15:30 and
+wait by their cart at the bridge at 18:30; Osric walks up to the hill
+gate at 18:30 instead of drinking; Pip climbs to the belfry at 18:50 and
+is at the tower door after seven, and the bell tolls every hour (R39).
+Every townsperson offers a warning choice once S5 is mended; until M4
+brings the finale it leads to a placeholder answer, and warned townsfolk
+leaving at 18:45 comes with the finale (#44).
 
 Crowds are two `npc_spawner`s, three market folk around the square and
 three Low Town neighbours on Low Lane, wandering within 4 tiles, with
 hour-keyed small talk (`d_crowd`, `d_crowd_lowtown`) and a line about
 the county once S2 is mended.
-
-Until M3 gives Lettice her full day, she stands at the post office from
-12:45 to 14:30 only, so the Alto Line can be played there.
 
 ### Journal and HUD
 

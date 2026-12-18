@@ -183,6 +183,55 @@ scenario('R25: one waker at both marks of the twins moment in turn never complet
   expect(loop.today()).not.toContain('twins_met');
 });
 
+scenario('R25: one waker at the spillway, then at the Pike with Osric, never completes the breach moment', async (t) => {
+  const world = await t.startGame(game);
+  const loop = world.server.modules.use('loop');
+  const flags = world.server.modules.use('flags');
+  const alice = await world.bot('alice');
+  world.command('loop:mend s1');
+  world.command('loop:mend s2');
+  flags.set(id(alice), 'memory.weir_crack', 2);
+  await say(world, alice, '10:35', 'elias', "stone's weeping");
+  await say(world, alice, '17:05', 'osric', 'repair money');
+  await skip(world, '17:55');
+  await put(world, alice, 84, 4);
+  await skip(world, '18:00');
+  await world.advance({ seconds: 3 });
+  const bar = world.server.modules.use('schedule').place('pike_bar')!;
+  await put(world, alice, bar.x, bar.y + 1);
+  await say(world, alice, null, 'osric', 'Say it to the town');
+  await beside(world, alice, 'pike_bar');
+  await world.advance({ seconds: 5 });
+  await skip(world, '18:11');
+  await world.advance({ seconds: 2 });
+  expect(loop.today()).not.toContain('breach_and_warden');
+});
+
+scenario('R25: one waker at the belfry, then at the tower door with Pip, never completes the bell moment', async (t) => {
+  const world = await t.startGame(game);
+  const loop = world.server.modules.use('loop');
+  const flags = world.server.modules.use('flags');
+  const alice = await world.bot('alice');
+  flags.set(id(alice), 'memory.pip_fall', 2);
+  await say(world, alice, '08:05', 'lettice', 'Pip could ring it');
+  flags.set(id(alice), 'today.pip_trust', 1);
+  flags.set(id(alice), 'memory.bell_jammed', 2);
+  await skip(world, '15:30');
+  await put(world, alice, 40, 31);
+  await use(world, alice, "Elias's gear bench", 'Take the gear key.');
+  await put(world, alice, 31, 38, 2);
+  await use(world, alice, 'The Tide Bell', 'Work the gear loose.');
+  await skip(world, '18:55');
+  await put(world, alice, 33, 39, 2);
+  await world.advance({ seconds: 3 });
+  await put(world, alice, 32, 40);
+  await say(world, alice, '18:56', 'pip', "I'll be right behind you");
+  await goTo(world, alice, 'tower_base', 0, 1);
+  await skip(world, '19:06');
+  await world.advance({ seconds: 2 });
+  expect(loop.today()).not.toContain('pip_rang');
+});
+
 // ---------- S5 ----------
 scenario(
   'S5 and R26: hidden until S1 and S2 are mended; the breach and the warden at six; the confession at the well: mended',
