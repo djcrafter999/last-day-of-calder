@@ -1,3 +1,4 @@
+import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
@@ -111,9 +112,49 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
     for (const id of routines().keys()) place(instance, id, stopAt(id, m), marks);
   };
 
-  /** Walks townsfolk to their stops (R11). Paused while someone talks to them (R12, `pause` hook). */
+  /** Talk pauses (R12): townsperson -> tick the pause began; after a leaving line, a tick before which it will not pause again. */
+  const paused = new Map<EntityId, number>();
+  const leftAt = new Map<EntityId, number>();
+  const pauseTicks = () => ctx.world.ticksFor(config.pauseMs);
+  /** Who is talking to each townsperson now. */
+  const talkers = (): Map<EntityId, EntityId[]> => {
+    const out = new Map<EntityId, EntityId[]>();
+    if (!ctx.has('dialogue')) return out;
+    const dialogue = ctx.use('dialogue');
+    for (const p of ctx.players()) {
+      const speaker = dialogue.current(p.entity)?.speaker;
+      if (speaker == null) continue;
+      out.set(speaker as EntityId, [...(out.get(speaker as EntityId) ?? []), p.entity]);
+    }
+    return out;
+  };
+  const pause = (instance: MapInstance, id: string, e: EntityId, with_: readonly EntityId[] | undefined): boolean => {
+    const now = ctx.world.tick;
+    if (with_ === undefined || (leftAt.get(e) ?? -1) > now) {
+      paused.delete(e);
+      return false;
+    }
+    const since = paused.get(e);
+    if (since === undefined) {
+      paused.set(e, now);
+      const mov = instance.entities.get(e, Movement);
+      if (mov !== undefined) instance.entities.set(e, Movement, { ...mov, path: [] });
+      return true;
+    }
+    if (now - since < pauseTicks()) return true;
+    // Time to go: the leaving line, the dialogue closes, and it walks on.
+    const leaving = routines().get(id)?.leaving ?? '';
+    const name = ctx.use('npc').npc(id)?.name ?? '';
+    for (const p of with_) ctx.use('dialogue').close(p);
+    if (ctx.has('chat') && leaving !== '') ctx.use('chat').system(`${name}: "${leaving}"`, with_);
+    paused.delete(e);
+    leftAt.set(e, now + pauseTicks());
+    current.delete(id);
+    return false;
+  };
+
+  /** Walks townsfolk to their stops (R11), pausing while someone talks to them (R12). */
   let booted = false;
-  const paused = new Set<EntityId>();
   ctx.system({
     id: 'schedule:routines',
     every: ctx.world.ticksFor(1000),
@@ -126,6 +167,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       }
       const marks = places();
       const m = minutes();
+      const talking = talkers();
       for (const id of routines().keys()) {
         const stop = stopAt(id, m);
         const key = stop === undefined ? '' : `${stop.at} ${stop.place}`;
@@ -143,7 +185,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
           place(instance, id, stop, marks);
           continue;
         }
-        if (paused.has(e)) continue;
+        if (pause(instance, id, e, talking.get(e))) continue;
         const pos = instance.entities.get(e, Position);
         if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e))) {
           current.set(id, key);

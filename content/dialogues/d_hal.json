@@ -1,0 +1,7 @@
+{
+  "npc": "last-day-of-calder:hal",
+  "start": "hello",
+  "nodes": {
+    "hello": { "text": "Morning. Flour in the air, debt in the post. What is it?" }
+  }
+}

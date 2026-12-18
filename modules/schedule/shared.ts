@@ -39,7 +39,7 @@ export const scheduleModule = defineModule({
   id: 'schedule',
   version: '0.1.0',
   dependsOn: ['npc', 'lighting'],
-  optionalDependsOn: ['dialogue'],
+  optionalDependsOn: ['dialogue', 'chat'],
   configSchema: ScheduleConfigSchema,
   contentTypes: { calder_routine: RoutineSchema },
   entityTypes: { calder_mark: MarkProps, calder_door: DoorProps },
