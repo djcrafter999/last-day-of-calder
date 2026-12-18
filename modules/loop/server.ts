@@ -1037,6 +1037,41 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     run: () => ({ ok: true, output: `It is ${clockOf(minutes())}, loop ${w.loop}. The flood comes at ${floodHour()}.` }),
   });
 
+  // Admin commands for the finale (testing and support).
+  ctx.command({
+    name: 'loop:warn',
+    role: 'admin',
+    usage: '<npc...>',
+    description: 'Warns townsfolk up Rookery Hill, as a player would (R29).',
+    run: (names) => {
+      const done = names.filter((n) => warn(n, null));
+      return { ok: done.length > 0, output: `Warned ${done.join(', ') || 'nobody'}: ${w.warned.length} of ${config.warnable}.` };
+    },
+  });
+  ctx.command({
+    name: 'loop:helper',
+    role: 'admin',
+    usage: '<npc> <place>',
+    description: 'Asks a finale helper to hold a mark (R30).',
+    run: ([npc, place]) =>
+      npc !== undefined && place !== undefined && askHelper(npc, place)
+        ? { ok: true, output: `${npc} will hold ${place} at ${config.helpersGo}.` }
+        : { ok: false, output: 'Usage: loop:helper <hal|bram|bess|maren> <sluice_wheel|bridge_mid|hill_gate>, before 18:00, their sorrow mended.' },
+  });
+  ctx.command({
+    name: 'loop:ending',
+    role: 'admin',
+    usage: '',
+    description: 'Plays the ending now (R31) and seals the town, as a completed finale would.',
+    run: () => {
+      const instance = town();
+      if (instance === undefined || w.sealed || endingAt !== null) return { ok: false, output: 'The town is sealed or the ending is already playing.' };
+      endingAt = 0;
+      finalists = ctx.players().filter((p) => ['active', 'ready', 'done'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
+      return { ok: true, output: 'The ending begins.' };
+    },
+  });
+
   /** Starts a new Cycle (R34, the world part): new seed and variants, Cycle state cleared, then the reset. */
   const newCycle = (seed?: number) => {
     w.cycle += 1;

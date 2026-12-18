@@ -334,3 +334,19 @@ scenario(
   },
   120_000,
 );
+
+scenario('Admin: loop:warn and loop:helper as players would; loop:ending plays the ending and seals the town', async (t) => {
+  const world = await t.startGame(game);
+  const loop = world.server.modules.use('loop');
+  const alice = await world.bot('alice');
+  for (let i = 1; i <= 7; i++) world.command(`loop:mend s${i}`);
+  await skip(world, '09:00');
+  world.command('loop:warn hal pip tamsin');
+  expect(loop.warned()).toEqual(['hal', 'pip', 'tamsin']);
+  world.command('loop:helper maren hill_gate');
+  world.command('loop:ending');
+  for (let i = 0; i < 120 && !loop.sealed(); i++) await world.advance({ seconds: 1 });
+  expect(loop.sealed()).toBe(true);
+  await world.advance({ seconds: 2 });
+  expect(world.server.world.instanceOf(id(alice))?.mapId).toBe(`${NS}calder_mere`);
+});

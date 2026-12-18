@@ -464,7 +464,9 @@ The loop number does not change. While sealed, logins on `calder`
 runs. A new Cycle starts 48 real hours after the ending (loop config
 `newCycleAfterMs`, counted in real seconds and kept in the store), or by
 `loop:cycle new`; `loop:cycle after <seconds>` brings the automatic one
-closer. A new Cycle drains the flood, unseals the town and runs the
+closer. For testing and support, `loop:warn <npc...>`, `loop:helper <npc>
+<place>` and `loop:ending` do what a player's warning, a helper's ask and
+a completed finale would. A new Cycle drains the flood, unseals the town and runs the
 reset, which brings everyone from the mere to a bed. Each character's
 first reset in a new Cycle (online at the time, or at the next login)
 clears its `memory.*` flags and an unfinished Sedge's Rhymes; deeds,
