@@ -344,7 +344,9 @@ stop depend on a mended sorrow (`s1`, `!s1`) or a Cycle variant
 each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
-writers can move a stop without code.
+writers can move a stop without code. Two townsfolk who meet head-on in a doorway
+would wait for each other for ever: after three still seconds, the one
+with a free tile to its side steps aside, and both walks go on.
 
 ### Memories, secrets and the board
 
