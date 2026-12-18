@@ -420,7 +420,7 @@ the county once S2 is mended.
 ### Journal and HUD
 
 Client panels from the `loop` module: the clock HUD (top centre), the
-journal (J) with three tabs (Memories, Today, The Town), and the board
+journal (J) with three tabs (Memories, Today, The Town; T turns the page), and the board
 panel. The quest tracker (top right) and quest log (L) are the quests
 module's own.
 

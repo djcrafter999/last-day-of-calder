@@ -230,6 +230,12 @@ export const loop = defineClient(loopModule, (ctx) => {
       };
     },
   });
+  // T turns the journal's page while it is open (the tabs are also buttons).
+  ctx.bind('KeyT', 'Journal: next tab', () => {
+    if (journalBody === null) return;
+    tab = tab === 'memories' ? 'today' : tab === 'today' ? 'town' : 'memories';
+    drawJournal();
+  });
   ctx.bind('KeyB', "Wakers' Board", () => {
     if (boardPanel.isOpen) boardPanel.close();
     else void ctx.send(BoardIntent, {});
