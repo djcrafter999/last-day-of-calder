@@ -1,6 +1,6 @@
 {
   "name": "Osric Hale",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:osric",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

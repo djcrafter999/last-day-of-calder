@@ -1,6 +1,6 @@
 {
   "name": "Elias, the morning after",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:elias_mere",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

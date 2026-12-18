@@ -1,6 +1,6 @@
 {
   "name": "Tamsin Reed",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:tamsin",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

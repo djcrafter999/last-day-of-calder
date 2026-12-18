@@ -1,0 +1,35 @@
+{
+  "image": "wren_mere.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.97
+  },
+  "animations": {
+    "idle": {
+      "frames": [6],
+      "ms": 1000
+    },
+    "walk": {
+      "frames": [6],
+      "ms": 1000
+    },
+    "idle_north": {
+      "frames": [0],
+      "ms": 1000
+    },
+    "idle_west": {
+      "frames": [3],
+      "ms": 1000
+    },
+    "idle_south": {
+      "frames": [6],
+      "ms": 1000
+    },
+    "idle_east": {
+      "frames": [9],
+      "ms": 1000
+    }
+  }
+}

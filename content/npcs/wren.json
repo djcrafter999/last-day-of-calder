@@ -1,6 +1,6 @@
 {
   "name": "Wren Marrow",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:wren",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

@@ -9,7 +9,83 @@ was picked, and which asset it fills, is in
 
 | What | Files in `content/` | Source | License |
 |------|---------------------|--------|---------|
-| Placeholder tiles and sprites | `tilesets/placeholder-tileset.png`, `sprites/placeholder-*.png` | Flagstone template | MIT |
+| Placeholder tiles and sprites | `tilesets/placeholder-tileset.png`, `sprites/placeholder-objects.png` | Flagstone template | MIT |
+| Characters (20 sheets) | `sprites/<name>.png` for the wakers and every NPC | Universal LPC Spritesheet Character Generator layers, see below | OGA-BY 3.0, CC-BY 3.0, CC0 (per layer) |
+
+### Characters: layers from the Universal LPC Spritesheet Character Generator
+
+`sprites/character.png` (the wakers), the 16 townsfolk, `crowd_market`,
+`crowd_lowtown`, `drowned_clockmaker` (Elias recoloured), `elias_mere` and
+`wren_mere` are built by `tools/make-characters.py` from layers of the
+[Universal LPC Spritesheet Character Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator)
+(recoloured with its palettes). Each layer is used under the license named
+below, one of the options its authors offer; the script refuses a layer
+with no CC0, OGA-BY or CC-BY option. Our edits (recolours, the
+Clockmaker) are under the same license as the layer.
+
+All authors: Ahmad3366, Benjamin K. Smith (BenCreating), bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), kheftel, Lanea Zimmerman (Sharm), Mandi Paugh, Manuel Riecke (MrBeast), Marcel van de Steeg (MadMarcel), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), thecilekli, TheraHedwig.
+
+| Layer | Authors | License used |
+|-------|---------|--------------|
+| `beards/beard/medium` | ElizaWy | OGA-BY 3.0 |
+| `beards/beard/winter` | bluecarrot16 | CC0 |
+| `body/bodies/child` | bluecarrot16, Benjamin K. Smith (BenCreating), ElizaWy, MuffinElZangano, Durrani, Nila122, kheftel, Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `body/bodies/female` | Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `body/bodies/male` | bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy), TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `body/bodies/teen` | bluecarrot16, Evert, TheraHedwig, Benjamin K. Smith (BenCreating), MuffinElZangano, Durrani, Pierre Vigier (pvigier), Eliza Wyatt (ElizaWy), Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `cape/solid/bg` | Nila122, JaidynReiman | OGA-BY 3.0 |
+| `cape/solid/fg` | bluecarrot16, JaidynReiman | OGA-BY 3.0 |
+| `dress/bodice` | bluecarrot16, Matthew Krohn (makrohn), Lanea Zimmerman (Sharm) | OGA-BY 3.0 |
+| `facial/glasses/halfmoon` | ElizaWy | OGA-BY 3.0 |
+| `feet/boots/basic` | JaidynReiman, bluecarrot16, Nila122 | OGA-BY 3.0 |
+| `feet/shoes` | JaidynReiman, bluecarrot16, Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `hair/balding` | ElizaWy | OGA-BY 3.0 |
+| `hair/bangs_bun` | ElizaWy, bluecarrot16 | CC0 |
+| `hair/bob` | ElizaWy, bluecarrot16 | CC0 |
+| `hair/buzzcut` | ElizaWy | OGA-BY 3.0 |
+| `hair/cowlick` | ElizaWy, bluecarrot16 | CC0 |
+| `hair/curly_long` | ElizaWy | OGA-BY 3.0 |
+| `hair/curtains` | Mandi Paugh, bluecarrot16 | CC-BY 3.0 |
+| `hair/halfmessy` | Nila122, bluecarrot16 | OGA-BY 3.0 |
+| `hair/high_ponytail` | JaidynReiman, ElizaWy, bluecarrot16 | OGA-BY 3.0 |
+| `hair/long_messy` | Mandi Paugh, bluecarrot16 | CC-BY 3.0 |
+| `hair/long_straight` | JaidynReiman, thecilekli, bluecarrot16 | CC0 |
+| `hair/parted3` | ElizaWy | OGA-BY 3.0 |
+| `hair/plain` | JaidynReiman, Manuel Riecke (MrBeast), Joe White | OGA-BY 3.0 |
+| `hair/wavy` | JaidynReiman, Nila122 | OGA-BY 3.0 |
+| `hair/wavy/child` | Nila122 | OGA-BY 3.0 |
+| `hat/cloth/hood` | Johannes Sjölund (wulax), JaidynReiman | OGA-BY 3.0 |
+| `hat/pirate/bicorne/athwart` | bluecarrot16 | OGA-BY 3.0 |
+| `hat/pirate/kerchief` | bluecarrot16, JaidynReiman, Nila122 | OGA-BY 3.0 |
+| `hat/pirate/tricorne` | bluecarrot16 | OGA-BY 3.0 |
+| `head/heads/human/child` | Stephen Challener (Redshrike), kheftel, bluecarrot16 | OGA-BY 3.0 |
+| `head/heads/human/female` | bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `head/heads/human/female_elderly` | Benjamin K. Smith (BenCreating), Eliza Wyatt (ElizaWy), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `head/heads/human/male` | bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `head/heads/human/male_elderly` | Benjamin K. Smith (BenCreating), Eliza Wyatt (ElizaWy), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `head/heads/human/male_gaunt` | Stephen Challener (Redshrike), bluecarrot16 | OGA-BY 3.0 |
+| `head/heads/human/male_small` | ElizaWy, Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `legs/pants/child` | Nila122 | OGA-BY 3.0 |
+| `legs/pants/male` | bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `legs/pants/thin` | bluecarrot16, JaidynReiman, ElizaWy, Joe White, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) | OGA-BY 3.0 |
+| `legs/skirts/belle` | bluecarrot16, Matthew Krohn (makrohn), Lanea Zimmerman (Sharm) | OGA-BY 3.0 |
+| `legs/skirts/child` | Nila122 | OGA-BY 3.0 |
+| `legs/skirts/plain` | bluecarrot16, Pierre Vigier (pvigier), Johannes Sjölund (wulax), Ahmad3366, JaidynReiman | OGA-BY 3.0 |
+| `neck/capeclip` | bluecarrot16, JaidynReiman | OGA-BY 3.0 |
+| `neck/cravat` | bluecarrot16 | OGA-BY 3.0 |
+| `neck/jabot` | bluecarrot16 | OGA-BY 3.0 |
+| `torso/aprons/apron` | Nila122 | OGA-BY 3.0 |
+| `torso/aprons/apron_full` | ElizaWy, bluecarrot16 | OGA-BY 3.0 |
+| `torso/aprons/apron_half` | ElizaWy, bluecarrot16 | OGA-BY 3.0 |
+| `torso/aprons/suspenders` | ElizaWy, JaidynReiman | OGA-BY 3.0 |
+| `torso/clothes/blouse_longsleeve` | bluecarrot16, ElizaWy, Lanea Zimmerman (Sharm) | OGA-BY 3.0 |
+| `torso/clothes/longsleeve/longsleeve2` | ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `torso/clothes/longsleeve/longsleeve2_buttoned` | ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `torso/clothes/longsleeve/longsleeve2_cardigan` | ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `torso/clothes/longsleeve/longsleeve2_scoop` | ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `torso/clothes/shirt/child` | Nila122 | OGA-BY 3.0 |
+| `torso/clothes/tunic` | bluecarrot16, JaidynReiman, Matthew Krohn (makrohn), Marcel van de Steeg (MadMarcel), Stephen Challener (Redshrike), Johannes Sjölund (wulax) | OGA-BY 3.0 |
+| `torso/waist/sash` | bluecarrot16, Nila122 | OGA-BY 3.0 |
 
 ## Chosen, not yet imported
 
@@ -27,7 +103,6 @@ Move a line up to "Imported", with its files, when it lands in
 | [LPC] City inside | Reemax, Sharm, HughSpectrum (see its `credits.txt`) | https://opengameart.org/content/lpc-city-inside | CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0 (share-alike: tile art only) |
 | [LPC] House interior and decorations | Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm) and others (see its `credits.txt`) | https://opengameart.org/content/lpc-house-interior-and-decorations | CC-BY-SA 3.0 / GPL 3.0, to confirm in `credits.txt` (share-alike: tile art only) |
 | [LPC] Terrains (gravestone for the memorial stones) | bluecarrot16 and others (see `CREDITS-terrain.txt`) | https://opengameart.org/content/lpc-terrains-repacked | CC-BY-SA 3.0 / GPL 3.0 (share-alike: tile art only) |
-| Universal LPC Spritesheet Character Generator (characters) | per layer, from the generator's credits export | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | OGA-BY 3.0, CC-BY 3.0+ or CC0 layers only |
 | game-icons.net (HUD, journal, board icons; stone signs) | per icon (Lorc, Delapouite and others) | https://game-icons.net | CC-BY 3.0 |
 | UI Pack: Adventure | Kenney | https://kenney.nl/assets/ui-pack-adventure | CC0 |
 | UI Pack: RPG Expansion | Kenney | https://opengameart.org/content/ui-pack-rpg-extension | CC0 |

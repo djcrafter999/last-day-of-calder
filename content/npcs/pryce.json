@@ -1,6 +1,6 @@
 {
   "name": "Augustin Pryce",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:pryce",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

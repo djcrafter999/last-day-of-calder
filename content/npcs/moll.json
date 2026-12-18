@@ -1,6 +1,6 @@
 {
   "name": "Moll Dunning",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:moll",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

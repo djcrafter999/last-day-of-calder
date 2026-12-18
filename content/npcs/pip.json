@@ -1,6 +1,6 @@
 {
   "name": "Pip Asher",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:pip",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

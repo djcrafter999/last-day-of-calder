@@ -1,0 +1,51 @@
+{
+  "image": "sedge.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.97
+  },
+  "animations": {
+    "idle": {
+      "frames": [18],
+      "ms": 1000
+    },
+    "walk": {
+      "frames": [19, 20, 21, 22, 23, 24, 25, 26],
+      "ms": 90
+    },
+    "idle_north": {
+      "frames": [0],
+      "ms": 1000
+    },
+    "walk_north": {
+      "frames": [1, 2, 3, 4, 5, 6, 7, 8],
+      "ms": 90
+    },
+    "idle_west": {
+      "frames": [9],
+      "ms": 1000
+    },
+    "walk_west": {
+      "frames": [10, 11, 12, 13, 14, 15, 16, 17],
+      "ms": 90
+    },
+    "idle_south": {
+      "frames": [18],
+      "ms": 1000
+    },
+    "walk_south": {
+      "frames": [19, 20, 21, 22, 23, 24, 25, 26],
+      "ms": 90
+    },
+    "idle_east": {
+      "frames": [27],
+      "ms": 1000
+    },
+    "walk_east": {
+      "frames": [28, 29, 30, 31, 32, 33, 34, 35],
+      "ms": 90
+    }
+  }
+}

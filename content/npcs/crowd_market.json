@@ -1,6 +1,6 @@
 {
   "name": "Market folk",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:crowd_market",
   "speedMs": 600,
   "faction": "townsfolk",
   "attackable": false,
