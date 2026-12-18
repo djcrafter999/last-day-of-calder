@@ -15,7 +15,7 @@
       "place": "market_stalls"
     },
     {
-      "at": "11:00",
+      "at": "10:45",
       "place": "chapel"
     },
     {
@@ -23,7 +23,7 @@
       "place": "hollis_yard"
     },
     {
-      "at": "15:00",
+      "at": "14:30",
       "place": "inn_rooms"
     },
     {
@@ -31,7 +31,7 @@
       "place": "inn_hall"
     },
     {
-      "at": "18:30",
+      "at": "18:00",
       "place": "ferry_landing",
       "when": [
         "!s7"

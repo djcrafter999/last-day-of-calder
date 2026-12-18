@@ -70,7 +70,7 @@
   {"id":"chapel_stairs_down","type":"stairs","x":51,"y":37,"floor":1,"props":{"to":{"floor":0,"x":52,"y":37}}},
   {"id":"mark_chapel","type":"calder_mark","x":54,"y":39,"props":{"place":"chapel"}},
   {"id":"mark_chapel_loft","type":"calder_mark","x":56,"y":38,"floor":1,"props":{"place":"chapel_loft"}},
-  {"id":"mark_chapel_steps","type":"calder_mark","x":54,"y":43,"props":{"place":"chapel_steps"}},
+  {"id":"mark_chapel_steps","type":"calder_mark","x":56,"y":43,"props":{"place":"chapel_steps"}},
   {"id":"mark_chapel_yard","type":"calder_mark","x":51,"y":44,"props":{"place":"chapel_yard"}},
   {"id":"mark_rookery_path","type":"calder_mark","x":72,"y":45,"props":{"place":"rookery_path"}},
   {"id":"mark_hill_gate","type":"calder_mark","x":72,"y":42,"props":{"place":"hill_gate"}},

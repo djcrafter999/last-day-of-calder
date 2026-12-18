@@ -152,7 +152,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   Routines): a list of stops, each a time and a place mark. At a stop's
   time the NPC walks to the stop by pathfinding at its own speed
   (townsfolk step every 500 ms, players every 250 ms). Routines leave at
-  least 10 game minutes between stops so walks finish before the next.
+  least 10 game minutes between stops so walks finish before the next,
+  and a townsperson a secret or moment needs sets off early enough to
+  stand on its mark when the window opens (`tests/windows.test.ts` plays
+  a whole day for each set of variants and checks every window). No
+  mark stands in front of a door: one standing there blocks the way.
 - **R12.** While a player talks to a townsperson, its walk pauses. After
   30 real seconds of pause it says its routine's leaving line ("The mill
   won't wait, friend.") and the dialogue closes.
