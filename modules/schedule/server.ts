@@ -14,6 +14,9 @@ const minutesOf = (text: string) => {
 /** Override stops use this place to hand the NPC back to its routine. */
 const ROUTINE = 'routine';
 
+/** Within a step of a place, on its floor: where a townsperson counts as arrived. */
+export const near = (a: Place, b: Place) => a.floor === b.floor && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) <= 1;
+
 export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   const { config } = ctx;
   const npc = ctx.use('npc');
@@ -98,6 +101,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
 
   const resetAll = () => {
     today.clear();
+    placeAll();
+  };
+  const placeAll = () => {
     const instance = town();
     if (instance === undefined) return;
     const marks = places();
@@ -139,10 +145,10 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
         }
         if (paused.has(e)) continue;
         const pos = instance.entities.get(e, Position);
-        const there = pos !== undefined && pos.x === to.x && pos.y === to.y && pos.floor === to.floor;
-        if (key !== current.get(id) || (!there && idle(instance, e))) {
+        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e))) {
           current.set(id, key);
-          walk(instance, e, to);
+          // Several townsfolk can share a place (the Pike's bar): stand beside whoever is on the mark.
+          walk(instance, e, instance.isOccupied(to.x, to.y, to.floor, e) ? (instance.findFreeTile(to) ?? to) : to);
         }
       }
     },
@@ -165,5 +171,6 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       current.delete(full(id));
     },
     resetAll,
+    placeAll,
   };
 });

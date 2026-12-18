@@ -58,5 +58,6 @@
   {"id":"mark_pike_bar","type":"calder_mark","x":40,"y":61,"props":{"place":"pike_bar"}},
   {"id":"mark_pike_backroom","type":"calder_mark","x":45,"y":60,"props":{"place":"pike_backroom"}},
   {"id":"mark_pike_window","type":"calder_mark","x":38,"y":63,"props":{"place":"pike_window"}},
+  {"id":"mark_weir_bank","type":"calder_mark","x":84,"y":9,"props":{"place":"weir_bank"}},
   {"id":"mark_low_lane","type":"calder_mark","x":32,"y":66,"props":{"place":"low_lane"}}
 ]

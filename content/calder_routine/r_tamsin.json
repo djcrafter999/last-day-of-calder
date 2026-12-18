@@ -1,0 +1,22 @@
+{
+  "npc": "last-day-of-calder:tamsin",
+  "leaving": "There's breakfast to lay, love. Mind the step.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "inn_hall"
+    },
+    {
+      "at": "08:30",
+      "place": "market_stalls"
+    },
+    {
+      "at": "10:00",
+      "place": "inn_hall"
+    },
+    {
+      "at": "19:00",
+      "place": "inn_door"
+    }
+  ]
+}

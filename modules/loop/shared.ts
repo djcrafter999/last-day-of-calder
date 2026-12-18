@@ -131,7 +131,7 @@ export const HourStruck = defineEvent({
 export const loopModule = defineModule({
   id: 'loop',
   version: '0.1.0',
-  dependsOn: ['flags', 'quests', 'dialogue', 'lighting', 'chat'],
+  dependsOn: ['schedule', 'flags', 'quests', 'dialogue', 'lighting', 'chat'],
   optionalDependsOn: ['npc', 'audio'],
   configSchema: LoopConfigSchema,
   contentTypes: {

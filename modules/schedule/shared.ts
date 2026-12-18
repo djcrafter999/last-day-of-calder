@@ -71,6 +71,8 @@ export interface ScheduleApi {
   override(npc: string, today: TodayOverride): void;
   /** Clears today overrides and puts every townsperson at its stop for now (R13, reset step 5). */
   resetAll(): void;
+  /** Puts every townsperson at its stop for now, keeping today overrides (after the clock jumps). */
+  placeAll(): void;
 }
 
 declare module '@flagstone-engine/sim' {

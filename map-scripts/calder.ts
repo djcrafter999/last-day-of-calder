@@ -158,6 +158,9 @@ export default (b: MapBuilder): string => {
   mark(m, 'pike_backroom', 45, 60);
   mark(m, 'pike_window', 38, 63);
 
+  // The weir road's end, at the weir (the weir itself is painted in M2).
+  mark(m, 'weir_bank', 84, 9);
+
   // Low Lane, west end.
   mark(m, 'low_lane', 32, 66);
 

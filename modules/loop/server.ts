@@ -3,6 +3,7 @@ import type { DialogueScope } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/quests/shared';
+import type {} from '../schedule/shared.ts';
 import { defineServer } from '@flagstone-engine/server';
 import {
   type LoopApi,
@@ -54,6 +55,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const lighting = ctx.use('lighting');
   const chat = ctx.use('chat');
   const dialogue = ctx.use('dialogue');
+  const schedule = ctx.use('schedule');
 
   // The store holds one key per world field, so a restart continues the Cycle.
   const w: World = fresh();
@@ -67,6 +69,14 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   save(...(Object.keys(w) as (keyof World)[]));
 
   const minutes = () => lighting.fraction() * 24 * 60;
+
+  // Routine stops tagged with a sorrow (`s1`, `!s1`) or a variant (`pryce_forgery=A`).
+  schedule.setTagCheck((tag) => {
+    if (tag.startsWith('!')) return !w.mended.includes(tag.slice(1));
+    const [secret, variant] = tag.split('=');
+    if (variant !== undefined) return (w.variants[secret ?? ''] ?? 'A') === variant;
+    return w.mended.includes(tag);
+  });
   const floodHour = () => (w.mended.includes(config.floodSorrow) ? config.floodHourMended : config.floodHour);
   const floodStart = () => minutesOf(floodHour());
   const floodEnd = () => floodStart() + config.floodMinutes;
@@ -94,6 +104,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.helpers = {};
     w.plans = {};
     lighting.setTime(config.dayStart);
+    schedule.resetAll();
     w.loop += 1;
     save('today', 'warned', 'moments_done', 'helpers', 'plans', 'loop');
     lastHour = Math.floor(dayStart / 60);
@@ -149,6 +160,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     const target = minutesOf(to);
     if (!/^\d\d:\d\d$/.test(to) || target <= minutes() || target >= floodEnd()) return false;
     lighting.setTime(to);
+    schedule.placeAll();
     return true;
   };
 

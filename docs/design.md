@@ -157,10 +157,15 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   30 real seconds of pause it says its routine's leaving line ("The mill
   won't wait, friend.") and the dialogue closes.
 - **R13.** A townsperson's place at any time is reproducible: after a
-  reset or a server restart each one is put at the stop its routine says
-  for the current time.
-- **R14.** Townsfolk use door pairs: an NPC that arrives on a door mark
-  is moved to the paired door mark, as a portal moves a player.
+  reset, a server restart or an admin `loop:skip` each one is put at the
+  mark of the stop its routine says for the current time (not partway
+  along the walk). Townsfolk sharing a place stand beside the mark.
+- **R14.** Townsfolk go in and out of buildings as players do: doors are
+  walkable door tiles in the walls, and upper floors are reached by
+  `stairs`, which NPCs walk too. (The engine keeps NPCs off portals, so
+  no building uses a portal.) A `calder_door` pair moves an NPC that
+  arrives on one door mark to the other, for any place only a portal
+  could reach; the town has none at present.
 - **R15.** A routine can be overridden. A **today override** (Ned walks
   to the ferry with a player, a warned townsperson goes up Rookery Hill
   at 19:00) lasts until the reset. A **Cycle override** (the mended
@@ -316,8 +321,10 @@ actions every dialogue uses:
 ### Routines (game-local module `schedule`)
 
 Moves townsfolk through their routines (R11-R15). Each townsperson has a
-`calder_routine` content object: stops with a time, a place mark and an
-idle line shown over their head while there. The module computes where
+`calder_routine` content object: stops with a time, a place mark (or
+none: out of town, despawned), an idle line, and `when` tags that make a
+stop depend on a mended sorrow (`s1`, `!s1`) or a Cycle variant
+(`pryce_forgery=A`); Cycle overrides are written as tagged stops. The module computes where
 each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
