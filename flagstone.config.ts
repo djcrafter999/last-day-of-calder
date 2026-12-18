@@ -6,6 +6,7 @@ import { lighting } from '@flagstone-engine/lighting';
 import { npc } from '@flagstone-engine/npc';
 import { quests } from '@flagstone-engine/quests';
 import { defineGame } from '@flagstone-engine/schema';
+import { loop } from '#loop';
 
 /** One game day (06:00 to the flood at 20:00 and beyond) is 48 real minutes: a game hour is 2 real minutes (R1). */
 export const DAY_LENGTH_MS = 2_880_000;
@@ -44,5 +45,6 @@ export default defineGame({
       },
     ],
     [audio, { musicVolume: 0.4, maxVoices: 16 }],
+    [loop, {}],
   ],
 });

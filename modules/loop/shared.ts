@@ -1,0 +1,175 @@
+import { z } from '@flagstone-engine/schema';
+import { defineEvent, defineModule } from '@flagstone-engine/sim';
+
+/** A time of day, `HH:MM`. */
+export const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM, e.g. 07:30.');
+
+/** Minutes since midnight of an `HH:MM` text. */
+export const minutesOf = (text: string): number => {
+  const [h = 0, m = 0] = text.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/** `HH:MM` of minutes since midnight (wrapping at 24 hours). */
+export const clockOf = (minutes: number): string => {
+  const m = ((Math.floor(minutes) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+};
+
+/** The module's config, given next to it in flagstone.config.ts: [loop, { ... }]. */
+export const LoopConfigSchema = z.strictObject({
+  map: z.string().default('last-day-of-calder:calder').describe('The town map the loop runs on.'),
+  dayStart: Clock.default('06:00').describe('Every loop starts at this time (R1).'),
+  floodHour: Clock.default('20:00').describe('The flood hour (R2).'),
+  floodHourMended: Clock.default('20:30').describe('The flood hour once S1 is mended (R2).'),
+  floodSorrow: z.string().default('s1').describe('The sorrow whose mending delays the flood.'),
+  floodMinutes: z.number().int().min(1).default(30).describe('Game minutes the flood phase lasts (R3).'),
+  waveMinutes: z.array(z.number().int().min(0)).default([0, 10, 20]).describe('Game minutes after the flood hour each wave rises (R3).'),
+  listenSeconds: z.number().int().min(1).default(10).describe('Real seconds in a listen area that witness a secret (R17).'),
+  newCycleAfterMs: z.number().int().min(0).default(48 * 3_600_000).describe('Real ms after an ending before a new Cycle starts (R34); 0 never.'),
+});
+export type LoopConfig = z.output<typeof LoopConfigSchema>;
+
+/** A time window, `from` inclusive, `to` exclusive. */
+const Window = { from: Clock, to: Clock };
+
+/** `calder_secret`: something that happens at a place and an hour (content.md, Secrets). */
+export const SecretSchema = z.strictObject({
+  sorrow: z.string().describe('The sorrow it belongs to (s1-s7), or first, side, rhymes.'),
+  kind: z.enum(['over', 'spoken']).describe('Overheard in a listen area, or spoken in a dialogue choice.'),
+  place: z.string().optional().describe('The place mark or speaker, for the board.'),
+  ...Window,
+  variants: z
+    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window }))
+    .optional()
+    .describe('Per-variant place and window (R33); the Cycle seed picks one.'),
+  board: z.string().describe('What the board and journal say about it.'),
+  remember: z.string().describe('The system line on a new memory: "You will remember this: ...".'),
+});
+export type Secret = z.output<typeof SecretSchema>;
+
+/** `calder_sorrow`: one of the seven sorrows (content.md, Sorrows). */
+export const SorrowSchema = z.strictObject({
+  name: z.string(),
+  quest: z.string().describe('The sorrow quest; a loop quest (R8).'),
+  gate: z.string().describe('The gating secret (R21).'),
+  requires: z.array(z.string()).default([]).describe('Sorrows that must be mended first (R26).'),
+  today: z.array(z.string()).default([]).describe('World today flags its stages use.'),
+  helper: z.strictObject({ npc: z.string(), place: z.string() }).optional().describe('Finale helper once mended (R30).'),
+  stages: z
+    .record(z.string(), z.number().int().min(0))
+    .default({})
+    .describe('World today flag -> custom objective it advances for everyone on the quest (R22).'),
+});
+export type Sorrow = z.output<typeof SorrowSchema>;
+
+/** `calder_loop_quest`: a quest the reset abandons (R8): sorrows, the finale and short side quests. */
+export const LoopQuestSchema = z.strictObject({
+  quest: z.string(),
+  loop_quest: z.literal(true).default(true),
+});
+
+/** `calder_moment`: a place-and-time convergence (content.md, Moments; R27). */
+export const MomentSchema = z.strictObject({
+  ...Window,
+  quest: z.string().describe('The quest whose stage the moment completes.'),
+  advances: z.string().describe('The custom objective it advances.'),
+  marks: z.array(z.strictObject({ place: z.string(), playerOnly: z.boolean().default(false), npc: z.string().optional() })).min(1),
+  helpers: z.number().int().min(0).default(0).describe('How many marks helpers may hold.'),
+  players: z.number().int().min(1).default(1).describe('Different players needed.'),
+});
+export type Moment = z.output<typeof MomentSchema>;
+
+/** Placed `calder_listen`: the area of an overheard secret. */
+export const ListenProps = z.strictObject({
+  secret: z.string(),
+  variant: z.enum(['A', 'B']).optional(),
+  width: z.number().int().min(1).default(3),
+  height: z.number().int().min(1).default(3),
+});
+
+/** Placed `calder_flood`: a rectangle of water laid in one wave. */
+export const FloodProps = z.strictObject({
+  wave: z.number().int().min(1).max(3),
+  width: z.number().int().min(1),
+  height: z.number().int().min(1),
+  tile: z.number().int().min(1).describe('Global tile ID of the water tile to lay.'),
+  layer: z.string().default('ground'),
+});
+
+/** Placed `calder_object`: a talkable thing (the Wakers' Board, the gear bench, the belfry bell). */
+export const ObjectProps = z.strictObject({
+  object: z.string(),
+  dialogue: z.string(),
+  sprite: z.string(),
+  animation: z.string().default('idle'),
+  name: z.string(),
+});
+
+export type Phase = 'day' | 'flood';
+
+/** The loop's public state, sent to clients for the HUD and journal. */
+export const LoopStateSchema = z.strictObject({
+  cycle: z.number().int(),
+  loop: z.number().int(),
+  floodHour: Clock,
+  phase: z.enum(['day', 'flood']),
+  mended: z.array(z.string()),
+});
+export type LoopState = z.output<typeof LoopStateSchema>;
+
+/** Sent to everyone when the loop state changes (and to a player on arrival). */
+export const StateChanged = defineEvent({ name: 'loop:state', schema: LoopStateSchema, broadcast: false });
+
+/** A game hour began (sent to everyone). */
+export const HourStruck = defineEvent({
+  name: 'loop:hour',
+  schema: z.strictObject({ hour: z.number().int().min(0).max(23) }),
+  broadcast: false,
+});
+
+export const loopModule = defineModule({
+  id: 'loop',
+  version: '0.1.0',
+  dependsOn: ['flags', 'quests', 'dialogue', 'lighting', 'chat'],
+  optionalDependsOn: ['npc', 'audio'],
+  configSchema: LoopConfigSchema,
+  contentTypes: {
+    calder_secret: SecretSchema,
+    calder_sorrow: SorrowSchema,
+    calder_loop_quest: LoopQuestSchema,
+    calder_moment: MomentSchema,
+  },
+  entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
+  events: { StateChanged, HourStruck },
+});
+
+/** What other modules and scripts get from ctx.use('loop'). */
+export interface LoopApi {
+  readonly config: LoopConfig;
+  /** Game minutes since midnight, from the lighting clock. */
+  minutes(): number;
+  /** `HH:MM` now. */
+  time(): string;
+  phase(): Phase;
+  state(): LoopState;
+  /** The flood hour in force this Cycle, `HH:MM`. */
+  floodHour(): string;
+  isMended(sorrow: string): boolean;
+  mend(sorrow: string): boolean;
+  unmend(sorrow: string): boolean;
+  /** Runs the reset list now (R4). */
+  reset(): void;
+  /** Moves the clock forward within this loop; false if the time is not ahead of now. */
+  skip(to: string): boolean;
+  /** Runs `fn` after each reset, with the new loop number. */
+  onReset(fn: (loop: number) => void): void;
+  /** Runs `fn` when a game hour begins. */
+  onHour(fn: (hour: number) => void): void;
+}
+
+declare module '@flagstone-engine/sim' {
+  interface ModuleApis {
+    loop: LoopApi;
+  }
+}
