@@ -229,6 +229,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     play('wake_chime');
     chat.system(`Morning. The same morning. Loop ${w.loop}.`, 'all');
     broadcast();
+    refreshBoard();
   };
 
   // Secrets and memories (R16-R20).
@@ -258,6 +259,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (w.board[short(id)] === undefined && secret(id) !== undefined) {
       w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
       save('board');
+      refreshBoard();
     }
     if (changed) {
       quests.progress(entity, 'custom', 'first_memory');
@@ -305,6 +307,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     warned: w.warned.length,
     open,
   });
+  /** Brings every open board panel up to date (a new pin, a plan, the reset), without opening any. */
+  const refreshBoard = () => ctx.notify(BoardSent, boardData(false), 'all');
   const nearBoard = (instance: MapInstance, entity: EntityId) => {
     const pos = instance.entities.get(entity, Position);
     return ctx
@@ -613,6 +617,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.mended = [...w.mended, sorrow].sort();
     save('mended');
     broadcast();
+    refreshBoard();
     return true;
   };
   const unmend = (sorrow: string) => {
@@ -620,6 +625,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.mended = w.mended.filter((s) => s !== sorrow);
     save('mended');
     broadcast();
+    refreshBoard();
     return true;
   };
   const skip = (to: string) => {
@@ -703,6 +709,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (text.length > 120) return { ok: false, output: `A plan is at most 120 characters (that one is ${text.length}).` };
       w.plans = { ...w.plans, [actor.name]: text };
       save('plans');
+      refreshBoard();
       chat.system(`${actor.name} plans: ${text}`, 'all');
       return { ok: true, output: 'Your plan is on the board.' };
     },

@@ -29,3 +29,14 @@ scenario('R35: two plans from one player leave the second; 121 characters are re
   const hour = await alice.command('/loop:hour');
   expect(hour.output).toMatch(/^It is 06:\d\d, loop 2\. The flood comes at 20:00\.$/);
 });
+
+scenario('R36: a new plan updates an open board panel without opening closed ones', async (t) => {
+  const world = await t.startGame(game);
+  const alice = await world.bot('alice');
+  const bob = await world.bot('bob');
+  await world.advance({ seconds: 1 });
+  expect((await bob.command('/loop:plan Sluice at five')).ok).toBe(true);
+  await world.advance({ ticks: 2 });
+  const last = [...alice.events()].reverse().find((e) => e.name === BoardSent.name)?.data as { plans: unknown[]; open: boolean };
+  expect(last).toMatchObject({ open: false, plans: [{ name: 'bob', text: 'Sluice at five' }] });
+});
