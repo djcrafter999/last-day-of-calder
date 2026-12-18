@@ -1,4 +1,5 @@
 {
-  "file": "wake_chime.wav",
-  "positional": false
+  "file": "wake_chime.ogg",
+  "positional": false,
+  "volume": 0.8
 }

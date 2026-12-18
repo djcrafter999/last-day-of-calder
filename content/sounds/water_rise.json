@@ -1,5 +1,6 @@
 {
-  "file": "water_rise.wav",
+  "file": "water_rise.ogg",
   "positional": false,
-  "channel": "ambient"
+  "channel": "ambient",
+  "volume": 0.8
 }
