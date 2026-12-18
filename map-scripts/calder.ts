@@ -96,6 +96,9 @@ export default (b: MapBuilder): string => {
     mark(m, `bed_${i + 1}`, x === 10 && y === 44 ? 11 : x, y, 1);
   }
   m.place({ id: 'start', type: 'spawn_point', x: 16, y: 48 });
+  // Crowds: market folk in the square, neighbours on Low Lane (three each).
+  m.place({ id: 'crowd_market', type: 'npc_spawner', x: 31, y: 49, props: { npc: 'last-day-of-calder:crowd_market', count: 3, radius: 4 } });
+  m.place({ id: 'crowd_lowtown', type: 'npc_spawner', x: 30, y: 66, props: { npc: 'last-day-of-calder:crowd_lowtown', count: 3, radius: 3 } });
   m.place({
     id: 'wakers_board',
     type: 'calder_object',
@@ -222,6 +225,15 @@ export default (b: MapBuilder): string => {
   listen('listen_pryce_forgery_b', 'pryce_forgery', 45, 60, 3, 0, 'B');
   listen('listen_rhyme_mill', 'rhyme_mill', 32, 66, 5);
   listen('listen_rhyme_lamp', 'rhyme_lamp', 40, 61, 5);
+  // M2 secrets.
+  listen('listen_quarrel', 'quarrel', 39, 33, 5);
+  listen('listen_elias_letter', 'elias_letter', 39, 38, 3);
+  listen('listen_ned_bribed', 'ned_bribed', 83, 30, 5);
+  listen('listen_weir_crack_a', 'weir_crack', 84, 6, 3, 0, 'A'); // the east end of the bank, by the weir stone
+  listen('listen_weir_crack_b', 'weir_crack', 79, 8, 3, 0, 'B'); // the west end, by the lodge
+  listen('listen_dead_letter_a', 'dead_letter', 43, 53, 3, 0, 'A');
+  listen('listen_dead_letter_b', 'dead_letter', 68, 64, 3, 0, 'B');
+  listen('listen_cat_in_loft', 'cat_in_loft', 56, 38, 3, 1);
 
   // The flood (R3): three waves over Low Town, nearest the river first. Walls and the river stay as they are.
   for (const [wave, y, h] of [

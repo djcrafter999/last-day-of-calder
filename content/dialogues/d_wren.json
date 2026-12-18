@@ -1,0 +1,208 @@
+{
+  "npc": "last-day-of-calder:wren",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "06:30"
+          }
+        }
+      ],
+      "to": "workshop"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:30",
+            "to": "08:00"
+          }
+        }
+      ],
+      "to": "inn"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "11:00"
+          }
+        }
+      ],
+      "to": "market"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:00",
+            "to": "13:00"
+          }
+        }
+      ],
+      "to": "chapel"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "15:00"
+          }
+        }
+      ],
+      "to": "yard"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:00",
+            "to": "17:00"
+          }
+        }
+      ],
+      "to": "room"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:30"
+          }
+        }
+      ],
+      "to": "supper"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "19:05"
+          }
+        }
+      ],
+      "to": "landing"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "workshop": {
+      "text": "Not now. Please.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "inn": {
+      "text": "Morning. Tamsin does a good loaf. Don't tell my father I said anything nice about anything.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "market": {
+      "text": "Just looking at the glass on the stalls. It's all bad glass. Bubbles in everything.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel": {
+      "text": "It's quiet here. I like quiet. You can hear yourself decide things.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "yard": {
+      "text": "Bess lets me watch the carts go out. Don't ask why.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "room": {
+      "text": "Packing. Mind the box, it's glass.",
+      "choices": [
+        {
+          "text": "Where are you going?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "wren_glass"
+              }
+            }
+          ],
+          "to": "glass"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "glass": {
+      "text": "A glassmaker in Harrowgate. Real work. Light you can hold. Not gears and bells and being late for things."
+    },
+    "supper": {
+      "text": "Supper. Last one here. ...Of the day, I mean. Last one of the day.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "landing": {
+      "text": "Don't tell him you saw me.",
+      "choices": [
+        {
+          "text": "You're leaving without a goodbye?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "wren_leaves"
+              }
+            }
+          ],
+          "to": "leaves"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "leaves": {
+      "text": "If I say goodbye he'll make me stay. And I'll let him."
+    },
+    "hello": {
+      "text": "Hello.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    }
+  }
+}

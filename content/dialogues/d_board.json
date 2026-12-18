@@ -14,6 +14,106 @@
           ]
         },
         {
+          "text": "Take it to heart: Biscuit the cat sleeps in the chapel loft after two.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "cat_in_loft"
+              }
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "cat_in_loft"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: A water-stained letter for M. Tully sits in a dead-letter box.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "dead_letter"
+              }
+            },
+            {
+              "flag": "memory.dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "dead_letter"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Elias gives Ned a letter for the county at dawn.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "elias_letter"
+              }
+            },
+            {
+              "flag": "memory.elias_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "elias_letter"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: The river stands two fingers over the mark.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "elias_measures"
+              }
+            },
+            {
+              "flag": "memory.elias_measures",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "elias_measures"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: The note's seal is from a die cut last month.",
           "if": [
             {
@@ -89,6 +189,106 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: Lettice talks about the choir, and Pip.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Maren's lamp is for Tobin, three years gone.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "maren_waits"
+              }
+            },
+            {
+              "flag": "memory.maren_waits",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Osric pays Ned to drop the letter off the bridge at noon.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "ned_bribed"
+              }
+            },
+            {
+              "flag": "memory.ned_bribed",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "ned_bribed"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Osric watches the bridge from the Pike's window.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "osric_watch"
+              }
+            },
+            {
+              "flag": "memory.osric_watch",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "osric_watch"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Pryce practises Hal's signature.",
           "if": [
             {
@@ -108,6 +308,31 @@
               "run": "hear",
               "args": {
                 "secret": "pryce_forgery"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Elias and Wren quarrel at breakfast.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "quarrel"
+              }
+            },
+            {
+              "flag": "memory.quarrel",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "quarrel"
               }
             }
           ],
@@ -164,6 +389,31 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: Moll owes a favour to whoever answers Sedge.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "sedge_wager"
+              }
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "sedge_wager"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Tamsin half-remembers the loop.",
           "if": [
             {
@@ -183,6 +433,106 @@
               "run": "hear",
               "args": {
                 "secret": "tamsin_dejavu"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Gideon ferried Tobin to Saltmouth three years back.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            },
+            {
+              "flag": "memory.tobin_last_crossing",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: The weir's stone weeps at eight.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "weir_crack"
+              }
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "weir_crack"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Wren is going to apprentice to a glassmaker.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "wren_glass"
+              }
+            },
+            {
+              "flag": "memory.wren_glass",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "wren_glass"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Wren leaves on the seven o'clock ferry without goodbye.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "wren_leaves"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "wren_leaves"
               }
             }
           ],

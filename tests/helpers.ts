@@ -27,7 +27,7 @@ export const talkTo = async (world: TestWorld, bot: Bot, npc: string) => {
       [0, 1],
       [0, -1],
     ] as const) {
-      const r = await bot.moveTo(pos.x + dx, pos.y + dy);
+      const r = await bot.moveTo(pos.x + dx, pos.y + dy, pos.floor);
       if (r.ok) break;
     }
     const talk = await bot.intent('dialogue:talk', { entity: e });
@@ -62,3 +62,13 @@ export const goTo = async (world: TestWorld, bot: Bot, place: string, dx = 0, dy
     timeoutTicks: 4000,
   });
 };
+
+/** Teleports a bot to a tile (or beside it, if someone stands there) and waits until it is there. */
+export const put = async (world: TestWorld, bot: Bot, x: number, y: number, floor = 0) => {
+  world.command(`teleport ${bot.name} ${x} ${y} ${floor}`);
+  await bot.waitFor(() => Math.abs(bot.self().x - x) <= 1 && Math.abs(bot.self().y - y) <= 1 && bot.self().floor === floor, { what: `${x},${y}`, timeoutTicks: 200 });
+};
+
+/** Seeds whose rolls are all A (pryce_forgery, dead_letter, weir_crack) or all B. */
+export const SEED_ALL_A = 10;
+export const SEED_ALL_B = 11;

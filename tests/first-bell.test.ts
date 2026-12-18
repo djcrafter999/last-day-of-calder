@@ -47,7 +47,7 @@ scenario(
     await world.advance({ seconds: 1 });
     await talkTo(world, alice, 'tamsin');
     await alice.intent('dialogue:close', {});
-    expect(alice.heard().some((l) => l.text.includes('Something to listen for: Hal reads'))).toBe(true);
+    expect(alice.heard().some((l) => l.text.includes('Something to listen for: Elias gives Ned a letter'))).toBe(true);
     // 1. The board.
     expect(await alice.moveTo(13, 49)).toEqual({ ok: true });
     expect(await alice.intent('loop:board', {})).toEqual({ ok: true });
