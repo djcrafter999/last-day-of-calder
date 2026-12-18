@@ -142,25 +142,70 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const resetListeners: ((loop: number) => void)[] = [];
   const hourListeners: ((hour: number) => void)[] = [];
 
-  /** The reset list (R4). Later issues add the steps that touch players, tiles and townsfolk. */
+  const flags = ctx.use('flags');
+  const quests = ctx.use('quests');
+
+  /** Quests the reset abandons (R8): every sorrow's quest and each `calder_loop_quest`, from content. */
+  const loopQuests = (): string[] => {
+    const out = new Set<string>();
+    for (const sorrow of ctx.content('calder_sorrow').values()) out.add(sorrow.quest);
+    for (const q of ctx.content('calder_loop_quest').values()) if (q.loop_quest) out.add(q.quest);
+    return [...out];
+  };
+
+  /** Bed marks are handed out in login order, 20 of them, round-robin past 20 (R4 step 2). */
+  const loginOrder: string[] = [];
+  const bedFor = (name: string) => {
+    if (!loginOrder.includes(name)) loginOrder.push(name);
+    const beds = [...Array(20).keys()].map((i) => schedule.place(`bed_${i + 1}`)).filter((b) => b !== undefined);
+    return beds[loginOrder.indexOf(name) % Math.max(1, beds.length)];
+  };
+
+  /** One character's part of the reset (R4 step 2), also run at login when it missed resets (R6, R7). */
+  const resetCharacter = (instance: MapInstance, entity: EntityId, name: string, loopNumber: number) => {
+    for (const flag of Object.keys(flags.all(entity, 'today.'))) flags.clear(entity, flag);
+    for (const quest of loopQuests()) if (['active', 'ready'].includes(quests.state(entity, quest))) quests.abandon(entity, quest);
+    const bed = bedFor(name);
+    if (bed !== undefined && instance.mapId === config.map) instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
+    flags.set(entity, 'loop.last', loopNumber);
+  };
+
+  /** The reset list (R4), in order. */
   const reset = () => {
+    const next = w.loop + 1;
+    // 1. Stop every open dialogue. 2. Every character in the world (online, or lingering after a disconnect).
+    for (const p of ctx.players()) dialogue.close(p.entity);
+    for (const p of ctx.players()) {
+      const instance = ctx.world.instanceOf(p.entity);
+      if (instance !== undefined) resetCharacter(instance, p.entity, p.name, next);
+    }
+    // 3. The world's today state.
     w.today = [];
     w.warned = [];
     w.moments_done = [];
     w.helpers = {};
     w.plans = {};
+    // 4. Tile overrides (the flood). 5. Townsfolk to their 06:00 stops. 6. The clock.
     const instance = town();
     if (instance !== undefined) drain(instance);
     lighting.setTime(config.dayStart);
     schedule.resetAll();
-    w.loop += 1;
+    // 7. The loop number. 8. The wake sound and the morning line.
+    w.loop = next;
     save('today', 'warned', 'moments_done', 'helpers', 'plans', 'loop');
     lastHour = Math.floor(dayStart / 60);
     lastPhase = 'day';
     for (const fn of resetListeners) fn(w.loop);
+    play('wake_chime');
     chat.system(`Morning. The same morning. Loop ${w.loop}.`, 'all');
     broadcast();
   };
+
+  // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
+  ctx.onPlayerEnter((instance, entity) => {
+    const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
+    if (flags.get(entity, 'loop.last') !== w.loop) resetCharacter(instance, entity, name, w.loop);
+  });
 
   // The clock watcher: once a real second, on the town's shared instance (R1, R9).
   let lastHour = Math.floor(minutes() / 60);

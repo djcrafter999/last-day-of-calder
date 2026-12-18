@@ -1,0 +1,12 @@
+{
+  "name": "The First Bell",
+  "description": "You woke at the Drowsy Heron, and Tamsin swears she has met you before.",
+  "stages": [
+    { "text": "Read the Wakers' Board in the inn hall.", "objectives": [{ "custom": "board_read", "count": 1, "text": "Read the board" }] },
+    { "text": "Overhear a secret: be where someone will be, when they will be there.", "objectives": [{ "custom": "first_memory", "count": 1, "text": "Remember something" }] },
+    { "text": "Watch the dusk from the square.", "objectives": [{ "custom": "dusk_watched", "count": 1, "text": "Watch the dusk" }] },
+    { "text": "Wake again.", "objectives": [{ "custom": "woke_again", "count": 1, "text": "Wake again" }] },
+    { "text": "Tell Tamsin what you remember.", "objectives": [{ "talk": "last-day-of-calder:tamsin", "text": "Talk to Tamsin" }] }
+  ],
+  "rewards": { "flags": { "seen.first_bell": 1 } }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "The Miller's Debt",
+  "description": "Hal Corrin is ruined by a guild debt he does not remember signing. Prove the note is forged, make Pryce tear it up, and Hal might open the sluices.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Learn who wrote Hal's debt note.",
+      "objectives": [{ "flag": "memory.pryce_forgery", "count": 1, "text": "Know who forged the note" }]
+    },
+    {
+      "text": "Learn what is wrong with the note's seal.",
+      "objectives": [{ "flag": "memory.false_date", "count": 1, "text": "Know the seal's date is false" }]
+    },
+    {
+      "text": "Face Pryce with what you know, before he leaves the mill yard at five.",
+      "objectives": [{ "custom": "debt_torn", "count": 1, "text": "Pryce tears up the note" }]
+    },
+    {
+      "text": "Be at the sluice wheel with Hal between 17:00 and 17:20.",
+      "objectives": [{ "custom": "sluice_open", "count": 1, "text": "The sluices are open" }]
+    }
+  ],
+  "rewards": { "flags": { "deed.s1": 1 } }
+}
