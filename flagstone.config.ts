@@ -47,6 +47,18 @@ export default defineGame({
     ],
     [audio, { musicVolume: 0.4, maxVoices: 16 }],
     [schedule, {}],
-    [loop, {}],
+    [
+      loop,
+      {
+        hillRange: 12,
+        // The four hill torches the ending lights (content.md, Lights).
+        hillTorches: [
+          { x: 66, y: 24 },
+          { x: 78, y: 24 },
+          { x: 66, y: 40 },
+          { x: 78, y: 40 },
+        ],
+      },
+    ],
   ],
 });

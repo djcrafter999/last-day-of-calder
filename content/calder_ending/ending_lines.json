@@ -1,0 +1,64 @@
+{
+  "lines": [
+    {
+      "npc": "last-day-of-calder:pip",
+      "line": "I'm not scared. I'm not. Hold my hand anyway."
+    },
+    {
+      "npc": "last-day-of-calder:lettice",
+      "line": "Sing, all of you. The alto line. Sing it so he hears."
+    },
+    {
+      "npc": "last-day-of-calder:hal",
+      "line": "The wheel's still turning down there. Good old wheel."
+    },
+    {
+      "npc": "last-day-of-calder:ada",
+      "line": "Every letter delivered. Every last one."
+    },
+    {
+      "npc": "last-day-of-calder:ned",
+      "line": "It got there. The letter got there. Remember that."
+    },
+    {
+      "npc": "last-day-of-calder:moll",
+      "line": "Drinks are on me. Somewhere. Someday. Tomorrow."
+    },
+    {
+      "npc": "last-day-of-calder:sedge",
+      "line": "The water knew the hour. We knew it better."
+    },
+    {
+      "npc": "last-day-of-calder:gideon",
+      "line": "No ferry tonight. Nobody needs one."
+    },
+    {
+      "npc": "last-day-of-calder:pryce",
+      "line": "I kept very good books. I should have kept better ones."
+    },
+    {
+      "npc": "last-day-of-calder:osric",
+      "line": "I'm sorry. I'll say it every morning there is."
+    },
+    {
+      "npc": "last-day-of-calder:bram",
+      "line": "Bess. Bess, look. We're all here."
+    },
+    {
+      "npc": "last-day-of-calder:bess",
+      "line": "I'm looking, Bram. I'm looking."
+    },
+    {
+      "npc": "last-day-of-calder:maren",
+      "line": "Tobin, love. The lamp's lit. You can see us from here."
+    },
+    {
+      "npc": "last-day-of-calder:wren",
+      "line": "Listen. That's my father. That's the bell."
+    },
+    {
+      "npc": "last-day-of-calder:tamsin",
+      "line": "Morning, all. Same morning? No. A new one."
+    }
+  ]
+}

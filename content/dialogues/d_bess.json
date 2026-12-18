@@ -139,6 +139,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bess",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -252,6 +290,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bess",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -336,6 +412,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bess",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -417,6 +531,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bess",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -426,6 +578,9 @@
     },
     "warn_no": {
       "text": "Ask my brother. He's the one who knows everything, apparently."
+    },
+    "helper_ok": {
+      "text": "We'll hold the bridge, Bram and me. Nobody's left on the wrong side."
     }
   }
 }

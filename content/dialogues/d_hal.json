@@ -119,6 +119,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -198,6 +236,44 @@
             }
           ],
           "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
         },
         {
           "text": "Goodbye."
@@ -340,6 +416,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -455,6 +569,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -475,6 +627,9 @@
     },
     "warn_no": {
       "text": "Up the hill? With a mill to run and Pryce's paper on my bench? Not today."
+    },
+    "helper_ok": {
+      "text": "I'll keep the sluices open to the last turn. That's minutes for the town."
     }
   }
 }

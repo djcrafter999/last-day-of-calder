@@ -327,7 +327,9 @@ actions every dialogue uses:
 | `set_today` | action | Sets a world today flag and fires its effects (R22). |
 | `warn` | action | Adds a townsperson to the warned set, gives the override and counts `warned` for finale players (R29). |
 | `warned_catchup` | action | On starting the finale, counts the townsfolk already warned today. |
-| `ask_helper` | action | Assigns a helper to a finale mark (R30). |
+| `ask_helper` | action | Assigns a helper to a finale mark before 18:00; they walk there at 19:15 (R30). |
+| `helper_free` | condition | No helper is assigned to a finale mark yet this loop. |
+| `stones_heard` | condition | The player's Second Morning is at its last stage (all seven stones heard). |
 | `moment_ready` | action | Marks the player as at a moment's stage (R27). |
 | `sorrow_open` | condition | A sorrow's quest can start now: gating memory held, prerequisites mended, not mended, quest startable (R21, R26). |
 | `hear` | action | Sets a memory to 1 if unset (the board, R36). |
@@ -430,6 +432,52 @@ Crowds are two `npc_spawner`s, three market folk around the square and
 three Low Town neighbours on Low Lane, wandering within 4 tiles, with
 hour-keyed small talk (`d_crowd`, `d_crowd_lowtown`) and a line about
 the county once S2 is mended.
+
+### The finale and the ending
+
+Elias offers `the_last_bell` at dawn once S7 is mended. Its first stage
+counts warnings (12); the second is the moment `m_last_bell`
+(19:30-19:40: sluice wheel, belfry for a player only, Old Bridge, hill
+gate; at most 2 helpers; at least 2 players). Moments search every way
+to hold their marks at once: each mark by a different player at the
+stage, or by its asked helper standing there. An asked helper who was
+also warned is counted as warned but goes to their mark, not the hill.
+A moment of a quest that is not a sorrow's (the finale) gives its
+progress directly, as a sorrow's moment does through its today flag.
+
+At the flood hour (20:30, since S1 is mended) every finale player on
+Rookery Hill (within `hillRange` 12 tiles of `rookery_hill`) or within a
+tile of a finale mark gets `stood_firm`. If anyone's finale is then
+complete the ending plays instead of the flood; otherwise the flood and
+the reset run as on any loop (R32). The ending, one step a real second:
+
+| Second | What happens |
+|--------|--------------|
+| 0 | The four hill torches light (loop config `hillTorches`); the bell tolls; `music_ending` (from M5); a line to everyone. |
+| 3, 6, 9 | The three waves rise over Low Town, each with the bell. |
+| 10, then every 3 | Each warned townsperson on the map says their line from `ending_lines` (`calder_ending` content), in its order. |
+| after the lines + 2 | The screen fades to white (`loop:fade`). |
+| 3 later | Finale players get `deed.last_bell`, `title.last_bell` and `cycle.endings` +1; every online player moves to `calder_mere` at the bench and gets `second_morning`; the town is sealed; the clock goes back to 06:00; the fade lifts 2 seconds later. |
+
+The loop number does not change. While sealed, logins on `calder`
+(and new characters) are sent to the mere, and no clock, flood or reset
+runs. A new Cycle starts 48 real hours after the ending (loop config
+`newCycleAfterMs`, counted in real seconds and kept in the store), or by
+`loop:cycle new`; `loop:cycle after <seconds>` brings the automatic one
+closer. A new Cycle drains the flood, unseals the town and runs the
+reset, which brings everyone from the mere to a bed. Each character's
+first reset in a new Cycle (online at the time, or at the next login)
+clears its `memory.*` flags and an unfinished Sedge's Rhymes; deeds,
+titles and `cycle.endings` stay.
+
+Calder Mere (`map-scripts/calder_mere.ts`): an island of grass in a
+still lake, a fixed pale morning ambient, the hill bench, Elias and Wren
+(`elias_mere`, `wren_mere`, from spawners) and the seven memorial
+stones (talkable `calder_object`s with the `stone` sprite). Each stone's
+dialogue counts its Second Morning objective and adds a thank-you by name
+for a player with that sorrow's deed. Wren starts Second Morning for a
+player who has not got it; Elias, once the stones are heard, stops his
+watch and the quest gives `title.keeper`.
 
 ### Journal and HUD
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes the warning choice (R29) into every warnable townsperson's dialogue.
+"""Writes the warning choice (R29) into every warnable townsperson's dialogue,
+and the finale helper choice (R30) into the helpers' (Hal, the twins, Maren).
 
 Re-runnable: it replaces earlier warning choices and nodes. Run from the game folder:
     python3 tools/gen-warnings.py
@@ -31,6 +32,16 @@ WARN = {
 }
 
 
+# npc: (sorrow, mark, the ask, yes line)
+HELP = {
+    'hal': ('s1', 'sluice_wheel', 'Will you hold the sluice wheel at half past seven?', "I'll keep the sluices open to the last turn. That's minutes for the town."),
+    'bram': ('s4', 'bridge_mid', 'Will you hold the Old Bridge at half past seven?', "The cart'll stand on the bridge till Low Town's across. Bess'll shout them over."),
+    'bess': ('s4', 'bridge_mid', 'Will you hold the Old Bridge at half past seven?', "We'll hold the bridge, Bram and me. Nobody's left on the wrong side."),
+    'maren': ('s3', 'hill_gate', 'Will you hold the hill gate at half past seven?', "The lamp will be at the gate. They'll see the way up by it."),
+}
+HELP_ASKS = {h[2] for h in HELP.values()}
+
+
 def need(cond):
     kind, what = cond
     if kind == 'sorrow':
@@ -47,6 +58,12 @@ for name, (cond, yes, no) in WARN.items():
     path = root / f'd_{name}.json'
     d = json.loads(path.read_text())
     base = [{'check': 'mended', 'args': {'sorrow': 's5'}}, {'check': 'hour', 'args': {'from': '06:00', 'to': '19:00'}}, {'check': 'warned', 'args': {'npc': name}, 'not': True}]
+    helper = []
+    if name in HELP:
+        sorrow, place, ask, _ = HELP[name]
+        helper = [{'text': ask, 'if': [{'quest': NS + 'the_last_bell', 'is': 'active'}, {'check': 'mended', 'args': {'sorrow': sorrow}},
+                                        {'check': 'hour', 'args': {'from': '06:00', 'to': '18:00'}}, {'check': 'helper_free', 'args': {'place': place}}],
+                   'do': [{'run': 'ask_helper', 'args': {'npc': name, 'place': place}}], 'to': 'helper_ok'}]
     ok = {'text': ASK, 'if': base + [need(cond)], 'do': [{'run': 'warn', 'args': {'npc': name}}], 'to': 'warn_ok'}
     refuse = {'text': ASK, 'if': base + [unneed(cond)], 'to': 'warn_no'}
     for node in d['nodes'].values():
@@ -54,11 +71,13 @@ for name, (cond, yes, no) in WARN.items():
         at = next((i for i, c in enumerate(ch) if c['text'] in (PLACEHOLDER, ASK)), None)
         if at is None:
             continue
-        ch = [c for c in ch if c['text'] not in (PLACEHOLDER, ASK)]
-        node['choices'] = ch[:at] + [ok, refuse] + ch[at:]
+        ch = [c for c in ch if c['text'] not in (PLACEHOLDER, ASK) and c['text'] not in HELP_ASKS]
+        node['choices'] = ch[:at] + [ok, refuse] + helper + ch[at:]
     d['nodes'].pop('warn_soon', None)
     d['nodes']['warn_ok'] = {'text': yes}
     d['nodes']['warn_no'] = {'text': no}
+    if name in HELP:
+        d['nodes']['helper_ok'] = {'text': HELP[name][3]}
     path.write_text(json.dumps(d, indent=2, ensure_ascii=False) + '\n')
 
 # Elias is not warned (he rings the bell): drop the placeholder from his dialogue.

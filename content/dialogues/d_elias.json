@@ -4,6 +4,24 @@
     {
       "if": [
         {
+          "check": "mended",
+          "args": {
+            "sorrow": "s7"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "07:00"
+          }
+        }
+      ],
+      "to": "dawn_mended"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "06:00",
@@ -43,7 +61,12 @@
   ],
   "nodes": {
     "dawn": {
-      "text": "Workshop's not open. Nor am I, before seven. Mind the springs on the floor."
+      "text": "Workshop's not open. Nor am I, before seven. Mind the springs on the floor.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
     },
     "tower": {
       "text": "The bell? Nothing wrong with the bell. Go and look at something else."
@@ -168,6 +191,44 @@
     },
     "reads_2": {
       "text": "Come to the workshop at dawn. I'll need help to let it end."
+    },
+    "finale": {
+      "text": "Help me let it end. Get them up the hill before seven, all you can. At half past, hold the sluice, the bridge, the gate, and come to me in the belfry. I'll ring it this time. I'll ring it till the water stops me.",
+      "next": "finale_2"
+    },
+    "finale_2": {
+      "text": "And at eight, don't run. Stand where you are. That's all a day asks, in the end."
+    },
+    "dawn_mended": {
+      "text": "You came. I thought you might. Wren's asleep upstairs. Here, in Calder, on the last morning.",
+      "choices": [
+        {
+          "text": "You asked for help. We're here.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s7"
+              }
+            },
+            {
+              "canStart": "last-day-of-calder:the_last_bell"
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:the_last_bell"
+            },
+            {
+              "run": "warned_catchup"
+            }
+          ],
+          "to": "finale"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

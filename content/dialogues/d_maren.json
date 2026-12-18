@@ -190,6 +190,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -281,6 +319,44 @@
             }
           ],
           "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
         },
         {
           "text": "Goodbye."
@@ -384,6 +460,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -475,6 +589,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -556,6 +708,44 @@
           "to": "warn_no"
         },
         {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -568,6 +758,9 @@
     },
     "warn_no": {
       "text": "I keep my lamp in my window. That's where he'll look for it."
+    },
+    "helper_ok": {
+      "text": "The lamp will be at the gate. They'll see the way up by it."
     }
   }
 }

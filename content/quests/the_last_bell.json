@@ -1,0 +1,44 @@
+{
+  "name": "The Last Bell",
+  "description": "Elias has wound this day back long enough. Help him let it end.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Warn the town before seven: twelve of fifteen.",
+      "objectives": [
+        {
+          "custom": "warned",
+          "count": 12,
+          "text": "Townsfolk warned"
+        }
+      ]
+    },
+    {
+      "text": "Hold the four places at half past seven: the sluice wheel, the belfry, the Old Bridge, the hill gate.",
+      "objectives": [
+        {
+          "custom": "marks_held",
+          "count": 1,
+          "text": "All four held at once"
+        }
+      ]
+    },
+    {
+      "text": "Stand firm at eight, on Rookery Hill or at your place.",
+      "objectives": [
+        {
+          "custom": "stood_firm",
+          "count": 1,
+          "text": "Stand firm"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.last_bell": 1,
+      "title.last_bell": 1
+    }
+  },
+  "autoComplete": true
+}
