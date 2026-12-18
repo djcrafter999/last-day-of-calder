@@ -1,0 +1,21 @@
+{
+  "npc": "last-day-of-calder:sedge",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "The water knows the hour, the bell forgot its tongue; mend what's broke at seven, and the town will hear it rung.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mean": {
+      "text": "Means listen, young 'un. Sedge sings what Sedge sees. Stand by me a while and you'll hear the rest of it."
+    }
+  }
+}
