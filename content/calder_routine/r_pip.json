@@ -1,0 +1,51 @@
+{
+  "npc": "last-day-of-calder:pip",
+  "leaving": "Gotta go! Things to see!",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "chapel_yard"
+    },
+    {
+      "at": "07:50",
+      "place": "millrace"
+    },
+    {
+      "at": "09:00",
+      "place": "square"
+    },
+    {
+      "at": "12:00",
+      "place": "tower_base"
+    },
+    {
+      "at": "15:00",
+      "place": "square"
+    },
+    {
+      "at": "18:00",
+      "place": "tower_base"
+    },
+    {
+      "at": "18:50",
+      "place": "belfry",
+      "when": [
+        "s6"
+      ]
+    },
+    {
+      "at": "19:15",
+      "place": "chapel",
+      "when": [
+        "!s6"
+      ]
+    },
+    {
+      "at": "19:15",
+      "place": "tower_base",
+      "when": [
+        "s6"
+      ]
+    }
+  ]
+}
