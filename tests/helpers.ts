@@ -51,16 +51,24 @@ export const choose = async (world: TestWorld, bot: Bot, text: string) => {
   return bot.self().get(OpenDialogue);
 };
 
-/** Puts a bot within a tile of a place mark. */
+/** Walks a bot to a place mark (offset by dx, dy), or to the nearest free tile when someone stands there. */
 export const goTo = async (world: TestWorld, bot: Bot, place: string, dx = 0, dy = 0) => {
   const p = world.server.modules.use('schedule').place(place);
   if (p === undefined) throw new Error(`no place ${place}`);
-  const r = await bot.intent('core:moveTo', { x: p.x + dx, y: p.y + dy, floor: p.floor });
-  expect(r).toEqual({ ok: true });
-  await bot.waitFor(() => bot.self().x === p.x + dx && bot.self().y === p.y + dy && bot.self().floor === p.floor, {
-    what: place,
-    timeoutTicks: 4000,
-  });
+  const town = world.instance(`${NS}calder`)!;
+  let x = p.x + dx;
+  let y = p.y + dy;
+  const close = () => bot.self().floor === p.floor && Math.max(Math.abs(bot.self().x - x), Math.abs(bot.self().y - y)) <= 1;
+  let r: { ok: boolean } = { ok: false };
+  for (let i = 0; i < 6 && !r.ok && !close(); i++) {
+    if (i > 0) await world.advance({ seconds: 1 });
+    if (town.isOccupied(x, y, p.floor, bot.self().id as EntityId)) {
+      const free = town.findFreeTile({ x, y, floor: p.floor });
+      if (free !== null && free !== undefined) ({ x, y } = free);
+    }
+    r = await bot.moveTo(x, y, p.floor);
+  }
+  expect(r.ok || close(), `walk to ${place}`).toBe(true);
 };
 
 /** Teleports a bot to a tile (or beside it, if someone stands there) and waits until it is there. */
