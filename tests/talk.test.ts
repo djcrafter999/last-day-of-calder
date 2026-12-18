@@ -10,7 +10,7 @@ import type {} from '../modules/schedule/shared.ts';
 const game = fileURLToPath(new URL('..', import.meta.url));
 const NS = 'last-day-of-calder:';
 
-scenario('R12: talking to Hal at 06:59 holds him; after 30 real seconds he leaves for the yard', async (t) => {
+scenario('R12: talking to Hal at 06:44 holds him; after 30 real seconds he leaves for the yard', async (t) => {
   const world = await t.startGame(game);
   const schedule = world.server.modules.use('schedule');
   await world.advance({ seconds: 2 });
@@ -18,7 +18,7 @@ scenario('R12: talking to Hal at 06:59 holds him; after 30 real seconds he leave
   if (floor === undefined) throw new Error('no mill floor');
   const alice = await world.bot('alice');
   expect(await alice.moveTo(floor.x + 1, floor.y)).toEqual({ ok: true });
-  world.command('loop:skip 06:59');
+  world.command('loop:skip 06:44');
   await world.advance({ ticks: 2 });
   const hal = schedule.entity(`${NS}hal`) as EntityId;
   const town = world.instance(`${NS}calder`);
@@ -27,7 +27,7 @@ scenario('R12: talking to Hal at 06:59 holds him; after 30 real seconds he leave
   expect(await alice.intent('dialogue:talk', { entity: hal })).toEqual({ ok: true });
   await world.advance({ ticks: 1 });
   expect(alice.self().get(OpenDialogue)).toBeTruthy();
-  await world.advance({ seconds: 20 }); // past 07:00: he would have left
+  await world.advance({ seconds: 20 }); // past 06:45: he would have left
   expect(town?.entities.get(hal, Position)).toMatchObject({ x: start.x, y: start.y });
   expect(alice.self().get(OpenDialogue)).toBeTruthy();
   await world.advance({ seconds: 12 });

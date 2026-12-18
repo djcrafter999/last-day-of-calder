@@ -152,7 +152,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   Routines): a list of stops, each a time and a place mark. At a stop's
   time the NPC walks to the stop by pathfinding at its own speed
   (townsfolk step every 500 ms, players every 250 ms). Routines leave at
-  least 10 game minutes between stops so walks finish before the next.
+  least 10 game minutes between stops so walks finish before the next,
+  and a townsperson a secret or moment needs sets off early enough to
+  stand on its mark when the window opens (`tests/windows.test.ts` plays
+  a whole day for each set of variants and checks every window). No
+  mark stands in front of a door: one standing there blocks the way.
 - **R12.** While a player talks to a townsperson, its walk pauses. After
   30 real seconds of pause it says its routine's leaving line ("The mill
   won't wait, friend.") and the dialogue closes.
@@ -168,7 +172,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   could reach; the town has none at present.
 - **R15.** A routine can be overridden. A **today override** (Ned walks
   to the ferry with a player, a warned townsperson goes up Rookery Hill
-  at 19:00) lasts until the reset. A **Cycle override** (the mended
+  at 19:00) lasts until the reset, and is saved, so it survives a server
+  restart mid-loop. A **Cycle override** (the mended
   miller opens the sluices at 10:00 each loop) replaces stops for the
   rest of the Cycle.
 
@@ -279,7 +284,13 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R35.** `/plan <text>` posts the player's plan for this loop (at most
   120 characters, one per player; a new one replaces the old). Plans
   show on the Wakers' Board panel and as one system line to everyone.
-  The reset clears them. `/hour` tells the time, the loop and the flood hour.
+  The reset clears them. A plan is moderated like chat: a muted player
+  cannot post one, and blocked words are starred (the engine has no API
+  to run its filter on other text yet: flagstone-engine#9, so the loop
+  module copies the built-in one). Chat blocks a short list of strong
+  swear words and allows 5 lines per 5 seconds.
+  `/hour` tells the time, the loop and the flood hour; `/guide` sums up
+  how to play.
   (The engine makes a module's commands start with its id, so for now
   they are typed `/loop:plan` and `/loop:hour`; flagstone-engine#8 asks
   for short aliases.)
@@ -365,6 +376,10 @@ everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a doorway
 would wait for each other for ever: after three still seconds, the one
 with a free tile to its side steps aside, and both walks go on.
+A townsperson whose way is blocked (a player standing in a doorway)
+waits 3 seconds before trying again: each failed try makes the engine
+search the whole map for a way round, and retrying every second made a
+busy town's ticks four times slower.
 
 ### Memories, secrets and the board
 
@@ -497,6 +512,12 @@ their sign (`icons.ts`), memories show whether they were heard or
 witnessed, and the clock is a brass face with hour marks and the red
 flood mark. A test checks the text contrast (WCAG AA) of each panel.
 
+The player guide is `docs/player-guide.md`. The client bundles it (a
+Vite `?raw` import) and draws it as plain elements, never as HTML: H
+opens it in the game, and a "How to play" link on the login page opens
+it before logging in. `/help` lists the player commands with a line
+each; `/loop:guide` sums the game up in four lines.
+
 ### Sound of the day
 
 Per-hour music and the bell (R39) are cues the `loop` module plays
@@ -590,6 +611,30 @@ finale, journal and HUD) and **`schedule`** (routines). See
   content.
 - Changing history outside the loop: the dam always breaks.
 - Mobile and gamepad (the engine is keyboard and mouse).
+
+## Launch numbers
+
+The numbers the game launches with (#64). Every test passes with them.
+Without a human playtest yet, they are the M3 and M4 bot findings
+(#42); the closed playtest (#70) may still change them, and the open
+questions below say what to watch.
+
+| Number | Value | Where |
+| --- | --- | --- |
+| Day length | 2,880,000 ms (1 game minute = 2 real seconds) | `DAY_LENGTH_MS`, `flagstone.config.ts` |
+| One loop | 06:00 to the reset 30 game minutes after the flood: about 29 real minutes (30 with S1 mended) | `loop` config |
+| Flood hour | 20:00 (20:30 once S1 is mended, R2) | `loop` config, S1 effect |
+| Flood | 30 game minutes, waves at +0, +10, +20 | `floodMinutes`, `waveMinutes` |
+| Listening to overhear | 10 real seconds in the area | `listenSeconds` |
+| Talk pause | 30 real seconds, then the leaving line | `schedule` `pauseMs` |
+| Routine arrival | on the mark when the window opens (each walk leaves 10-30 game minutes early) | `tests/windows.test.ts` |
+| Warnings | 12 of the 15 warnable townsfolk, from S5, before 19:00 | `the_last_bell` quest, `warnable` |
+| To the hill | 19:00, or 18:45 with S6 mended | `warnHour`, `warnHourEarly` |
+| Helpers | asked before 18:00, go to their mark at 19:15 | `helpersBefore`, `helpersGo` |
+| Moment windows | twins 16:00-16:15, breach 18:00-18:10, bell 18:55-19:05, last bell 19:30-19:40 | `content/calder_moment/` |
+| New Cycle after an ending | 48 real hours | `newCycleAfterMs` |
+| Players per world | 4-20 (load-tested at 20) | `engine-notes.md` |
+| Chat | 5 lines per 5 seconds; strong swear words starred | `chat` config |
 
 ## Open questions
 

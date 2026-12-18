@@ -10,6 +10,8 @@ Wants=network-online.target
 User=flagstone
 WorkingDirectory=/srv/last-day-of-calder
 Environment=NODE_ENV=production
+# A 128 MB old-space heap trims the 20-player peak from 375 to 309 MB (#65).
+Environment=NODE_OPTIONS=--max-old-space-size=128
 ExecStart=/usr/bin/node node_modules/@flagstone-engine/cli/dist/bin.js start --port 3000 --trust-proxy --json
 Restart=on-failure
 KillSignal=SIGTERM

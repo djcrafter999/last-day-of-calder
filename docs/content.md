@@ -62,21 +62,21 @@ mended (R15, R24); today overrides come from sorrow stages and warnings.
 | Routine | Stops | Cycle overrides | Milestone |
 |---------|-------|-----------------|-----------|
 | `r_tamsin` | 06:00 `inn_hall`; 08:30 `market_stalls`; 10:00 `inn_hall`; 19:00 `inn_door` | none | M1 |
-| `r_elias` | 06:00 `workshop`; 06:40 `workshop_door`; 07:00 `belfry`; 07:30 `tower_ringing`; 10:00 `weir_bank`; 12:00 `workshop`; 15:00 `tower_ringing`; 18:00 `workshop`; 19:15 `belfry` | S7 mended: 19:15 stop removed while `wren_stays`; finale: from 19:00 in `belfry` | M1 |
-| `r_hal` | 06:00 `mill_floor`; 07:00 `mill_yard`; 07:30 `mill_floor`; 12:00 `pike_bar`; 13:00 `mill_floor`; 16:00 `mill_yard`; 17:00 `sluice_wheel`; 18:00 `mill_yard`; 19:00 `pike_bar` | S1 mended: extra stop 10:00 `sluice_wheel`, 10:30 `mill_floor` | M1 |
-| `r_pryce` | 06:00 `guild_hall`; 11:00 `guild_office` (A) or 11:45 `pike_backroom` (B); 13:00 `square`; 14:00 `guild_hall`; 16:00 `mill_yard`; 17:00 `guild_hall`; 19:00 `pike_bar` | S1 mended: 16:00 stop removed | M1 |
-| `r_ada` | 06:00 `post_office`; 13:00 `square_well`; 13:30 `post_office`; 14:00 `square`; 15:00 `post_office`; 18:00 `inn_hall`; 19:00 `post_office` | none | M1 |
-| `r_ned` | 06:00 `pike_bar`; 06:30 `workshop_door`; 07:00 `post_office`; 08:30 `weir_milestone`; 09:30 `low_lane`; 11:30 `bridge_mid`; 12:15 `pike_bar`; 14:00 `post_office`; 17:00 `pike_bar` | S2 mended: 11:30 stop becomes `ferry_landing` || M2 |
+| `r_elias` | 06:00 `workshop`; 06:40 `workshop_door`; 06:50 `belfry`; 07:30 `tower_ringing`; 10:00 `weir_bank`; 12:00 `workshop`; 15:00 `tower_ringing`; 18:00 `workshop`; 19:15 `belfry` | S7 mended: 19:15 stop removed while `wren_stays`; finale: from 19:00 in `belfry` | M1 |
+| `r_hal` | 06:00 `mill_floor`; 06:45 `mill_yard`; 07:30 `mill_floor`; 12:00 `pike_bar`; 13:00 `mill_floor`; 16:00 `mill_yard`; 16:45 `sluice_wheel`; 18:00 `mill_yard`; 19:00 `pike_bar` | S1 mended: extra stop 10:00 `sluice_wheel`, 10:30 `mill_floor` | M1 |
+| `r_pryce` | 06:00 `guild_hall`; 10:45 `guild_office` (A) or 11:45 `pike_backroom` (B); 13:00 `square`; 14:00 `guild_hall`; 16:00 `mill_yard`; 17:00 `guild_hall`; 19:00 `pike_bar` | S1 mended: 16:00 stop removed | M1 |
+| `r_ada` | 06:00 `post_office`; 13:00 `square_well`; 13:30 `post_office`; 14:00 `square`; 14:45 `post_office`; 18:00 `inn_hall`; 19:00 `post_office` | none | M1 |
+| `r_ned` | 06:00 `pike_bar`; 06:15 `workshop_door`; 07:00 `post_office`; 08:30 `weir_milestone`; 09:30 `low_lane`; 11:30 `bridge_mid`; 12:15 `pike_bar`; 14:00 `post_office`; 17:00 `pike_bar` | S2 mended: 11:30 stop becomes `ferry_landing` || M2 |
 | `r_moll` | 06:00 `pike_bar` (all day) | none | M1 |
-| `r_sedge` | 06:00 `low_lane`; 09:00 `bridge_mid`; 11:00 `pike_bar`; 13:00 `ferry_landing`; 15:00 `low_lane`; 17:00 `square_well`; 19:00 `rookery_path`; 19:40 `rookery_hill` | none | M1 (06:00, 11:00 stops), M3 (all) |
+| `r_sedge` | 06:00 `low_lane`; 09:00 `bridge_mid`; 11:00 `pike_bar`; 13:00 `ferry_landing`; 14:45 `low_lane`; 16:45 `square_well`; 18:45 `rookery_path`; 19:40 `rookery_hill` | none | M1 (06:00, 11:00 stops), M3 (all) |
 | `r_osric` | 06:00 `warden_lodge`; 08:00 `weir_bank`; 08:45 `weir_milestone`; 09:30 `warden_lodge`; 11:00 `pike_window`; 12:30 `warden_lodge`; 16:30 `pike_bar` | S5 mended: 16:30 stop becomes `hill_gate` at 18:30 | M2 |
 | `r_maren` | 06:00 `tully_house`; 08:00 `low_lane`; 09:00 `tully_house`; 11:45 `post_office`; 12:30 `tully_house`; 18:00 `tully_window` | S3 mended: 18:00 stop becomes `hill_gate` (with her lamp) | M2 |
 | `r_gideon` | 06:00 `ferry_landing`; 10:00 `ferry_hut`; 10:45 `ferry_landing`; 13:30 `square`; 14:30 `ferry_landing`; 19:00 despawn (ferry leaves); 19:40 `ferry_landing` | none | M2 |
-| `r_wren` | 06:00 `workshop`; 06:30 `inn_hall`; 08:00 `market_stalls`; 11:00 `chapel`; 13:00 `hollis_yard`; 15:00 `inn_rooms`; 17:00 `inn_hall`; 18:30 `ferry_landing`; 19:05 despawn (on the ferry) | S7 mended: 18:30 stop becomes `workshop` | M2 |
+| `r_wren` | 06:00 `workshop`; 06:30 `inn_hall`; 08:00 `market_stalls`; 10:45 `chapel`; 13:00 `hollis_yard`; 14:30 `inn_rooms`; 17:00 `inn_hall`; 18:00 `ferry_landing`; 19:05 despawn (on the ferry) | S7 mended: 18:00 stop becomes `workshop` at 18:30 | M2 |
 | `r_bram` | 06:00 `hollis_yard`; 12:00 `pike_bar`; 14:00 `hollis_yard`; 15:30 `bridge_mid`; 17:00 `pike_bar` | S4 mended: 15:30 and 17:00 stops become `hollis_yard`; 18:30 `bridge_mid` (the cart) | M3 |
 | `r_bess` | 06:00 `hollis_yard`; 08:00 `market_stalls`; 10:45 `chapel`; 13:00 `hollis_yard`; 15:30 `chapel_steps`; 17:00 `tully_house`; 18:00 `hollis_yard` | S4 mended: 15:30 stop removed; 18:30 `bridge_mid` | M3 |
 | `r_pip` | 06:00 `chapel_yard`; 07:50 `millrace`; 09:00 `square`; 12:00 `tower_base`; 15:00 `square`; 18:00 `tower_base`; 19:15 `chapel` | S6 mended: 18:50 `belfry`; 19:15 `tower_base` | M3 |
-| `r_lettice` | 06:00 `chapel`; 07:00 `chapel_yard`; 07:30 `chapel`; 12:45 `post_office`; 13:30 `chapel`; 17:00 `tower_base`; 18:00 `chapel` | none | M3 |
+| `r_lettice` | 06:00 `chapel`; 06:50 `chapel_yard`; 07:30 `chapel`; 12:45 `post_office`; 13:15 `chapel`; 16:45 `tower_base`; 18:00 `chapel` | none | M3 |
 
 Today overrides (all cleared at the reset):
 

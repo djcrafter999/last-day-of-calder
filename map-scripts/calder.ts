@@ -2,7 +2,7 @@ import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
  * Builds the town of Calder (docs/content.md, Maps and Places) on
- * placeholder tiles. The files in content/maps/calder/ are this script's
+ * town and calder tiles. The files in content/maps/calder/ are this script's
  * output: change the script, delete content/maps/calder/ and run
  *   npx flagstone map script map-scripts/calder.ts
  *
@@ -27,7 +27,7 @@ const DOOR = 8;
 const UP = 9;
 const DOWN = 10;
 const ROOF = 12;
-// Calder placeholder tileset (first global ID 13).
+// Calder tileset (first global ID 13).
 const COBBLE = 13;
 export const FLOOD_WATER = 14;
 const PLANKS = 15;
@@ -202,7 +202,7 @@ export default (b: MapBuilder): string => {
   m.rect(54, 46, 1, 1, COBBLE);
   mark(m, 'chapel', 54, 39);
   mark(m, 'chapel_loft', 56, 38, 1);
-  mark(m, 'chapel_steps', 54, 43);
+  mark(m, 'chapel_steps', 56, 43); // beside the door, not in front of it: one standing here must not block it
   mark(m, 'chapel_yard', 51, 44);
 
   // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate.

@@ -23,15 +23,15 @@ const at = (world: World, npc: string, place: string) => {
   return p !== undefined && m !== undefined && p.floor === m.floor && Math.max(Math.abs(p.x - m.x), Math.abs(p.y - m.y)) <= 1;
 };
 
-scenario('R11: Hal leaves for the mill yard at seven and arrives', async (t) => {
+scenario('R11: Hal leaves for the mill yard at 06:45 and arrives', async (t) => {
   const world = await t.startGame(game);
   await world.advance({ seconds: 2 });
-  world.command('loop:skip 06:58');
+  world.command('loop:skip 06:43');
   await world.advance({ seconds: 2 });
   expect(at(world, 'hal', 'mill_floor')).toBe(true);
-  await world.advance({ seconds: 6 }); // 07:01
+  await world.advance({ seconds: 6 }); // 06:46
   expect(at(world, 'hal', 'mill_floor')).toBe(false);
-  await world.advance({ seconds: 20 }); // 07:11
+  await world.advance({ seconds: 20 }); // 06:56
   expect(at(world, 'hal', 'mill_yard')).toBe(true);
 });
 
