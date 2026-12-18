@@ -1,0 +1,34 @@
+{
+  "npc": "last-day-of-calder:gideon",
+  "leaving": "River's calling. Mind how you go.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "ferry_landing"
+    },
+    {
+      "at": "10:00",
+      "place": "ferry_hut"
+    },
+    {
+      "at": "10:45",
+      "place": "ferry_landing"
+    },
+    {
+      "at": "13:30",
+      "place": "square"
+    },
+    {
+      "at": "14:30",
+      "place": "ferry_landing"
+    },
+    {
+      "at": "19:00",
+      "place": null
+    },
+    {
+      "at": "19:40",
+      "place": "ferry_landing"
+    }
+  ]
+}
