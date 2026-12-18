@@ -1,0 +1,48 @@
+{
+  "name": "The Twins' Quarrel",
+  "description": "Bram thinks Bess sold their mother's ring. She pawned it to pay his debt. At four they stand at either end of town: reach them both.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Learn the truth about the ring.",
+      "objectives": [
+        {
+          "flag": "memory.bess_truth",
+          "count": 1,
+          "text": "Know why Bess gave up the ring"
+        },
+        {
+          "flag": "memory.ring_found",
+          "count": 1,
+          "text": "Know where the ring is"
+        }
+      ]
+    },
+    {
+      "text": "Reach both twins at four: Bram on the Old Bridge, Bess on the chapel steps. You need a friend.",
+      "objectives": [
+        {
+          "custom": "twins_met",
+          "count": 1,
+          "text": "Both twins hear the truth"
+        }
+      ]
+    },
+    {
+      "text": "See them meet in the square.",
+      "objectives": [
+        {
+          "custom": "twins_reconciled",
+          "count": 1,
+          "text": "The twins meet at the well"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s4": 1
+    }
+  },
+  "autoComplete": true
+}

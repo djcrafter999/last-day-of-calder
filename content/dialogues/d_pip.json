@@ -1,0 +1,262 @@
+{
+  "npc": "last-day-of-calder:pip",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s6"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "rang"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:50",
+            "to": "09:00"
+          }
+        }
+      ],
+      "to": "millrace"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "19:15"
+          }
+        }
+      ],
+      "to": "tower"
+    },
+    {
+      "to": "day"
+    }
+  ],
+  "nodes": {
+    "millrace": {
+      "text": "My boat! It went under the wheel! It's gone, it's gone forever!",
+      "choices": [
+        {
+          "text": "I'll find your boat.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_millrace_boat"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "08:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_millrace_boat"
+            }
+          ],
+          "to": "find"
+        },
+        {
+          "text": "Here's your boat. It was caught on the sluice grate.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_millrace_boat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.toy_boat",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "15:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "boat_returned"
+              }
+            }
+          ],
+          "to": "boat"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "find": {
+      "text": "Really? It's blue. Well, it was blue. It's a boat. You'll know it."
+    },
+    "boat": {
+      "text": "My boat! You're the best person in Calder. The best! I'll do anything you say. Within reason. Mum says within reason."
+    },
+    "day": {
+      "text": "Pip Asher, that's me. I see everything in this town. Everything.",
+      "choices": [
+        {
+          "text": "Here's your boat. It was caught on the sluice grate.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_millrace_boat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.toy_boat",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "15:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "boat_returned"
+              }
+            }
+          ],
+          "to": "boat"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "tower": {
+      "text": "I'm not going up there. I'm just looking. Looking's allowed.",
+      "choices": [
+        {
+          "text": "I'll be right behind you. Every rung.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s6_bellringers_fear",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:50",
+                "to": "19:05"
+              }
+            },
+            {
+              "flag": "memory.pip_fall",
+              "min": 2
+            },
+            {
+              "flag": "today.pip_trust",
+              "min": 1
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "clapper_freed"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_bell"
+              }
+            }
+          ],
+          "to": "climb"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "climb": {
+      "text": "Every rung? ...Promise? Then don't you dare let go. Up we go. Up, up, up."
+    },
+    "rang": {
+      "text": "I rang it! Did you hear? The whole town heard! I'm going to ring it every night!",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    }
+  }
+}

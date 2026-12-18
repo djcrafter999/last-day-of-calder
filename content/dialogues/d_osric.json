@@ -4,6 +4,37 @@
     {
       "if": [
         {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        }
+      ],
+      "to": "mended"
+    },
+    {
+      "if": [
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "square_well",
+            "range": 2
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "well"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "08:00",
@@ -46,6 +77,18 @@
       "text": "Lodge is shut. Warden's business. Good day.",
       "choices": [
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -53,6 +96,18 @@
     "weir": {
       "text": "The weir's stood eighty years. It'll stand tonight. Mind the edge.",
       "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
         {
           "text": "Goodbye."
         }
@@ -122,6 +177,18 @@
           "to": "called"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -136,9 +203,162 @@
       "text": "Drink's the only thing in this town that holds. Sit, or don't.",
       "choices": [
         {
+          "text": "What happened to the weir's repair money?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "osric_repairs"
+              }
+            }
+          ],
+          "to": "repairs"
+        },
+        {
+          "text": "I heard you say it. Say it to the town.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s5_wardens_shame",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:00",
+                "to": "18:10"
+              }
+            },
+            {
+              "flag": "memory.osric_repairs",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_breach"
+              }
+            }
+          ],
+          "to": "say"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
+    },
+    "repairs": {
+      "text": "Repairs? I repaired my roof, my debts, my daughter's dowry... The weir's stood eighty years. It'll stand. It has to."
+    },
+    "say": {
+      "text": "Say it? To them? ...If the spillway's gone, they'll know soon enough anyway. Walk with me, then. To the well. Before I lose my nerve."
+    },
+    "well": {
+      "text": "They're all looking at me.",
+      "choices": [
+        {
+          "text": "Tell them, Osric.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s5_wardens_shame",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:15",
+                "to": "18:40"
+              }
+            },
+            {
+              "flag": "today.saw_breach",
+              "min": 1
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "breach_and_warden"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "osric_confessed"
+              }
+            }
+          ],
+          "to": "confess"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "confess": {
+      "text": "Osric raises his voice: \"The weir money's gone. I spent it. The stone weeps and the spillway broke at six, and it's my doing. Get your children up the hill.\""
+    },
+    "mended": {
+      "text": "I'll stand by the hill gate with the rest. It's the least of what I owe.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

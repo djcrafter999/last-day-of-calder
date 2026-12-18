@@ -263,6 +263,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     }
     if (changed) {
       quests.progress(entity, 'custom', 'first_memory');
+      const s = secret(id);
+      if (s?.sets !== undefined) flags.set(entity, s.sets, 1);
+      if (s?.sorrow === 'rhymes') quests.progress(entity, 'custom', 'rhyme');
       sendJournal(entity);
     }
     return changed;
@@ -451,6 +454,24 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   });
 
   /** A per-character custom objective, from a dialogue choice (S3, side quests). */
+  /** An NPC stands within `range` tiles of a place mark (the gear bench while Elias is home; Osric at the well). */
+  dialogue.condition('npc_at', (s) => {
+    const instance = town();
+    const e = schedule.entity(`${NS}:${str(s, 'npc')}`) as EntityId | undefined;
+    const at = schedule.place(str(s, 'place'));
+    const pos = e === undefined || instance === undefined ? undefined : instance.entities.get(e, Position);
+    const range = Number((s.args as Record<string, unknown>).range ?? 2);
+    return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
+  });
+  /** At least `min` memories (any level) whose secret starts with `prefix` (Sedge's rhymes). */
+  dialogue.condition('memories', (s) => {
+    const a = s.args as Record<string, unknown>;
+    return Object.keys(flags.all(s.player, `memory.${String(a.prefix ?? '')}`)).length >= Number(a.min ?? 1);
+  });
+  /** Starting Sedge's Rhymes counts the rhymes already witnessed. */
+  dialogue.action('rhymes_catchup', (s) => {
+    for (const [flag, level] of Object.entries(flags.all(s.player, 'memory.rhyme_'))) if (level >= 2 && flag !== '') quests.progress(s.player, 'custom', 'rhyme');
+  });
   dialogue.action('progress', (s) => {
     if (phaseAt(minutes()) !== 'flood') quests.progress(s.player, 'custom', str(s, 'objective'));
   });
@@ -470,6 +491,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
   };
   let lamp: EntityId | null = null;
+  let cart: EntityId | null = null;
   const beats = (instance: MapInstance, m: number) => {
     const s2Open = !w.mended.includes('s2');
     // 11:45: Moll calls the warden to the cellar if any waker holds her favour.
@@ -500,6 +522,43 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const gideon = npcEntity('gideon');
       if (gideon !== undefined && ctx.has('chat')) chat.say(instance, gideon, 'local', "The county has the warden's weir in hand, they say!");
     });
+    // S4: the twins reach the square well with an S4 waker near: reconciled.
+    if (w.today.includes('twins_met') && !w.today.includes('twins_reconciled')) {
+      const well = schedule.place('square_well');
+      if (well !== undefined && within(instance, npcEntity('bram'), 'square_well', 2) && within(instance, npcEntity('bess'), 'square_well', 2)) {
+        const near = ctx.players().some((p) => {
+          if (quests.state(p.entity, `${NS}:s4_twins_quarrel`) !== 'active') return false;
+          const pos = instance.entities.get(p.entity, Position);
+          return pos !== undefined && pos.floor === well.floor && Math.max(Math.abs(pos.x - well.x), Math.abs(pos.y - well.y)) <= 6;
+        });
+        if (near) setToday('twins_reconciled');
+      }
+    }
+    // S5: the crowd gathers at the well to hear the warden.
+    once('crowd_gathers', w.today.includes('osric_confessed'), () => {
+      const npc = ctx.use('npc');
+      const crowd = npc.list(instance).filter((e) => npc.npcOf(e) === `${NS}:crowd_market`);
+      for (const e of crowd) schedule.walkTo(e, 'square_well');
+      const first = crowd[0];
+      if (first !== undefined && ctx.has('chat')) chat.say(instance, first, 'local', 'The warden spent the weir money? And it weeps tonight?');
+    });
+    // S6: Pip rings the bell.
+    once('pip_rings', w.today.includes('pip_rang'), () => play('bell_toll'));
+    // S4 mended: the Hollis cart waits at the bridge from half past six.
+    const cartWanted = w.mended.includes('s4') && m >= minutesOf('18:30');
+    if (!cartWanted) {
+      if (cart !== null && instance.entities.exists(cart)) instance.entities.destroy(cart);
+      cart = null;
+    } else if (cart === null || !instance.entities.exists(cart)) {
+      const at = schedule.place('bridge_cart');
+      if (at !== undefined) {
+        cart = instance.entities.create();
+        instance.entities.set(cart, Unsaved, {});
+        instance.entities.set(cart, Position, { x: at.x, y: at.y, floor: at.floor, facing: 'south' });
+        instance.entities.set(cart, Sprite, { spriteId: `${NS}:objects`, animation: 'cart' });
+        instance.entities.set(cart, Name, { name: "The Hollis cart" });
+      }
+    }
     // Maren's lamp: lit at six in her window, or at the hill gate once S3 is mended.
     const lit = m >= minutesOf('18:00');
     const where = schedule.place(w.mended.includes('s3') ? 'hill_gate' : 'tully_window');
@@ -545,7 +604,11 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
           if (npcE === undefined || !near.includes(npcE)) return false;
         }
         const who = near.find(
-          (e) => !used.has(e) && instance.entities.has(e, PlayerControlled) && atStage(e, mo.quest, mo.advances),
+          (e) =>
+            !used.has(e) &&
+            instance.entities.has(e, PlayerControlled) &&
+            atStage(e, mo.quest, mo.advances) &&
+            (!mark.ready || (ready.get(id)?.has(e) ?? false)),
         );
         if (who === undefined) return false;
         used.add(who);
@@ -696,6 +759,18 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     });
   sorrowCommand('loop:mend', mend, 'mended');
   sorrowCommand('loop:unmend', unmend, 'not mended');
+
+  // Titles in chat: a player's best title follows their line (story.md, Sedge's Rhymes; the ending).
+  const TITLE_NAMES: [string, string][] = [
+    ['title.keeper', 'Keeper of Calder'],
+    ['title.last_bell', 'Ringer of the Last Bell'],
+    ['title.rhyme_keeper', 'Rhyme-Keeper'],
+  ];
+  chat.filter((text, sender) => {
+    if (!ctx.players().some((p) => p.entity === sender)) return text;
+    const best = TITLE_NAMES.find(([flag]) => flags.get(sender, flag) >= 1);
+    return best === undefined ? text : `${text} (${best[1]})`;
+  });
 
   // Plans (R35): one per player, 120 characters, replaced by a new one; the reset clears them.
   ctx.command({

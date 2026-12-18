@@ -1,0 +1,73 @@
+{
+  "start": "bell",
+  "nodes": {
+    "bell": {
+      "text": "The Tide Bell, green with age.",
+      "choices": [
+        {
+          "text": "Look at the bell.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "07:30",
+                "to": "17:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "bell_jammed"
+              }
+            }
+          ],
+          "to": "look"
+        },
+        {
+          "text": "Work the gear loose.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s6_bellringers_fear",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_gear_key",
+              "min": 1
+            },
+            {
+              "flag": "memory.bell_jammed",
+              "min": 1
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "clapper_freed"
+              },
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "clapper_freed"
+              }
+            }
+          ],
+          "to": "freed"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "look": {
+      "text": "A brass clock gear is wedged in the clapper's throat, tight as a tooth. Someone put it there on purpose."
+    },
+    "freed": {
+      "text": "The key turns the gear's arbor and it drops into your palm. The clapper swings free with a soft, enormous hum."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "sorrow": "s4",
+  "kind": "spoken",
+  "place": "Moll, the Pike",
+  "from": "14:00",
+  "to": "14:30",
+  "variants": {
+    "A": {
+      "place": "Moll, the Pike",
+      "from": "14:00",
+      "to": "14:30"
+    },
+    "B": {
+      "place": "Pryce, the guild hall",
+      "from": "14:00",
+      "to": "15:00"
+    }
+  },
+  "board": "The ring was pawned, not sold.",
+  "remember": "The Hollis ring was pawned, not sold."
+}

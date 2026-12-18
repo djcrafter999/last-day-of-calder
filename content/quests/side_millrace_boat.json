@@ -1,0 +1,33 @@
+{
+  "name": "Pip's Boat",
+  "description": "Pip's toy boat went under the mill wheel.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Find the boat at the sluice grate.",
+      "objectives": [
+        {
+          "flag": "memory.toy_boat",
+          "count": 1,
+          "text": "Find Pip's boat"
+        }
+      ]
+    },
+    {
+      "text": "Give it back to Pip before three.",
+      "objectives": [
+        {
+          "custom": "boat_returned",
+          "count": 1,
+          "text": "Pip has his boat"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "today.pip_trust": 1
+    }
+  },
+  "autoComplete": true
+}

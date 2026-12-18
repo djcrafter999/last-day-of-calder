@@ -1,0 +1,216 @@
+{
+  "npc": "last-day-of-calder:bram",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
+        }
+      ],
+      "to": "mended"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:30",
+            "to": "12:00"
+          }
+        }
+      ],
+      "to": "yard"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:30",
+            "to": "16:30"
+          }
+        }
+      ],
+      "to": "bridge"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "14:00"
+          }
+        }
+      ],
+      "to": "pike"
+    },
+    {
+      "to": "day"
+    }
+  ],
+  "nodes": {
+    "yard": {
+      "text": "Bram Hollis. Carter. Brother to a thief, as of this week. What?",
+      "choices": [
+        {
+          "text": "Bess sold your mother's ring? Are you sure?",
+          "if": [
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s4_twins_quarrel"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "start": {
+      "text": "Sure as rain. Mother's ring, gone from the box, and Bess with new boots. Sold it. Don't you tell me otherwise unless you can prove it."
+    },
+    "bridge": {
+      "text": "Leave me be. I come here to watch the water and not think about her.",
+      "choices": [
+        {
+          "text": "She pawned it to pay your debt to Moll.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s4_twins_quarrel",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "16:00",
+                "to": "16:15"
+              }
+            },
+            {
+              "flag": "memory.bess_truth",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_twins"
+              }
+            }
+          ],
+          "to": "truth"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "truth": {
+      "text": "My debt? She... Moll. The dice. She paid it? With Mother's ring? ...Where is she? Is she at the chapel?"
+    },
+    "pike": {
+      "text": "Half a pint. Don't look at me like that, it's half.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day": {
+      "text": "Cart's loaded, horse is fed, sister's a thief. Good day.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended": {
+      "text": "Bess and me, we're taking the cart to the bridge at half six. Folk can ride up the hill. Her idea. Well, mine. Ours.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    }
+  }
+}

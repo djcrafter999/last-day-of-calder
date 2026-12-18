@@ -14,12 +14,12 @@
       ]
     },
     {
-      "text": "Bring it to Lettice at the post office by half past two.",
+      "text": "Bring it to the chapel by half past two.",
       "objectives": [
         {
           "custom": "hymns_delivered",
           "count": 1,
-          "text": "Give Lettice her hymn sheets"
+          "text": "Give Lettice her hymn sheets at the chapel"
         }
       ]
     }

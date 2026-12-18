@@ -1,0 +1,184 @@
+{
+  "npc": "last-day-of-calder:bess",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
+        }
+      ],
+      "to": "mended"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:30",
+            "to": "13:00"
+          }
+        }
+      ],
+      "to": "chapel"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:30",
+            "to": "16:30"
+          }
+        }
+      ],
+      "to": "steps"
+    },
+    {
+      "to": "day"
+    }
+  ],
+  "nodes": {
+    "chapel": {
+      "text": "Bess Hollis. I come here for the quiet. It isn't working.",
+      "choices": [
+        {
+          "text": "Bram thinks you sold your mother's ring.",
+          "if": [
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s4_twins_quarrel"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "start": {
+      "text": "Let him think it. Better he hates me than owes Moll. Don't you dare tell him. ...You'll tell him. Everyone does."
+    },
+    "steps": {
+      "text": "I sit here at four and wait for nothing. Habit.",
+      "choices": [
+        {
+          "text": "He'd rather know. Go to him.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s4_twins_quarrel",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "16:00",
+                "to": "16:15"
+              }
+            },
+            {
+              "flag": "memory.ring_found",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_twins"
+              }
+            }
+          ],
+          "to": "go"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "go": {
+      "text": "He'd rather know. ...He would, wouldn't he. The fool. The big daft fool. Is he at the bridge?"
+    },
+    "day": {
+      "text": "Busy. Always busy. What is it?",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended": {
+      "text": "He found out. He shouted, then he cried, then he bought me a pint with money he doesn't have. We're bringing the cart to the bridge at half six.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    }
+  }
+}
