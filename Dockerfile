@@ -9,6 +9,8 @@ RUN npm ci --no-audit --no-fund \
 
 FROM node:26-slim
 ENV NODE_ENV=production
+# A 128 MB old-space heap trims the 20-player peak from 375 to 309 MB (#65, docs/engine-notes.md).
+ENV NODE_OPTIONS=--max-old-space-size=128
 WORKDIR /game
 COPY --from=build --chown=node:node /game /game
 RUN mkdir -p /game/data && chown node:node /game/data

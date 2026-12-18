@@ -4,7 +4,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { type MapInstance, Movement, Position, findPath } from '@flagstone-engine/sim';
+import { type MapInstance, MoveBlockedEvent, Movement, Position, findPath } from '@flagstone-engine/sim';
 import { type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
 
 const minutesOf = (text: string) => {
@@ -26,7 +26,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   const full = (id: string) => (id.includes(':') ? id : `${NS}:${id}`);
 
   let tagCheck: (tag: string) => boolean = (tag) => tag.startsWith('!') || tag.endsWith('=A');
-  const today = new Map<string, TodayOverride>();
+  // Today overrides are saved, so a restart mid-loop keeps who was sent where (R13).
+  const today = new Map<string, TodayOverride>(Object.entries((ctx.store.get('today') ?? {}) as Record<string, TodayOverride>));
+  const saveToday = () => ctx.store.set('today', Object.fromEntries(today));
   /** Townsfolk in town: NPC content ID -> entity. */
   const people = new Map<string, EntityId>();
   /** The stop each NPC is walking to or standing at, as `at place`. */
@@ -102,6 +104,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
 
   const resetAll = () => {
     today.clear();
+    saveToday();
     placeAll();
   };
   const placeAll = () => {
@@ -155,6 +158,12 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
 
   /** Where each idle, not-arrived townsperson has stood still, and for how many checks. */
   const still = new Map<EntityId, { x: number; y: number; floor: number; n: number }>();
+  // A townsperson whose way is blocked (a player in a doorway) waits 3 seconds before trying again:
+  // each failed try is a search of the whole map for a way round (#65).
+  const blockedUntil = new Map<EntityId, number>();
+  ctx.on(MoveBlockedEvent, (instance, { entity }) => {
+    if (instance.mapId === config.map) blockedUntil.set(entity as EntityId, instance.tick + ctx.world.ticksFor(3000));
+  });
   /** Steps one tile aside from whoever blocks the way to `to`, if a tile to the side is free; true if it moved. */
   const sidestep = (instance: MapInstance, e: EntityId, pos: Place, to: Place) => {
     const steps: [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -182,7 +191,8 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       if (instance.mapId !== config.map || instance.instanceKey !== 'shared') return;
       if (!booted) {
         booted = true;
-        resetAll();
+        placeAll(); // keeps the saved today overrides
+
         return;
       }
       const marks = places();
@@ -219,7 +229,8 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
             continue;
           }
         } else still.delete(e);
-        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e))) {
+        const waiting = (blockedUntil.get(e) ?? 0) > instance.tick;
+        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e) && !waiting)) {
           current.set(id, key);
           // Several townsfolk can share a place (the Pike's bar): stand beside whoever is on the mark.
           walk(instance, e, instance.isOccupied(to.x, to.y, to.floor, e) ? (instance.findFreeTile(to) ?? to) : to);
@@ -245,6 +256,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       const first = Math.min(...o.stops.map((st) => minutesOf(st.at)));
       const kept = (today.get(full(id))?.stops ?? []).filter((st) => minutesOf(st.at) < first);
       today.set(full(id), { stops: [...kept, ...o.stops].sort((a, b) => minutesOf(a.at) - minutesOf(b.at)) });
+      saveToday();
       current.delete(full(id));
     },
     resetAll,

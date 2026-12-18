@@ -7,7 +7,7 @@
       "place": "guild_hall"
     },
     {
-      "at": "11:00",
+      "at": "10:45",
       "place": "guild_office",
       "when": [
         "pryce_forgery=A"

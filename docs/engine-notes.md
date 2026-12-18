@@ -114,8 +114,34 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   clear about 1,500 flood tile overrides and personal state for 20
   characters in one tick. If it exceeds the 50 ms tick budget, spread
   steps 2, 4 and 5 over a few ticks during the white fade.
-- **Expected:** comfortably inside the measured budget (100 players and
-  1,000 NPCs at tick p99 26-44 ms on 2 cores).
+- **Measured (M6, #65).** 20 bots walk between the town's marks, talk
+  to whoever is next to them and stand in listen areas, for a whole
+  loop and its reset (31 real minutes), against `flagstone start` pinned
+  to 2 cores (`taskset -c 0,1`), bots on the other two
+  (`tools/load-live.ts`):
+
+  | Run | Slow-tick reports (p95 > 25 ms) | Server RSS, steady | Peak |
+  | --- | --- | --- | --- |
+  | Default heap | none | 323 MB | 375 MB |
+  | `--max-old-space-size=128` | none | 305 MB | 309 MB |
+  | Heap cap, after the blocked-walk fix (final) | none | 308 MB | 319 MB |
+  | Idle, no players | - | 156-163 MB | - |
+
+  The same day in simulated time (`tests/load.test.ts`, in CI) reads
+  the engine's tick stats once a minute. After a townsperson whose way
+  is blocked waits 3 seconds before retrying (each failed try is a
+  whole-map path search), the worst minute's p99 is 11.7 ms and the
+  median minute's 1.8 ms; the longest single tick is 58 ms. Before that
+  fix the worst minute's p99 was 40-45 ms.
+- **Verdict.** Ticks are far inside the 50 ms budget, the reset
+  included. Memory is flat (no leak) but 8-19 MB over the 300 MB target
+  even with the heap cap, which the Dockerfile and the systemd unit now
+  set. Most of the 150 MB that 20 players add is outside the JS heap.
+  Run the game on a server with at least 1 GB of memory; #65 stays open
+  until a profile finds where the rest goes.
+- **Registration limit.** Each IP may register 10 accounts an hour
+  (engine default); the live load test raised it in a scratch copy of
+  the config only.
 
 ## Engine gaps
 

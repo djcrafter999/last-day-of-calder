@@ -202,7 +202,7 @@ export default (b: MapBuilder): string => {
   m.rect(54, 46, 1, 1, COBBLE);
   mark(m, 'chapel', 54, 39);
   mark(m, 'chapel_loft', 56, 38, 1);
-  mark(m, 'chapel_steps', 54, 43);
+  mark(m, 'chapel_steps', 56, 43); // beside the door, not in front of it: one standing here must not block it
   mark(m, 'chapel_yard', 51, 44);
 
   // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate.
