@@ -1,5 +1,5 @@
 {
-  "image": "placeholder-tileset.png",
+  "image": "town.png",
   "columns": 4,
   "count": 12,
   "tiles": {
@@ -8,7 +8,10 @@
       "blocksSight": true
     },
     "5": {
-      "blocksMove": true
+      "blocksMove": true,
+      "tags": [
+        "water"
+      ]
     },
     "6": {
       "blocksMove": true,

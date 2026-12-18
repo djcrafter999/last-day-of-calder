@@ -62,7 +62,7 @@ export default (b: MapBuilder): string => {
     width: 128,
     height: 96,
     floors: [0, 1, 2],
-    tilesets: ['last-day-of-calder:placeholder', 'last-day-of-calder:calder-placeholder'],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(GRASS);

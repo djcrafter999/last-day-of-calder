@@ -3,8 +3,8 @@
   "height": 64,
   "floors": [0],
   "tilesets": [
-    "last-day-of-calder:placeholder",
-    "last-day-of-calder:calder-placeholder"
+    "last-day-of-calder:town",
+    "last-day-of-calder:calder"
   ],
   "layers": [
     {
