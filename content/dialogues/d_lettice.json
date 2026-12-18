@@ -1,0 +1,69 @@
+{
+  "npc": "last-day-of-calder:lettice",
+  "start": "post",
+  "nodes": {
+    "post": {
+      "text": "My hymn sheets went to the Pike. The Pike! Forty hymns among the ale.",
+      "choices": [
+        {
+          "text": "I'll fetch them for you.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_choir_alto"
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_choir_alto"
+            }
+          ],
+          "to": "fetch"
+        },
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "fetch": {
+      "text": "Would you? Moll will have them behind the bar, if she hasn't used them for coasters."
+    },
+    "thanks": {
+      "text": "Bless you. The alto line's the hard one, you know. Pip used to sing it, before he fell from the belfry last spring. He won't go near the tower now."
+    }
+  }
+}

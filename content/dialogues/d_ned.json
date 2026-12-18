@@ -1,0 +1,285 @@
+{
+  "npc": "last-day-of-calder:ned",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s2"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:30",
+            "to": "12:15"
+          }
+        }
+      ],
+      "to": "mended_bridge"
+    },
+    {
+      "if": [
+        {
+          "check": "today",
+          "args": {
+            "flag": "ned_turned"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:50",
+            "to": "13:30"
+          }
+        }
+      ],
+      "to": "ferry"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "06:30"
+          }
+        }
+      ],
+      "to": "dawn"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:30",
+            "to": "07:00"
+          }
+        }
+      ],
+      "to": "door"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:00",
+            "to": "08:30"
+          }
+        }
+      ],
+      "to": "post"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:30",
+            "to": "09:30"
+          }
+        }
+      ],
+      "to": "road"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:30",
+            "to": "11:30"
+          }
+        }
+      ],
+      "to": "lane"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:30",
+            "to": "12:15"
+          }
+        }
+      ],
+      "to": "bridge"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s2"
+          }
+        }
+      ],
+      "to": "mended"
+    },
+    {
+      "to": "day"
+    }
+  ],
+  "nodes": {
+    "dawn": {
+      "text": "Morning. Can't stop, Mr Marrow wants me at the workshop by half six.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "door": {
+      "text": "Letter for the county, from Mr Marrow. Important, he says. They all are.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "post": {
+      "text": "Sorting. Don't touch the stack, it has a system. Mine.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "road": {
+      "text": "Long road, the weir road. Longer with company. Off you go.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "lane": {
+      "text": "Ned Fallow, courier. Letters in, letters out. What do you want?",
+      "choices": [
+        {
+          "text": "You took the warden's coin on the weir road. For what?",
+          "if": [
+            {
+              "flag": "memory.ned_bribed",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s2"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s2_couriers_letter"
+            }
+          ],
+          "to": "confess"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "confess": {
+      "text": "Keep your voice down. My mother's doctor wants paying, and the warden pays. One letter, off the bridge at noon. Make it look like the wind. That's all.",
+      "next": "confess_2"
+    },
+    "confess_2": {
+      "text": "It's only paper. Paper floats. ...Doesn't it?"
+    },
+    "bridge": {
+      "text": "Wind's up. Good day for... nothing. Go on, move along.",
+      "choices": [
+        {
+          "text": "Elias wrote that letter to save this town. The warden isn't watching now.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "11:50",
+                "to": "12:00"
+              }
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "osric_called_away"
+              }
+            },
+            {
+              "flag": "memory.elias_letter",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "ned_turned"
+              }
+            }
+          ],
+          "to": "turned"
+        },
+        {
+          "text": "Don't drop it, Ned.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "osric_called_away"
+              },
+              "not": true
+            }
+          ],
+          "to": "watched"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "watched": {
+      "text": "He's up in the Pike's window. Watching. If that letter's in my bag when I walk off this bridge, he'll know."
+    },
+    "turned": {
+      "text": "Not watching? ...Then it's in my bag and my bag's going to the ferry. Walk with me. If he asks, you made me."
+    },
+    "ferry": {
+      "text": "Walking, walking. Gideon's at the landing. Stay close, would you?"
+    },
+    "mended_bridge": {
+      "text": "Letter's gone to the ferry, same as every day now. Mother's doctor can wait a week. The river can't."
+    },
+    "mended": {
+      "text": "Mother's doctor can wait a week. The river can't. Funny thing to know.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day": {
+      "text": "Afternoon. Post, pint, post. That's me.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    }
+  }
+}

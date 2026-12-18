@@ -1,0 +1,411 @@
+{
+  "npc": "last-day-of-calder:gideon",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "10:00"
+          }
+        }
+      ],
+      "to": "dawn"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "10:45"
+          }
+        }
+      ],
+      "to": "hut"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:30",
+            "to": "14:30"
+          }
+        }
+      ],
+      "to": "square"
+    },
+    {
+      "to": "landing"
+    }
+  ],
+  "nodes": {
+    "dawn": {
+      "text": "Morning, friend. River's high and brown. Everything goes downriver in the end.",
+      "choices": [
+        {
+          "text": "Did you ever ferry a Tobin Tully?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "10:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "Is there a letter for M. Tully in your lost box?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "memory.tobin_last_crossing",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Ned's letter is aboard?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "letter_delivered"
+              }
+            }
+          ],
+          "to": "aboard"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hut": {
+      "text": "Sorting the lost box. Things people leave on the ferry. You'd be amazed. Gloves, mostly.",
+      "choices": [
+        {
+          "text": "Did you ever ferry a Tobin Tully?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "10:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "Is there a letter for M. Tully in your lost box?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "memory.tobin_last_crossing",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Ned's letter is aboard?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "letter_delivered"
+              }
+            }
+          ],
+          "to": "aboard"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "square": {
+      "text": "Fine day for the square. I come up for the gossip and stay for the bread.",
+      "choices": [
+        {
+          "text": "Did you ever ferry a Tobin Tully?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "10:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "Is there a letter for M. Tully in your lost box?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "memory.tobin_last_crossing",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Ned's letter is aboard?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "letter_delivered"
+              }
+            }
+          ],
+          "to": "aboard"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "landing": {
+      "text": "Last ferry's at seven. Don't miss it. Or do. Up to you.",
+      "choices": [
+        {
+          "text": "Did you ever ferry a Tobin Tully?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "10:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "Is there a letter for M. Tully in your lost box?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "memory.tobin_last_crossing",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Ned's letter is aboard?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s2_couriers_letter",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "letter_delivered"
+              }
+            }
+          ],
+          "to": "aboard"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "tobin": {
+      "text": "Took Tobin Tully down to Saltmouth, three years back. Never brought him up again."
+    },
+    "letter": {
+      "text": "Tully... aye. Water's had it, but it's his hand. Take it to her. Gently, mind."
+    },
+    "aboard": {
+      "text": "Safe in the post sack. It goes downriver with me at seven, and the county has it by morning."
+    }
+  }
+}

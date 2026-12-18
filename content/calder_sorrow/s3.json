@@ -1,0 +1,14 @@
+{
+  "name": "The Widow's Lamp",
+  "quest": "last-day-of-calder:s3_widows_lamp",
+  "gate": "maren_waits",
+  "requires": [],
+  "today": [
+    "maren_read"
+  ],
+  "helper": {
+    "npc": "last-day-of-calder:maren",
+    "place": "hill_gate"
+  },
+  "overrides": {}
+}

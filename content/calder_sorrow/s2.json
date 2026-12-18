@@ -1,0 +1,43 @@
+{
+  "name": "The Courier's Letter",
+  "quest": "last-day-of-calder:s2_couriers_letter",
+  "gate": "ned_bribed",
+  "requires": [],
+  "today": [
+    "osric_called_away",
+    "ned_turned",
+    "letter_delivered"
+  ],
+  "overrides": {
+    "osric_called_away": [
+      {
+        "npc": "last-day-of-calder:osric",
+        "stops": [
+          {
+            "at": "now",
+            "place": "pike_bar"
+          },
+          {
+            "at": "12:30",
+            "place": "routine"
+          }
+        ]
+      }
+    ],
+    "ned_turned": [
+      {
+        "npc": "last-day-of-calder:ned",
+        "stops": [
+          {
+            "at": "now",
+            "place": "ferry_landing"
+          },
+          {
+            "at": "13:30",
+            "place": "routine"
+          }
+        ]
+      }
+    ]
+  }
+}

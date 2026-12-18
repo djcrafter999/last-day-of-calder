@@ -1,0 +1,144 @@
+{
+  "npc": "last-day-of-calder:osric",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "09:30"
+          }
+        }
+      ],
+      "to": "weir"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:00",
+            "to": "12:30"
+          }
+        }
+      ],
+      "to": "window"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "pike"
+    },
+    {
+      "to": "lodge"
+    }
+  ],
+  "nodes": {
+    "lodge": {
+      "text": "Lodge is shut. Warden's business. Good day.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir": {
+      "text": "The weir's stood eighty years. It'll stand tonight. Mind the edge.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "window": {
+      "text": "Watching the weather.",
+      "choices": [
+        {
+          "text": "What are you watching, warden?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "11:30",
+                "to": "11:50"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "osric_watch"
+              }
+            }
+          ],
+          "to": "watch"
+        },
+        {
+          "text": "The weir's weeping, warden. Come and see.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "11:40",
+                "to": "12:00"
+              }
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "osric_called_away"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s2"
+              },
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "osric_called_away"
+              }
+            }
+          ],
+          "to": "called"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "watch": {
+      "text": "Watching the weather. On the bridge. Mind your own."
+    },
+    "called": {
+      "text": "Weeping? It's... no. Rubbish. I'll look at the cellar wall, then, if it'll shut you up. Out of my way."
+    },
+    "pike": {
+      "text": "Drink's the only thing in this town that holds. Sit, or don't.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    }
+  }
+}

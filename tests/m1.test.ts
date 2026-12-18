@@ -4,7 +4,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { NS, choose, goTo, talkTo, whereIs } from './helpers.ts';
+import { NS, SEED_ALL_A, choose, goTo, talkTo, whereIs } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 
@@ -63,6 +63,8 @@ scenario(
     const alice = await world.bot('alice');
     const a = alice.self().id as EntityId;
     const S1 = `${NS}s1_millers_debt`;
+    world.command(`loop:cycle new ${SEED_ALL_A}`);
+    await world.advance({ seconds: 2 });
     // Loop 1: Hal in the yard at seven, then Pryce in his office at eleven (variant A).
     world.command('loop:skip 06:50');
     await goTo(world, alice, 'mill_yard', -1, -1);

@@ -1,0 +1,23 @@
+{
+  "name": "Moll's Wager",
+  "description": "Moll bets a pint you can't answer Sedge's riddle. Get it wrong and that's it for today.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Answer Sedge's riddle.",
+      "objectives": [
+        {
+          "custom": "riddle",
+          "count": 1,
+          "text": "Answer the riddle"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "today.moll_favour": 1
+    }
+  },
+  "autoComplete": true
+}

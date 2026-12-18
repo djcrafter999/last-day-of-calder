@@ -1,0 +1,43 @@
+{
+  "name": "The Widow's Lamp",
+  "description": "Maren Tully keeps a lamp lit for her husband Tobin, three years gone. Somewhere in town is word of him.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Find word of Tobin.",
+      "objectives": [
+        {
+          "flag": "memory.dead_letter",
+          "count": 1,
+          "text": "Know where Tobin's letter is"
+        }
+      ]
+    },
+    {
+      "text": "Get the letter from its keeper.",
+      "objectives": [
+        {
+          "custom": "got_dead_letter",
+          "count": 1,
+          "text": "Hold Tobin's letter"
+        }
+      ]
+    },
+    {
+      "text": "Bring it to Maren before she lights the lamp at six.",
+      "objectives": [
+        {
+          "custom": "maren_read",
+          "count": 1,
+          "text": "Maren reads the letter"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s3": 1
+    }
+  },
+  "autoComplete": true
+}

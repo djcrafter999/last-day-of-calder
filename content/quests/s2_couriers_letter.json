@@ -1,0 +1,56 @@
+{
+  "name": "The Courier's Letter",
+  "description": "Elias wrote to the county about the weir. Osric has paid Ned to drop the letter off the Old Bridge at noon. Get it downriver.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Be on the Old Bridge before noon.",
+      "objectives": [
+        {
+          "reach": {
+            "map": "last-day-of-calder:calder",
+            "x": 48,
+            "y": 73,
+            "radius": 2
+          },
+          "text": "Stand on the Old Bridge"
+        }
+      ]
+    },
+    {
+      "text": "Stop Ned dropping the letter. The warden must not be watching.",
+      "objectives": [
+        {
+          "custom": "ned_turned",
+          "count": 1,
+          "text": "Ned keeps the letter"
+        }
+      ]
+    },
+    {
+      "text": "Walk Ned to the ferry landing by one.",
+      "objectives": [
+        {
+          "custom": "letter_delivered",
+          "count": 1,
+          "text": "Ned reaches the ferry"
+        }
+      ]
+    },
+    {
+      "text": "See the letter go downriver with Gideon.",
+      "objectives": [
+        {
+          "talk": "last-day-of-calder:gideon",
+          "text": "Talk to Gideon at the landing"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s2": 1
+    }
+  },
+  "autoComplete": true
+}

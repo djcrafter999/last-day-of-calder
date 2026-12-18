@@ -1,14 +1,271 @@
 {
   "npc": "last-day-of-calder:moll",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:00",
+            "to": "11:30"
+          }
+        }
+      ],
+      "to": "wager"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "Moll Dunning, and this is the Crooked Pike, and no, the pike isn't crooked, the landlord was. What'll it be?",
       "choices": [
         {
-          "text": "Just looking."
+          "text": "Lettice says her hymn sheets came here.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "13:00",
+                "to": "14:30"
+              }
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_parcel"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "parcel"
+              }
+            }
+          ],
+          "to": "parcel"
+        },
+        {
+          "text": "About that favour you owe me...",
+          "if": [
+            {
+              "flag": "today.moll_favour",
+              "min": 1
+            }
+          ],
+          "to": "favour"
+        },
+        {
+          "text": "Goodbye."
         }
       ]
+    },
+    "wager": {
+      "text": "Sedge here's got a riddle. Bet you a pint you can't answer him.",
+      "choices": [
+        {
+          "text": "I'll take that bet.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_pikes_wager"
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_pikes_wager"
+            }
+          ],
+          "to": "riddle"
+        },
+        {
+          "text": "Let me hear the riddle again.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "riddle"
+        },
+        {
+          "text": "About that favour you owe me...",
+          "if": [
+            {
+              "flag": "today.moll_favour",
+              "min": 1
+            }
+          ],
+          "to": "favour"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "riddle": {
+      "text": "Sedge clears his throat: \"I hold the whole river and I'm made of stone. I weep before I break, and I break alone. What am I?\"",
+      "choices": [
+        {
+          "text": "The weir.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_weir",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "riddle"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "sedge_wager"
+              }
+            }
+          ],
+          "to": "won"
+        },
+        {
+          "text": "The weir.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            },
+            {
+              "flag": "memory.rhyme_weir",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "riddle"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "sedge_wager"
+              }
+            }
+          ],
+          "to": "won"
+        },
+        {
+          "text": "The mill.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.wager_lost"
+            }
+          ],
+          "to": "lost"
+        },
+        {
+          "text": "The bridge.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.wager_lost"
+            }
+          ],
+          "to": "lost"
+        },
+        {
+          "text": "The bell.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_pikes_wager",
+              "is": "active"
+            },
+            {
+              "flag": "today.wager_lost",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.wager_lost"
+            }
+          ],
+          "to": "lost"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "won": {
+      "text": "Ha! The weir. Well, a bet's a bet. I owe you a favour, waker. Call it in when you need it."
+    },
+    "lost": {
+      "text": "Wrong! A pint, then, and no second tries today. Sedge, stop grinning."
+    },
+    "parcel": {
+      "text": "Hymns! At the Pike! Here, take them before someone sings."
+    },
+    "favour": {
+      "text": "Say the word and I'll have the warden off that window at a quarter to twelve. Cellar trouble. There's always cellar trouble."
     }
   }
 }

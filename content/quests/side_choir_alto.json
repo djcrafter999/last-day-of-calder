@@ -1,0 +1,33 @@
+{
+  "name": "The Alto Line",
+  "description": "Lettice's hymn sheets were delivered to the Crooked Pike by mistake.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Fetch the parcel from Moll at the Pike.",
+      "objectives": [
+        {
+          "custom": "parcel",
+          "count": 1,
+          "text": "Get the hymn sheets from Moll"
+        }
+      ]
+    },
+    {
+      "text": "Bring it to Lettice at the post office by half past two.",
+      "objectives": [
+        {
+          "custom": "hymns_delivered",
+          "count": 1,
+          "text": "Give Lettice her hymn sheets"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "today.lettice_trust": 1
+    }
+  },
+  "autoComplete": true
+}
