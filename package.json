@@ -36,6 +36,10 @@
     "#loop": {
       "browser": "./modules/loop/client.ts",
       "default": "./modules/loop/server.ts"
+    },
+    "#schedule": {
+      "browser": "./modules/schedule/client.ts",
+      "default": "./modules/schedule/server.ts"
     }
   }
 }
