@@ -71,12 +71,26 @@ export const goTo = async (world: TestWorld, bot: Bot, place: string, dx = 0, dy
   expect(r.ok || close(), `walk to ${place}`).toBe(true);
 };
 
+/** Walks to a free tile within one of a place mark (a moment's mark); fails if every one is taken. */
+export const beside = async (world: TestWorld, bot: Bot, place: string) => {
+  const p = world.server.modules.use('schedule').place(place);
+  if (p === undefined) throw new Error(`no place ${place}`);
+  const near = () => bot.self().floor === p.floor && Math.max(Math.abs(bot.self().x - p.x), Math.abs(bot.self().y - p.y)) <= 1;
+  for (let attempt = 0; attempt < 4 && !near(); attempt++) {
+    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 0]] as const) {
+      if ((await bot.moveTo(p.x + dx, p.y + dy, p.floor)).ok) break;
+    }
+    if (!near()) await world.advance({ seconds: 1 });
+  }
+  expect(near(), `beside ${place}`).toBe(true);
+};
+
 /** Teleports a bot to a tile (or beside it, if someone stands there) and waits until it is there. */
 export const put = async (world: TestWorld, bot: Bot, x: number, y: number, floor = 0) => {
   world.command(`teleport ${bot.name} ${x} ${y} ${floor}`);
   await bot.waitFor(() => Math.abs(bot.self().x - x) <= 1 && Math.abs(bot.self().y - y) <= 1 && bot.self().floor === floor, { what: `${x},${y}`, timeoutTicks: 200 });
 };
 
-/** Seeds whose rolls are all A (pryce_forgery, dead_letter, weir_crack) or all B. */
+/** Seeds whose rolls are all A (pryce_forgery, dead_letter, weir_crack, ring_found) or all B. */
 export const SEED_ALL_A = 10;
 export const SEED_ALL_B = 15;

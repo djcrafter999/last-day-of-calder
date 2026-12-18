@@ -4,7 +4,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { NS, SEED_ALL_A, SEED_ALL_B, type Bot, choices, choose, goTo, put, talkTo } from './helpers.ts';
+import { beside, NS, SEED_ALL_A, SEED_ALL_B, type Bot, choices, choose, goTo, put, talkTo } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 type World = Parameters<typeof talkTo>[0];
@@ -39,6 +39,111 @@ const startS4 = async (world: World, ...bots: Bot[]) => {
   for (const b of bots) await say(world, b, '10:35', 'bram', 'Bess sold your mother');
 };
 
+const play = (world: World) => ({ loop: world.server.modules.use('loop'), flags: world.server.modules.use('flags') });
+
+/** S4 with two wakers from the morning: the ring by variant, both twins at four, the well. */
+const playS4 = async (world: World, alice: Bot, bob: Bot, variant: 'A' | 'B') => {
+  const { loop, flags } = play(world);
+  await startS4(world, alice, bob);
+  // Where the ring is, by variant: Moll at the Pike (A) or Pryce at the guild hall (B).
+  if (variant === 'A') await say(world, alice, '14:05', 'moll', 'Hollis ring');
+  else await say(world, alice, '14:05', 'pryce', 'Hollis ring');
+  expect(loop.memory(id(alice), 'ring_found')).toBe(2);
+  flags.set(id(bob), 'memory.ring_found', 1);
+  await skip(world, '15:45');
+  await goTo(world, alice, 'bridge_mid', 0, -1);
+  await goTo(world, bob, 'chapel_steps', 0, 1);
+  await say(world, alice, '16:01', 'bram', 'She pawned it');
+  await say(world, bob, null, 'bess', "He'd rather know");
+  await goTo(world, alice, 'bridge_mid', 0, -1);
+  await goTo(world, bob, 'chapel_steps', 0, 1);
+  await world.advance({ seconds: 2 });
+  expect(loop.today()).toContain('twins_met');
+  await goTo(world, alice, 'square_well', 2, 0);
+  for (let i = 0; i < 90 && !loop.today().includes('twins_reconciled'); i++) await world.advance({ seconds: 1 });
+  expect(loop.isMended('s4')).toBe(true);
+  expect(flags.get(id(alice), 'deed.s4')).toBe(1);
+};
+
+/** S5 with two wakers once S1 and S2 are mended: Osric's money, the breach and the warden, the confession. */
+const playS5 = async (world: World, alice: Bot, bob: Bot) => {
+  const { loop, flags } = play(world);
+    for (const b of [alice, bob]) flags.set(id(b), 'memory.weir_crack', 2);
+    await skip(world, '10:35');
+    for (const b of [alice, bob]) await say(world, b, null, 'elias', "stone's weeping");
+    // Osric at the Pike, drunk, says where the money went.
+    await say(world, alice, '17:05', 'osric', 'repair money');
+    expect(loop.memory(id(alice), 'osric_repairs')).toBe(2);
+    flags.set(id(bob), 'memory.osric_repairs', 1);
+    // Bob to the spillway, Alice stays with Osric.
+    await skip(world, '17:20');
+    await put(world, bob, 84, 4);
+    await say(world, alice, '18:00', 'osric', 'Say it to the town');
+    await beside(world, alice, 'pike_bar');
+    await world.advance({ seconds: 11 });
+    expect(flags.get(id(bob), 'today.saw_breach')).toBe(1);
+    expect(loop.today()).toContain('breach_and_warden');
+    // Bob runs to the square; Osric walks there with Alice.
+    await goTo(world, bob, 'square_well', 1, 0);
+    await world.advance({ seconds: 10 });
+    await talkTo(world, alice, 'osric');
+    expect(choices(alice).some((c) => c.startsWith('Tell them'))).toBe(false);
+    await alice.intent('dialogue:close', {});
+    await skip(world, '18:16');
+    await say(world, bob, null, 'osric', 'Tell them, Osric.');
+    await world.advance({ seconds: 1 });
+    expect(loop.isMended('s5')).toBe(true);
+    expect(loop.time() < '18:40').toBe(true);
+};
+
+/** S6 with two wakers: Lettice, Pip's boat, the bell, the gear key, and seven o'clock. */
+const playS6 = async (world: World, alice: Bot, bob: Bot) => {
+  const { loop, flags } = play(world);
+    for (const b of [alice, bob]) flags.set(id(b), 'memory.pip_fall', 2);
+    for (const b of [alice, bob]) await say(world, b, '08:05', 'lettice', 'Pip could ring it');
+    // Pip's Boat: lost at the millrace, found at the sluice grate.
+    await skip(world, '08:05');
+    await put(world, alice, 6, 70);
+    await say(world, alice, null, 'pip', "I'll find your boat.");
+    await skip(world, '08:31');
+    await put(world, alice, 4, 66);
+    await world.advance({ seconds: 11 });
+    expect(loop.memory(id(alice), 'toy_boat')).toBe(2);
+    await say(world, alice, null, 'pip', "Here's your boat");
+    expect(flags.get(id(alice), 'today.pip_trust')).toBe(1);
+    flags.set(id(bob), 'today.pip_trust', 1);
+    // The bell, from the belfry.
+    await skip(world, '09:30');
+    await put(world, alice, 31, 38, 2);
+    await use(world, alice, 'The Tide Bell', 'Look at the bell.');
+    expect(loop.memory(id(alice), 'bell_jammed')).toBe(2);
+    flags.set(id(bob), 'memory.bell_jammed', 1);
+    // The gear key: not while Elias is at his bench.
+    await skip(world, '12:30');
+    await put(world, alice, 40, 31);
+    await world.advance({ seconds: 1 });
+    await use(world, alice, "Elias's gear bench");
+    expect(choices(alice).some((c) => c === 'Take the gear key.')).toBe(false);
+    await alice.intent('dialogue:close', {});
+    await skip(world, '15:30');
+    await put(world, alice, 40, 31);
+    await use(world, alice, "Elias's gear bench", 'Take the gear key.');
+    expect(flags.get(id(alice), 'today.has_gear_key')).toBe(1);
+    await put(world, alice, 31, 38, 2);
+    await use(world, alice, 'The Tide Bell', 'Work the gear loose.');
+    expect(loop.today()).toContain('clapper_freed');
+    // Seven o'clock: Bob holds the belfry, Alice climbs with Pip.
+    await skip(world, '18:45');
+    await put(world, bob, 33, 39, 2);
+    await put(world, alice, 32, 40);
+    await say(world, alice, '18:56', 'pip', "I'll be right behind you");
+    await goTo(world, alice, 'tower_base', 0, 1);
+    await world.advance({ seconds: 3 });
+    expect(loop.today()).toContain('pip_rang');
+    expect(loop.isMended('s6')).toBe(true);
+    expect(alice.events().some((e) => e.name === 'audio:play' && JSON.stringify(e.data).includes('bell_toll'))).toBe(true);
+};
+
 for (const [seed, variant] of [
   [SEED_ALL_A, 'A'],
   [SEED_ALL_B, 'B'],
@@ -53,25 +158,7 @@ for (const [seed, variant] of [
       const flags = world.server.modules.use('flags');
       const [alice, bob] = await world.bots('alice', 'bob');
       await world.advance({ seconds: 2 });
-      await startS4(world, alice!, bob!);
-      // Where the ring is, by variant: Moll at the Pike (A) or Pryce at the guild hall (B).
-      if (variant === 'A') await say(world, alice!, '14:05', 'moll', 'Hollis ring');
-      else await say(world, alice!, '14:05', 'pryce', 'Hollis ring');
-      expect(loop.memory(id(alice!), 'ring_found')).toBe(2);
-      flags.set(id(bob!), 'memory.ring_found', 1);
-      await skip(world, '15:45');
-      await goTo(world, alice!, 'bridge_mid', 0, -1);
-      await goTo(world, bob!, 'chapel_steps', 0, 1);
-      await say(world, alice!, '16:01', 'bram', 'She pawned it');
-      await say(world, bob!, null, 'bess', "He'd rather know");
-      await goTo(world, alice!, 'bridge_mid', 0, -1);
-      await goTo(world, bob!, 'chapel_steps', 0, 1);
-      await world.advance({ seconds: 2 });
-      expect(loop.today()).toContain('twins_met');
-      await goTo(world, alice!, 'square_well', 2, 0);
-      for (let i = 0; i < 90 && !loop.today().includes('twins_reconciled'); i++) await world.advance({ seconds: 1 });
-      expect(loop.isMended('s4')).toBe(true);
-      expect(flags.get(id(alice!), 'deed.s4')).toBe(1);
+      await playS4(world, alice!, bob!, variant);
     },
     60_000,
   );
@@ -112,30 +199,7 @@ scenario(
     await alice!.intent('dialogue:close', {});
     world.command('loop:mend s1');
     world.command('loop:mend s2');
-    for (const b of [alice!, bob!]) await say(world, b, null, 'elias', "stone's weeping");
-    // Osric at the Pike, drunk, says where the money went.
-    await say(world, alice!, '17:05', 'osric', 'repair money');
-    expect(loop.memory(id(alice!), 'osric_repairs')).toBe(2);
-    flags.set(id(bob!), 'memory.osric_repairs', 1);
-    // Bob to the spillway, Alice stays with Osric.
-    await skip(world, '17:20');
-    await put(world, bob!, 84, 4);
-    await say(world, alice!, '18:00', 'osric', 'Say it to the town');
-    await goTo(world, alice!, 'pike_bar', 1, 1);
-    await world.advance({ seconds: 11 });
-    expect(flags.get(id(bob!), 'today.saw_breach')).toBe(1);
-    expect(loop.today()).toContain('breach_and_warden');
-    // Bob runs to the square; Osric walks there with Alice.
-    await goTo(world, bob!, 'square_well', 1, 0);
-    await world.advance({ seconds: 10 });
-    await talkTo(world, alice!, 'osric');
-    expect(choices(alice!).some((c) => c.startsWith('Tell them'))).toBe(false);
-    await alice!.intent('dialogue:close', {});
-    await skip(world, '18:16');
-    await say(world, bob!, null, 'osric', 'Tell them, Osric.');
-    await world.advance({ seconds: 1 });
-    expect(loop.isMended('s5')).toBe(true);
-    expect(loop.time() < '18:40').toBe(true);
+    await playS5(world, alice!, bob!);
   },
   60_000,
 );
@@ -166,49 +230,32 @@ scenario(
     const loop = world.server.modules.use('loop');
     const flags = world.server.modules.use('flags');
     const [alice, bob] = await world.bots('alice', 'bob');
-    for (const b of [alice!, bob!]) flags.set(id(b), 'memory.pip_fall', 2);
-    for (const b of [alice!, bob!]) await say(world, b, '08:05', 'lettice', 'Pip could ring it');
-    // Pip's Boat: lost at the millrace, found at the sluice grate.
-    await skip(world, '08:05');
-    await put(world, alice!, 6, 70);
-    await say(world, alice!, null, 'pip', "I'll find your boat.");
-    await skip(world, '08:31');
-    await put(world, alice!, 4, 66);
-    await world.advance({ seconds: 11 });
-    expect(loop.memory(id(alice!), 'toy_boat')).toBe(2);
-    await say(world, alice!, null, 'pip', "Here's your boat");
-    expect(flags.get(id(alice!), 'today.pip_trust')).toBe(1);
-    flags.set(id(bob!), 'today.pip_trust', 1);
-    // The bell, from the belfry.
-    await skip(world, '09:30');
-    await put(world, alice!, 31, 38, 2);
-    await use(world, alice!, 'The Tide Bell', 'Look at the bell.');
-    expect(loop.memory(id(alice!), 'bell_jammed')).toBe(2);
-    flags.set(id(bob!), 'memory.bell_jammed', 1);
-    // The gear key: not while Elias is at his bench.
-    await skip(world, '12:30');
-    await put(world, alice!, 40, 31);
-    await world.advance({ seconds: 1 });
-    await use(world, alice!, "Elias's gear bench");
-    expect(choices(alice!).some((c) => c === 'Take the gear key.')).toBe(false);
-    await alice!.intent('dialogue:close', {});
-    await skip(world, '15:30');
-    await put(world, alice!, 40, 31);
-    await use(world, alice!, "Elias's gear bench", 'Take the gear key.');
-    expect(flags.get(id(alice!), 'today.has_gear_key')).toBe(1);
-    await put(world, alice!, 31, 38, 2);
-    await use(world, alice!, 'The Tide Bell', 'Work the gear loose.');
-    expect(loop.today()).toContain('clapper_freed');
-    // Seven o'clock: Bob holds the belfry, Alice climbs with Pip.
-    await skip(world, '18:45');
-    await put(world, bob!, 33, 39, 2);
-    await put(world, alice!, 32, 40);
-    await say(world, alice!, '18:56', 'pip', "I'll be right behind you");
-    await goTo(world, alice!, 'tower_base', 0, 1);
-    await world.advance({ seconds: 3 });
-    expect(loop.today()).toContain('pip_rang');
-    expect(loop.isMended('s6')).toBe(true);
-    expect(alice!.events().some((e) => e.name === 'audio:play' && JSON.stringify(e.data).includes('bell_toll'))).toBe(true);
+    await playS6(world, alice!, bob!);
   },
   60_000,
 );
+
+// ---------- #41 ----------
+for (const seed of [SEED_ALL_A, SEED_ALL_B])
+  scenario(
+    `M3 run, seed ${seed}: two fresh wakers, S1 and S2 mended by command, mend S4, S5 and S6 over three loops`,
+    async (t) => {
+      const world = await t.startGame(game);
+      await world.advance({ seconds: 1 });
+      world.command(`loop:cycle new ${seed}`);
+      const loop = world.server.modules.use('loop');
+      const [alice, bob] = await world.bots('alice', 'bob');
+      await world.advance({ seconds: 2 });
+      world.command('loop:mend s1');
+      world.command('loop:mend s2');
+      await playS4(world, alice!, bob!, seed === SEED_ALL_A ? 'A' : 'B');
+      world.command('loop:reset');
+      await world.advance({ seconds: 2 });
+      await playS5(world, alice!, bob!);
+      world.command('loop:reset');
+      await world.advance({ seconds: 2 });
+      await playS6(world, alice!, bob!);
+      expect(['s1', 's2', 's3', 's4', 's5', 's6'].map((s) => loop.isMended(s))).toEqual([true, true, false, true, true, true]);
+    },
+    120_000,
+  );
