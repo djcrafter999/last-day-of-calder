@@ -589,6 +589,30 @@ finale, journal and HUD) and **`schedule`** (routines). See
 - Changing history outside the loop: the dam always breaks.
 - Mobile and gamepad (the engine is keyboard and mouse).
 
+## Launch numbers
+
+The numbers the game launches with (#64). Every test passes with them.
+Without a human playtest yet, they are the M3 and M4 bot findings
+(#42); the closed playtest (#70) may still change them, and the open
+questions below say what to watch.
+
+| Number | Value | Where |
+| --- | --- | --- |
+| Day length | 2,880,000 ms (1 game minute = 2 real seconds) | `DAY_LENGTH_MS`, `flagstone.config.ts` |
+| One loop | 06:00 to the reset 30 game minutes after the flood: about 29 real minutes (30 with S1 mended) | `loop` config |
+| Flood hour | 20:00 (20:30 once S1 is mended, R2) | `loop` config, S1 effect |
+| Flood | 30 game minutes, waves at +0, +10, +20 | `floodMinutes`, `waveMinutes` |
+| Listening to overhear | 10 real seconds in the area | `listenSeconds` |
+| Talk pause | 30 real seconds, then the leaving line | `schedule` `pauseMs` |
+| Routine arrival | on the mark when the window opens (each walk leaves 10-30 game minutes early) | `tests/windows.test.ts` |
+| Warnings | 12 of the 15 warnable townsfolk, from S5, before 19:00 | `the_last_bell` quest, `warnable` |
+| To the hill | 19:00, or 18:45 with S6 mended | `warnHour`, `warnHourEarly` |
+| Helpers | asked before 18:00, go to their mark at 19:15 | `helpersBefore`, `helpersGo` |
+| Moment windows | twins 16:00-16:15, breach 18:00-18:10, bell 18:55-19:05, last bell 19:30-19:40 | `content/calder_moment/` |
+| New Cycle after an ending | 48 real hours | `newCycleAfterMs` |
+| Players per world | 4-20 (load-tested at 20) | `engine-notes.md` |
+| Chat | 5 lines per 5 seconds; strong swear words starred | `chat` config |
+
 ## Open questions
 
 - Is 29 real minutes the right loop length? Playtests in M3 decide;
