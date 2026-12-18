@@ -49,10 +49,39 @@
       "text": "The bell? Nothing wrong with the bell. Go and look at something else."
     },
     "weir": {
-      "text": "Two fingers over the mark. Two fingers. Nobody listens to a clockmaker about water."
+      "text": "The river's up. I've a mark on the stone I check. Don't stand so close to the edge.",
+      "choices": [
+        {
+          "text": "What are you measuring?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "11:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_measures"
+              }
+            }
+          ],
+          "to": "measures"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     },
     "day": {
       "text": "Elias Marrow. Clocks mended, watches cleaned. Not today, mind. Today I'm busy."
+    },
+    "measures": {
+      "text": "Two fingers over the mark. Two fingers. Nobody listens to a clockmaker about water."
     }
   }
 }

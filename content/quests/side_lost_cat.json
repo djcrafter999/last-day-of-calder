@@ -1,0 +1,33 @@
+{
+  "name": "Biscuit",
+  "description": "Ada Kemp has lost her ginger cat, Biscuit.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Find Biscuit.",
+      "objectives": [
+        {
+          "flag": "memory.cat_in_loft",
+          "count": 1,
+          "text": "Find where Biscuit sleeps"
+        }
+      ]
+    },
+    {
+      "text": "Tell Ada before four.",
+      "objectives": [
+        {
+          "custom": "told_ada",
+          "count": 1,
+          "text": "Tell Ada where Biscuit is"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "today.ada_trust": 1
+    }
+  },
+  "autoComplete": true
+}

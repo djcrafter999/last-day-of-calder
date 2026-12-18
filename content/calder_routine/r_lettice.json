@@ -1,0 +1,18 @@
+{
+  "npc": "last-day-of-calder:lettice",
+  "leaving": "The choir won't wait, and nor will I.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": null
+    },
+    {
+      "at": "12:45",
+      "place": "post_office"
+    },
+    {
+      "at": "14:30",
+      "place": null
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "npc": "last-day-of-calder:maren",
+  "leaving": "The lamp needs trimming. Good day to you.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "tully_house"
+    },
+    {
+      "at": "08:00",
+      "place": "low_lane"
+    },
+    {
+      "at": "09:00",
+      "place": "tully_house"
+    },
+    {
+      "at": "11:45",
+      "place": "post_office"
+    },
+    {
+      "at": "12:30",
+      "place": "tully_house"
+    },
+    {
+      "at": "18:00",
+      "place": "tully_window",
+      "when": [
+        "!s3"
+      ]
+    },
+    {
+      "at": "18:00",
+      "place": "hill_gate",
+      "when": [
+        "s3"
+      ]
+    }
+  ]
+}

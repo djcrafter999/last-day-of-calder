@@ -1,0 +1,12 @@
+{
+  "name": "Market folk",
+  "sprite": "last-day-of-calder:character",
+  "speedMs": 600,
+  "faction": "townsfolk",
+  "attackable": false,
+  "behaviour": {
+    "wander": 4,
+    "wanderChance": 0.15,
+    "leash": 6
+  }
+}

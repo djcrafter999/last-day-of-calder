@@ -1,0 +1,10 @@
+{
+  "name": "Wren Marrow",
+  "sprite": "last-day-of-calder:character",
+  "speedMs": 500,
+  "faction": "townsfolk",
+  "attackable": false,
+  "behaviour": {
+    "leash": 1000
+  }
+}

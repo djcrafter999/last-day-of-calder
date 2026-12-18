@@ -1,0 +1,171 @@
+{
+  "npc": "last-day-of-calder:crowd_market",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s2"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:45",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "county"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "08:00"
+          }
+        }
+      ],
+      "to": "h0"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "12:00"
+          }
+        }
+      ],
+      "to": "h1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "15:00"
+          }
+        }
+      ],
+      "to": "h2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:00",
+            "to": "19:00"
+          }
+        }
+      ],
+      "to": "h3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "h4"
+    },
+    {
+      "to": "h0"
+    }
+  ],
+  "nodes": {
+    "county": {
+      "text": "Did you hear? The county's sending men about the weir. About time, I say.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "h0": {
+      "text": "Early yet. Stalls aren't up. Mind the carts.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e0"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e0": {
+      "text": "Funny you say that. I dreamt of water last night. Brown water, up to the sills."
+    },
+    "h1": {
+      "text": "Apples, onions, river eels! Well, not eels. Not today. River's too high.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e1"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e1": {
+      "text": "Every morning, I think. Same bread, same weather, same ache in my knee."
+    },
+    "h2": {
+      "text": "Busy noon. Half the town in the square and the other half in the Pike.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e2"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e2": {
+      "text": "Don't. My gran used to say that before a flood. Don't say it."
+    },
+    "h3": {
+      "text": "Packing up soon. Sky's got that look.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e3"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e3": {
+      "text": "Funny you say that. I dreamt of water last night. Brown water, up to the sills."
+    },
+    "h4": {
+      "text": "You should be indoors, or uphill. I don't know why I said uphill.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e4"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e4": {
+      "text": "Every morning, I think. Same bread, same weather, same ache in my knee."
+    }
+  }
+}

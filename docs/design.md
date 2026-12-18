@@ -263,6 +263,10 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R33.** A Cycle has a seed. Each secret with variants (`pryce_forgery`,
   `dead_letter`, `ring_found`, `weir_crack`) uses the variant the seed
   picks, for the whole Cycle.
+  The roll for each secret comes from the seed and the secret's own
+  name (the engine's seeded `Rng`), so adding a secret never changes
+  another's roll for the same seed. The first Cycle's seed comes from
+  the world's RNG; the seed and variants are kept in the store.
 - **R34.** A new Cycle starts with `loop:cycle new`, or automatically 48
   real hours after an ending (config). It clears the mended set, the
   board and the seal, sets the loop number to 1, rolls a new seed and
@@ -275,7 +279,10 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R35.** `/plan <text>` posts the player's plan for this loop (at most
   120 characters, one per player; a new one replaces the old). Plans
   show on the Wakers' Board panel and as one system line to everyone.
-  The reset clears them.
+  The reset clears them. `/hour` tells the time, the loop and the flood hour.
+  (The engine makes a module's commands start with its id, so for now
+  they are typed `/loop:plan` and `/loop:hour`; flagstone-engine#8 asks
+  for short aliases.)
 - **R36.** The Wakers' Board (an object in the Drowsy Heron's hall)
   opens the board panel: pinned secrets by sorrow, mended sorrows,
   today's plans and the warned count. Taking a heard memory from it is a
@@ -325,6 +332,7 @@ actions every dialogue uses:
 | `hear` | action | Sets a memory to 1 if unset (the board, R36). |
 | `open_board` | action | Opens the board panel and counts `board_read`. |
 | `news` | action | The speaker's chat line with the hour and counts (R37). |
+| `progress` | action | Counts one of the player's own custom objectives (`got_dead_letter`, `riddle`, `told_ada`, `parcel`, `hymns_delivered`). |
 
 ### Routines (game-local module `schedule`)
 
@@ -357,6 +365,24 @@ sorrow quest in a Cycle records it mended; its Cycle overrides are
 routine stops tagged with the sorrow. A `calder_moment` content
 object describes each place-and-time convergence: marks, window,
 whether helpers count, and the custom quest objective it advances.
+
+A few story beats are timed by the `loop` module, once a loop each:
+Moll calls the warden from the Pike's window at 11:45 if any waker holds
+`today.moll_favour` (sets `osric_called_away`); unless `ned_turned` is
+set, the letter splashes off the Old Bridge at 12:00 (positional
+`splash`); while `ned_turned` is set and before 13:00, Ned reaching the
+ferry landing with an S2 waker within 5 tiles sets `letter_delivered`;
+with S2 mended, Gideon tells the square the county's news at 13:45;
+and from 18:00 Maren's lamp (a light) burns in her window, or at the
+hill gate once S3 is mended.
+
+Crowds are two `npc_spawner`s, three market folk around the square and
+three Low Town neighbours on Low Lane, wandering within 4 tiles, with
+hour-keyed small talk (`d_crowd`, `d_crowd_lowtown`) and a line about
+the county once S2 is mended.
+
+Until M3 gives Lettice her full day, she stands at the post office from
+12:45 to 14:30 only, so the Alto Line can be played there.
 
 ### Journal and HUD
 

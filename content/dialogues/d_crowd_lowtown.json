@@ -1,0 +1,144 @@
+{
+  "npc": "last-day-of-calder:crowd_lowtown",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s2"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:45",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "county"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "10:00"
+          }
+        }
+      ],
+      "to": "h0"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "14:00"
+          }
+        }
+      ],
+      "to": "h1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "14:00",
+            "to": "18:00"
+          }
+        }
+      ],
+      "to": "h2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "20:30"
+          }
+        }
+      ],
+      "to": "h3"
+    },
+    {
+      "to": "h0"
+    }
+  ],
+  "nodes": {
+    "county": {
+      "text": "Did you hear? The county's sending men about the weir. About time, I say.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "h0": {
+      "text": "Morning. River's loud today, isn't it? Louder than yesterday.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e0"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e0": {
+      "text": "Funny you say that. I dreamt of water last night. Brown water, up to the sills."
+    },
+    "h1": {
+      "text": "Washing's out. If the rain holds off it might even dry.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e1"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e1": {
+      "text": "Every morning, I think. Same bread, same weather, same ache in my knee."
+    },
+    "h2": {
+      "text": "Cellar's damp again. Always is in Low Town.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e2"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e2": {
+      "text": "Don't. My gran used to say that before a flood. Don't say it."
+    },
+    "h3": {
+      "text": "Lamps are lit along the lane. Mrs Tully's first, always.",
+      "choices": [
+        {
+          "text": "Do you ever feel you've lived today before?",
+          "to": "e3"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "e3": {
+      "text": "Funny you say that. I dreamt of water last night. Brown water, up to the sills."
+    }
+  }
+}

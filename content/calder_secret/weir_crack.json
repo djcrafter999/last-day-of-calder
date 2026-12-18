@@ -1,0 +1,21 @@
+{
+  "sorrow": "s5",
+  "kind": "over",
+  "place": "weir_bank",
+  "from": "08:00",
+  "to": "09:00",
+  "variants": {
+    "A": {
+      "place": "weir_bank",
+      "from": "08:00",
+      "to": "09:00"
+    },
+    "B": {
+      "place": "weir_bank",
+      "from": "08:00",
+      "to": "09:00"
+    }
+  },
+  "board": "The weir's stone weeps at eight.",
+  "remember": "The weir's stone weeps at eight."
+}

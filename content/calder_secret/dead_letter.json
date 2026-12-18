@@ -1,0 +1,21 @@
+{
+  "sorrow": "s3",
+  "kind": "over",
+  "place": "post_office",
+  "from": "15:00",
+  "to": "15:30",
+  "variants": {
+    "A": {
+      "place": "post_office",
+      "from": "15:00",
+      "to": "15:30"
+    },
+    "B": {
+      "place": "ferry_hut",
+      "from": "10:00",
+      "to": "10:30"
+    }
+  },
+  "board": "A water-stained letter for M. Tully sits in a dead-letter box.",
+  "remember": "A water-stained letter for M. Tully is in a dead-letter box."
+}

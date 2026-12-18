@@ -1,0 +1,55 @@
+{
+  "npc": "last-day-of-calder:wren",
+  "leaving": "I've packing to do. Sorry.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "workshop"
+    },
+    {
+      "at": "06:30",
+      "place": "inn_hall"
+    },
+    {
+      "at": "08:00",
+      "place": "market_stalls"
+    },
+    {
+      "at": "11:00",
+      "place": "chapel"
+    },
+    {
+      "at": "13:00",
+      "place": "hollis_yard"
+    },
+    {
+      "at": "15:00",
+      "place": "inn_rooms"
+    },
+    {
+      "at": "17:00",
+      "place": "inn_hall"
+    },
+    {
+      "at": "18:30",
+      "place": "ferry_landing",
+      "when": [
+        "!s7"
+      ]
+    },
+    {
+      "at": "18:30",
+      "place": "workshop",
+      "when": [
+        "s7"
+      ]
+    },
+    {
+      "at": "19:05",
+      "place": null,
+      "when": [
+        "!s7"
+      ]
+    }
+  ]
+}

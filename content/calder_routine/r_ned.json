@@ -1,0 +1,52 @@
+{
+  "npc": "last-day-of-calder:ned",
+  "leaving": "Letters don't carry themselves. Well. They do, with me.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "pike_bar"
+    },
+    {
+      "at": "06:30",
+      "place": "workshop_door"
+    },
+    {
+      "at": "07:00",
+      "place": "post_office"
+    },
+    {
+      "at": "08:30",
+      "place": "weir_milestone"
+    },
+    {
+      "at": "09:30",
+      "place": "low_lane"
+    },
+    {
+      "at": "11:30",
+      "place": "bridge_mid",
+      "when": [
+        "!s2"
+      ]
+    },
+    {
+      "at": "11:30",
+      "place": "ferry_landing",
+      "when": [
+        "s2"
+      ]
+    },
+    {
+      "at": "12:15",
+      "place": "pike_bar"
+    },
+    {
+      "at": "14:00",
+      "place": "post_office"
+    },
+    {
+      "at": "17:00",
+      "place": "pike_bar"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import { QuestCompleted } from '@flagstone-engine/quests/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
-import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
+import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Rng, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
 import { defineServer, followPlaced } from '@flagstone-engine/server';
 import {
@@ -77,6 +77,25 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const save = (...keys: (keyof World)[]) => {
     for (const key of keys) store.set(key, w[key]);
   };
+
+  // Cycle seeds (R33): each secret with variants gets A or B from the seed and its own name,
+  // so adding a secret later does not change the others' rolls for a seed.
+  const hash = (text: string) => {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    return h >>> 0;
+  };
+  const rollVariants = (seed: number): Record<string, 'A' | 'B'> => {
+    const out: Record<string, 'A' | 'B'> = {};
+    for (const [id, s] of ctx.content('calder_secret')) {
+      if (s.variants === undefined) continue;
+      const name = id.split(':').pop() ?? id;
+      out[name] = new Rng((seed ^ hash(name)) >>> 0).next() < 0.5 ? 'A' : 'B';
+    }
+    return out;
+  };
+  if (store.get('seed') === undefined) w.seed = ctx.world.rng.nextUint32();
+  if (Object.keys(w.variants).length === 0) w.variants = rollVariants(w.seed);
   save(...(Object.keys(w) as (keyof World)[]));
 
   const minutes = () => lighting.fraction() * 24 * 60;
@@ -176,6 +195,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (bed !== undefined && instance.mapId === config.map) instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
     const woke = flags.get(entity, 'loop.last') !== 0;
     flags.set(entity, 'loop.last', loopNumber);
+    flags.set(entity, 'cycle.seen', w.cycle);
     if (woke) quests.progress(entity, 'custom', 'woke_again');
   };
 
@@ -209,6 +229,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     play('wake_chime');
     chat.system(`Morning. The same morning. Loop ${w.loop}.`, 'all');
     broadcast();
+    refreshBoard();
   };
 
   // Secrets and memories (R16-R20).
@@ -238,6 +259,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (w.board[short(id)] === undefined && secret(id) !== undefined) {
       w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
       save('board');
+      refreshBoard();
     }
     if (changed) {
       quests.progress(entity, 'custom', 'first_memory');
@@ -285,6 +307,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     warned: w.warned.length,
     open,
   });
+  /** Brings every open board panel up to date (a new pin, a plan, the reset), without opening any. */
+  const refreshBoard = () => ctx.notify(BoardSent, boardData(false), 'all');
   const nearBoard = (instance: MapInstance, entity: EntityId) => {
     const pos = instance.entities.get(entity, Position);
     return ctx
@@ -426,6 +450,73 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     chat.system(`${sorrow.name}: mended. The town feels it, though it could not say how.`, 'all');
   });
 
+  /** A per-character custom objective, from a dialogue choice (S3, side quests). */
+  dialogue.action('progress', (s) => {
+    if (phaseAt(minutes()) !== 'flood') quests.progress(s.player, 'custom', str(s, 'objective'));
+  });
+
+  // Timed story beats (story.md, S2 and S3). Each runs once a loop; the reset forgets them.
+  const beatsDone = new Set<string>();
+  resetListeners.push(() => beatsDone.clear());
+  const once = (id: string, when: boolean, fn: () => void) => {
+    if (!when || beatsDone.has(id)) return;
+    beatsDone.add(id);
+    fn();
+  };
+  const npcEntity = (npc: string) => schedule.entity(`${NS}:${npc}`) as EntityId | undefined;
+  const within = (instance: MapInstance, e: EntityId | undefined, place: string, range: number) => {
+    const at = schedule.place(place);
+    const pos = e === undefined ? undefined : instance.entities.get(e, Position);
+    return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
+  };
+  let lamp: EntityId | null = null;
+  const beats = (instance: MapInstance, m: number) => {
+    const s2Open = !w.mended.includes('s2');
+    // 11:45: Moll calls the warden to the cellar if any waker holds her favour.
+    once('moll_calls', s2Open && m >= minutesOf('11:45') && m < minutesOf('12:00') && ctx.players().some((p) => flags.get(p.entity, 'today.moll_favour') >= 1), () => {
+      if (ctx.has('chat')) chat.system('Moll calls down the Pike: "Warden! Cellar, now, the cask is going!"', 'all');
+      setToday('osric_called_away');
+    });
+    // 12:00: unless he was turned, Ned drops the letter off the Old Bridge.
+    once('splash', s2Open && m >= minutesOf('12:00') && !w.today.includes('ned_turned'), () => {
+      const bridge = schedule.place('bridge_mid');
+      if (bridge !== undefined && ctx.has('audio')) ctx.use('audio').play(`${NS}:splash`, { ...bridge, map: config.map });
+    });
+    // Ned reaches the ferry landing before one with an S2 waker near: the letter is delivered.
+    if (w.today.includes('ned_turned') && !w.today.includes('letter_delivered') && m < minutesOf('13:00')) {
+      const ned = npcEntity('ned');
+      const landing = schedule.place('ferry_landing');
+      if (landing !== undefined && within(instance, ned, 'ferry_landing', 1)) {
+        const near = ctx.players().some((p) => {
+          if (quests.state(p.entity, `${NS}:s2_couriers_letter`) !== 'active') return false;
+          const pos = instance.entities.get(p.entity, Position);
+          return pos !== undefined && pos.floor === landing.floor && Math.max(Math.abs(pos.x - landing.x), Math.abs(pos.y - landing.y)) <= 5;
+        });
+        if (near) setToday('letter_delivered');
+      }
+    }
+    // S2 mended: Gideon brings the county's news to the square at 13:45.
+    once('gideon_news', !s2Open && m >= minutesOf('13:45') && m < minutesOf('14:30'), () => {
+      const gideon = npcEntity('gideon');
+      if (gideon !== undefined && ctx.has('chat')) chat.say(instance, gideon, 'local', "The county has the warden's weir in hand, they say!");
+    });
+    // Maren's lamp: lit at six in her window, or at the hill gate once S3 is mended.
+    const lit = m >= minutesOf('18:00');
+    const where = schedule.place(w.mended.includes('s3') ? 'hill_gate' : 'tully_window');
+    if (!lit || where === undefined) {
+      if (lamp !== null && instance.entities.exists(lamp)) instance.entities.destroy(lamp);
+      lamp = null;
+    } else if (lamp === null || !instance.entities.exists(lamp)) {
+      lamp = instance.entities.create();
+      instance.entities.set(lamp, Unsaved, {});
+      instance.entities.set(lamp, Position, { x: where.x, y: where.y, floor: where.floor, facing: 'south' });
+      lighting.setLight(lamp, { radius: 5, color: '#ffc850', intensity: 1, flicker: 0.3 });
+    } else {
+      const pos = instance.entities.get(lamp, Position);
+      if (pos !== undefined && (pos.x !== where.x || pos.y !== where.y)) instance.entities.set(lamp, Position, { ...pos, x: where.x, y: where.y, floor: where.floor });
+    }
+  };
+
   /** Moments (R27): each mark needs, within a tile, a different character at the moment's stage (or its NPC). */
   const ready = new Map<string, Set<EntityId>>();
   dialogue.action('moment_ready', (s) => {
@@ -479,7 +570,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
-    if (flags.get(entity, 'loop.last') !== w.loop) resetCharacter(instance, entity, name, w.loop);
+    if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
   });
 
   // The clock watcher: once a real second, on the town's shared instance (R1, R9).
@@ -513,6 +604,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       listen(instance, m);
       if (phase === 'day') moments(instance, m);
       if (phase === 'day' && m >= 19 * 60) watchDusk(instance);
+      beats(instance, m);
       if (phase !== lastPhase) {
         lastPhase = phase;
         broadcast();
@@ -525,6 +617,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.mended = [...w.mended, sorrow].sort();
     save('mended');
     broadcast();
+    refreshBoard();
     return true;
   };
   const unmend = (sorrow: string) => {
@@ -532,6 +625,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.mended = w.mended.filter((s) => s !== sorrow);
     save('mended');
     broadcast();
+    refreshBoard();
     return true;
   };
   const skip = (to: string) => {
@@ -603,8 +697,60 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   sorrowCommand('loop:mend', mend, 'mended');
   sorrowCommand('loop:unmend', unmend, 'not mended');
 
+  // Plans (R35): one per player, 120 characters, replaced by a new one; the reset clears them.
+  ctx.command({
+    name: 'loop:plan',
+    role: 'player',
+    usage: '<text...>',
+    description: "Posts your plan for this loop on the Wakers' Board (120 characters).",
+    run: (args, actor) => {
+      const text = args.join(' ').trim();
+      if (text === '') return { ok: false, output: 'Usage: /loop:plan <what you mean to do this loop>' };
+      if (text.length > 120) return { ok: false, output: `A plan is at most 120 characters (that one is ${text.length}).` };
+      w.plans = { ...w.plans, [actor.name]: text };
+      save('plans');
+      refreshBoard();
+      chat.system(`${actor.name} plans: ${text}`, 'all');
+      return { ok: true, output: 'Your plan is on the board.' };
+    },
+  });
+  ctx.command({
+    name: 'loop:hour',
+    role: 'player',
+    usage: '',
+    description: 'Tells the time, the loop and when the flood comes.',
+    run: () => ({ ok: true, output: `It is ${clockOf(minutes())}, loop ${w.loop}. The flood comes at ${floodHour()}.` }),
+  });
+
+  /** Starts a new Cycle (R34, the world part): new seed and variants, Cycle state cleared, then the reset. */
+  const newCycle = (seed?: number) => {
+    w.cycle += 1;
+    w.seed = seed ?? ctx.world.rng.nextUint32();
+    w.variants = rollVariants(w.seed);
+    w.mended = [];
+    w.board = {};
+    w.sealed = false;
+    w.ended_at = null;
+    w.loop = 0;
+    save('cycle', 'seed', 'variants', 'mended', 'board', 'sealed', 'ended_at', 'loop');
+    reset();
+  };
+  ctx.command({
+    name: 'loop:cycle',
+    role: 'admin',
+    usage: 'new [seed]',
+    description: 'Starts a new Cycle, with a random seed or the one given.',
+    run: ([verb, seed]) => {
+      if (verb !== 'new' || (seed !== undefined && !/^\d+$/.test(seed))) return { ok: false, output: 'Usage: loop:cycle new [seed]' };
+      newCycle(seed === undefined ? undefined : Number(seed) >>> 0);
+      return { ok: true, output: `Cycle ${w.cycle} (seed ${w.seed}): ${Object.entries(w.variants).map(([k, v]) => `${k}=${v}`).join(', ')}.` };
+    },
+  });
+
   return {
     config,
+    seed: () => w.seed,
+    newCycle,
     minutes,
     time: () => clockOf(minutes()),
     phase: () => phaseAt(minutes()),

@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { EntityId } from '@flagstone-engine/schema';
 import { Position } from '@flagstone-engine/sim';
@@ -8,7 +9,7 @@ import type {} from '../modules/schedule/shared.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const NS = 'last-day-of-calder:';
-const M1 = ['tamsin', 'elias', 'hal', 'pryce', 'ada', 'moll', 'sedge'];
+const TOWNSFOLK = readdirSync(fileURLToPath(new URL('../content/calder_routine', import.meta.url))).map((f) => f.replace(/^r_|\.json$/g, ''));
 
 type World = TestWorld;
 
@@ -59,7 +60,7 @@ scenario('R14: a townsperson routed into the inn walks in through its door', asy
 });
 
 scenario(
-  'routines: every M1 townsperson reaches each stop before the next one starts',
+  'routines: every townsperson reaches each stop before the next one starts; Wren is gone at 19:10',
   async (t) => {
     const world = await t.startGame(game);
     const loop = world.server.modules.use('loop');
@@ -69,7 +70,7 @@ scenario(
     for (let m = 6 * 60 + 2; m < 20 * 60; m += 1) {
       await world.advance({ seconds: 2 });
       const now = Math.floor(loop.minutes());
-      for (const npc of M1) {
+      for (const npc of TOWNSFOLK) {
         const stop = schedule.stopAt(`${NS}${npc}`, now);
         const next = schedule.stopAt(`${NS}${npc}`, now + 1);
         if (stop?.place == null || next === undefined || next.at === stop.at) continue;
@@ -77,6 +78,12 @@ scenario(
       }
     }
     expect(missed).toEqual([]);
+    // By now the flood has begun, and a skip waits for the next morning: start a new loop first.
+    world.command('loop:reset');
+    world.command('loop:skip 19:10');
+    await world.advance({ seconds: 2 });
+    expect(schedule.entity(`${NS}wren`)).toBeUndefined();
+    expect(schedule.entity(`${NS}gideon`)).toBeUndefined();
   },
   120_000,
 );

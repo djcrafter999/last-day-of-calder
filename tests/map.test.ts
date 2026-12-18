@@ -31,3 +31,18 @@ scenario('map: a player walks from the square to the mill yard in under 10 real 
   const seconds = (world.server.world.tick - start) / world.server.world.tickRate;
   expect(seconds).toBeLessThan(10);
 });
+
+scenario('map: a player walks from the square to the weir in 20-25 real seconds', async (t) => {
+  const world = await t.startGame(game);
+  const schedule = world.server.modules.use('schedule');
+  const square = schedule.place('square');
+  const weir = schedule.place('weir_bank');
+  if (square === undefined || weir === undefined) throw new Error('marks missing');
+  const alice = await world.bot('alice');
+  expect(await alice.moveTo(square.x, square.y)).toEqual({ ok: true });
+  const start = world.server.world.tick;
+  expect(await alice.moveTo(weir.x, weir.y)).toEqual({ ok: true });
+  const seconds = (world.server.world.tick - start) / world.server.world.tickRate;
+  expect(seconds).toBeGreaterThanOrEqual(20);
+  expect(seconds).toBeLessThanOrEqual(25);
+});

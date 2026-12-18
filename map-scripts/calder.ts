@@ -32,6 +32,7 @@ const COBBLE = 13;
 export const FLOOD_WATER = 14;
 const PLANKS = 15;
 const FENCE = 16;
+const FIELD = 17;
 const RIVER = 18;
 
 type Ed = ReturnType<MapBuilder['newMap']>;
@@ -95,6 +96,9 @@ export default (b: MapBuilder): string => {
     mark(m, `bed_${i + 1}`, x === 10 && y === 44 ? 11 : x, y, 1);
   }
   m.place({ id: 'start', type: 'spawn_point', x: 16, y: 48 });
+  // Crowds: market folk in the square, neighbours on Low Lane (three each).
+  m.place({ id: 'crowd_market', type: 'npc_spawner', x: 31, y: 49, props: { npc: 'last-day-of-calder:crowd_market', count: 3, radius: 4 } });
+  m.place({ id: 'crowd_lowtown', type: 'npc_spawner', x: 30, y: 66, props: { npc: 'last-day-of-calder:crowd_lowtown', count: 3, radius: 3 } });
   m.place({
     id: 'wakers_board',
     type: 'calder_object',
@@ -163,10 +167,52 @@ export default (b: MapBuilder): string => {
   m.rect(43, 58, 1, 6, WALL).set(43, 62, DOOR);
   mark(m, 'pike_bar', 40, 61);
   mark(m, 'pike_backroom', 45, 60);
-  mark(m, 'pike_window', 38, 63);
+  mark(m, 'pike_window', 42, 63);
 
-  // The weir road's end, at the weir (the weir itself is painted in M2).
+  // Low Town (M2): Tully House with its window lamp, the Hollis carters' yard.
+  building(m, 50, 58, 7, 7, [[53, 64]]);
+  mark(m, 'tully_house', 53, 61);
+  mark(m, 'tully_window', 54, 65);
+  m.rect(57, 58, 7, 8, DIRT).rect(57, 57, 7, 1, FENCE).rect(64, 57, 1, 9, FENCE);
+  mark(m, 'hollis_yard', 60, 61);
+  m.rect(34, 56, 16, 1, COBBLE); // a back lane behind the Pike, to Tully House
+  m.rect(49, 56, 1, 2, COBBLE);
+
+  // The Chapel of Still Water, east of the square, with its loft (floor 1), yard and steps.
+  building(m, 50, 35, 9, 8, [[54, 42]]);
+  building(m, 50, 35, 9, 8, [], 1);
+  stairs(m, 'chapel_stairs', 0, [51, 36], [51, 37]);
+  m.rect(48, 43, 13, 3, DIRT); // the chapel yard
+  m.rect(54, 46, 1, 1, COBBLE);
+  mark(m, 'chapel', 54, 39);
+  mark(m, 'chapel_loft', 56, 38, 1);
+  mark(m, 'chapel_steps', 54, 43);
+  mark(m, 'chapel_yard', 51, 44);
+
+  // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate.
+  m.rect(64, 22, 17, 21, FIELD).rect(64, 21, 17, 1, FENCE).rect(63, 21, 1, 23, FENCE).rect(81, 21, 1, 23, FENCE);
+  m.rect(64, 43, 17, 1, FENCE).set(72, 43, DIRT);
+  m.rect(72, 44, 1, 3, DIRT); // the Rookery path, up from the weir road
+  mark(m, 'rookery_path', 72, 45);
+  mark(m, 'hill_gate', 72, 42);
+  mark(m, 'rookery_hill', 72, 30);
+
+  // The Old Bridge's middle, and the ferry: the landing on the north bank and Gideon's hut.
+  mark(m, 'bridge_mid', 48, 73);
+  m.rect(62, 69, 6, 3, PLANKS); // the landing stage
+  building(m, 66, 62, 6, 6, [[66, 65]]);
+  mark(m, 'ferry_landing', 64, 70);
+  mark(m, 'ferry_hut', 68, 64);
+
+  // The Weir Road: the milestone, the warden's lodge, the weir and its spillway (north edge).
+  m.set(81, 30, WALL); // the milestone itself
+  mark(m, 'weir_milestone', 83, 30);
+  building(m, 75, 11, 7, 6, [[81, 14]]);
+  mark(m, 'warden_lodge', 78, 14);
+  m.rect(82, 2, 3, 6, COBBLE);
+  m.rect(86, 6, 4, 2, WALL); // the weir's stone
   mark(m, 'weir_bank', 84, 9);
+  mark(m, 'spillway', 84, 3);
 
   // Low Lane, west end.
   mark(m, 'low_lane', 32, 66);
@@ -179,6 +225,15 @@ export default (b: MapBuilder): string => {
   listen('listen_pryce_forgery_b', 'pryce_forgery', 45, 60, 3, 0, 'B');
   listen('listen_rhyme_mill', 'rhyme_mill', 32, 66, 5);
   listen('listen_rhyme_lamp', 'rhyme_lamp', 40, 61, 5);
+  // M2 secrets.
+  listen('listen_quarrel', 'quarrel', 39, 33, 5);
+  listen('listen_elias_letter', 'elias_letter', 39, 38, 3);
+  listen('listen_ned_bribed', 'ned_bribed', 83, 30, 5);
+  listen('listen_weir_crack_a', 'weir_crack', 84, 6, 3, 0, 'A'); // the east end of the bank, by the weir stone
+  listen('listen_weir_crack_b', 'weir_crack', 79, 8, 3, 0, 'B'); // the west end, by the lodge
+  listen('listen_dead_letter_a', 'dead_letter', 43, 53, 3, 0, 'A');
+  listen('listen_dead_letter_b', 'dead_letter', 68, 64, 3, 0, 'B');
+  listen('listen_cat_in_loft', 'cat_in_loft', 56, 38, 3, 1);
 
   // The flood (R3): three waves over Low Town, nearest the river first. Walls and the river stay as they are.
   for (const [wave, y, h] of [

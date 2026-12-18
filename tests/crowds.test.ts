@@ -1,0 +1,39 @@
+import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
+import { fileURLToPath } from 'node:url';
+import type { EntityId } from '@flagstone-engine/schema';
+import { Position } from '@flagstone-engine/sim';
+import { scenario } from '@flagstone-engine/testkit';
+import { expect } from 'vitest';
+import { NS } from './helpers.ts';
+
+const game = fileURLToPath(new URL('..', import.meta.url));
+
+scenario('Crowds: three market folk and three Low Town neighbours wander, after boot and after a reset, with a line for the hour', async (t) => {
+  const world = await t.startGame(game);
+  const npc = world.server.modules.use('npc');
+  const town = () => world.instance(`${NS}calder`)!;
+  const crowd = (id: string) => npc.list(town()).filter((e) => npc.npcOf(e) === `${NS}${id}`);
+  await world.advance({ seconds: 3 });
+  expect(crowd('crowd_market')).toHaveLength(3);
+  expect(crowd('crowd_lowtown')).toHaveLength(3);
+  const before = crowd('crowd_market').map((e) => ({ ...town().entities.get(e, Position)! }));
+  await world.advance({ seconds: 30 });
+  const after = crowd('crowd_market').map((e) => town().entities.get(e, Position)!);
+  expect(after.some((p, i) => p.x !== before[i]?.x || p.y !== before[i]?.y)).toBe(true);
+  world.command('loop:reset');
+  await world.advance({ seconds: 3 });
+  expect(crowd('crowd_market')).toHaveLength(3);
+  expect(crowd('crowd_lowtown')).toHaveLength(3);
+  // A line for the hour.
+  world.command('loop:skip 09:00');
+  const alice = await world.bot('alice');
+  await world.advance({ seconds: 1 });
+  const one = crowd('crowd_market')[0] as EntityId;
+  for (let i = 0; i < 10; i++) {
+    const p = town().entities.get(one, Position)!;
+    await alice.moveTo(p.x + 1, p.y);
+    if ((await alice.intent('dialogue:talk', { entity: one })).ok) break;
+  }
+  await world.advance({ ticks: 1 });
+  expect(alice.self().get(OpenDialogue)?.text).toContain('Apples, onions');
+});
