@@ -111,7 +111,62 @@
       ]
     },
     "day": {
-      "text": "Elias Marrow. Clocks mended, watches cleaned. Not today, mind. Today I'm busy."
+      "text": "Elias Marrow. Clocks mended, watches cleaned. Not today, mind. Today I'm busy.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     },
     "measures": {
       "text": "Two fingers over the mark. Two fingers. Nobody listens to a clockmaker about water."
@@ -121,6 +176,13 @@
     },
     "warn_soon": {
       "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    },
+    "reads": {
+      "text": "\"Father. I'm going because I love you, not because I don't.\" ...She's here. She stayed. And I jammed the bell so the ferry would never go. The evening bell. The warning bell. It never rang, and the water came, and I have been winding this day back ever since.",
+      "next": "reads_2"
+    },
+    "reads_2": {
+      "text": "Come to the workshop at dawn. I'll need help to let it end."
     }
   }
 }

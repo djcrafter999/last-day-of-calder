@@ -1,0 +1,58 @@
+{
+  "name": "The Clockmaker's Grief",
+  "description": "Every morning Elias and Wren have the same quarrel. Every evening she leaves without a word.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Learn where Wren is going.",
+      "objectives": [
+        {
+          "flag": "memory.wren_glass",
+          "count": 1,
+          "text": "Know where Wren is going"
+        },
+        {
+          "flag": "memory.wren_leaves",
+          "count": 1,
+          "text": "Know when she leaves"
+        }
+      ]
+    },
+    {
+      "text": "Get Wren's farewell note from Tamsin, after half past five.",
+      "objectives": [
+        {
+          "custom": "got_note",
+          "count": 1,
+          "text": "Hold Wren's note"
+        }
+      ]
+    },
+    {
+      "text": "Bring Wren home before the ferry.",
+      "objectives": [
+        {
+          "custom": "wren_stays",
+          "count": 1,
+          "text": "Wren stays"
+        }
+      ]
+    },
+    {
+      "text": "Be there when Elias reads it.",
+      "objectives": [
+        {
+          "custom": "elias_reconciled",
+          "count": 1,
+          "text": "Elias reads it with Wren"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s7": 1
+    }
+  },
+  "autoComplete": true
+}

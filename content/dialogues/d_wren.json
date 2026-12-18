@@ -4,6 +4,42 @@
     {
       "if": [
         {
+          "check": "today",
+          "args": {
+            "flag": "wren_stays"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "home"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s7"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "home"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "06:00",
@@ -273,6 +309,35 @@
           "to": "leaves"
         },
         {
+          "text": "He should hear it from you, not a note.",
+          "if": [
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:30",
+                "to": "19:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            }
+          ],
+          "to": "stays"
+        },
+        {
           "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
           "if": [
             {
@@ -314,6 +379,29 @@
     },
     "warn_soon": {
       "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    },
+    "stays": {
+      "text": "...You've read it? No. Don't tell me. Gideon, go without me. I'm going home. If he begs, I'll stay. Maybe I want him to."
+    },
+    "home": {
+      "text": "Harrowgate can wait a day. He's my father. Even when he's being a clock.",
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

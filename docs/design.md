@@ -404,6 +404,12 @@ open, each of its marks glows (a pale blue light, radius 2), so players
 who split up can find their tile; the glow goes out when the window
 closes or the moment is done.
 
+S7 runs through dialogue alone: Tamsin starts it at breakfast, gives
+Wren's note after half past five to a waker who knows Wren leaves, Wren
+at the landing sets `wren_stays` (a today override walks her home to the
+workshop), and Elias, with Wren beside him in the workshop, sets
+`elias_reconciled` and tells the truth about the bell (`elias_jams`).
+
 Mended effects of S4-S6 (R24): the twins work Hollis Yard at 15:30 and
 wait by their cart at the bridge at 18:30; Osric walks up to the hill
 gate at 18:30 instead of drinking; Pip climbs to the belfry at 18:50 and
