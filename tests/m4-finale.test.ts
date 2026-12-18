@@ -56,6 +56,34 @@ const stage = (world: World, bot: Bot) => world.server.modules.use('quests').obj
 const marks = { sluice: [8, 71, 0], belfry: [31, 38, 2], bridge: [48, 74, 0], gate: [72, 43, 0] } as const;
 const holdAt = (world: World, bot: Bot, mark: keyof typeof marks) => put(world, bot, marks[mark][0], marks[mark][1], marks[mark][2]);
 
+/** S7 with one waker who already knows Wren leaves (from an earlier loop or the board). */
+const playS7 = async (world: World, alice: Bot) => {
+  const flags = world.server.modules.use('flags');
+  flags.set(id(alice), 'memory.quarrel', 2);
+  flags.set(id(alice), 'memory.wren_leaves', 2);
+  await say(world, alice, '06:35', 'tamsin', 'Elias and Wren again?', 'really fighting about');
+  await say(world, alice, '15:05', 'wren', 'Where are you going?');
+  await say(world, alice, '17:35', 'tamsin', 'Has Wren left anything', );
+  await say(world, alice, null, 'tamsin', 'Wren left you a note');
+  expect(flags.get(id(alice), 'today.has_note')).toBe(1);
+  await say(world, alice, '18:35', 'wren', 'He should hear it from you');
+  expect(await arrives(world, 'wren', 'workshop', 40)).toBe(true);
+  await say(world, alice, null, 'elias', 'Read it with her');
+};
+
+// ---------- #43 ----------
+scenario('S7: with S1-S6 mended, one waker brings Wren home and Elias reads her note: mended', async (t) => {
+  const world = await t.startGame(game);
+  const loop = world.server.modules.use('loop');
+  const flags = world.server.modules.use('flags');
+  const alice = await world.bot('alice');
+  for (let i = 1; i <= 6; i++) world.command(`loop:mend s${i}`);
+  await playS7(world, alice);
+  expect(loop.isMended('s7')).toBe(true);
+  expect(flags.get(id(alice), 'deed.s7')).toBe(1);
+  expect(loop.memory(id(alice), 'elias_jams')).toBe(2);
+});
+
 // ---------- #44, #46 ----------
 scenario('R29: two finale wakers share the warned count; twelve warned completes the first stage for both', async (t) => {
   const world = await t.startGame(game);
@@ -142,7 +170,7 @@ scenario('R32: a finale that fails the four marks is an ordinary reset; the ques
 
 // ---------- #46, #47, #50, #51 ----------
 /** Four wakers play the finale from dawn to the ending; returns once everyone is in the mere. */
-export const playFinale = async (world: World, bots: Bot[]) => {
+const playFinale = async (world: World, bots: Bot[]) => {
   const loop = world.server.modules.use('loop');
   await finaleMorning(world, bots);
   await warnTown(world, bots, 12);
@@ -286,3 +314,23 @@ scenario("R34: a new Cycle starts on its own 48 real hours after an ending (admi
   await world.advance({ seconds: 2 });
   for (const b of bots) expect(world.server.world.instanceOf(id(b))?.mapId).toBe(`${NS}calder`);
 });
+
+// ---------- #54 ----------
+scenario(
+  'M4 whole Cycle: four wakers, S1-S6 by command, S7 and the finale played, all four in Calder Mere',
+  async (t) => {
+    const world = await t.startGame(game);
+    const loop = world.server.modules.use('loop');
+    const bots = (await world.bots('alice', 'bob', 'carol', 'dan')) as Bot[];
+    for (let i = 1; i <= 6; i++) world.command(`loop:mend s${i}`);
+    // Loop one: Alice mends S7.
+    await playS7(world, bots[0]!);
+    expect(loop.isMended('s7')).toBe(true);
+    world.command('loop:reset');
+    await world.advance({ seconds: 2 });
+    // Loop two: the finale and the ending.
+    await playFinale(world, bots);
+    for (const b of bots) expect(world.server.world.instanceOf(id(b))?.mapId).toBe(`${NS}calder_mere`);
+  },
+  120_000,
+);

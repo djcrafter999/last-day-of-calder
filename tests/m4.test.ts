@@ -36,34 +36,7 @@ const arrives = async (world: World, npc: string, place: string, seconds: number
   return false;
 };
 
-/** S7 with one waker who already knows Wren leaves (from an earlier loop or the board). */
-export const playS7 = async (world: World, alice: Bot) => {
-  const flags = world.server.modules.use('flags');
-  flags.set(id(alice), 'memory.quarrel', 2);
-  flags.set(id(alice), 'memory.wren_leaves', 2);
-  await say(world, alice, '06:35', 'tamsin', 'Elias and Wren again?', 'really fighting about');
-  await say(world, alice, '15:05', 'wren', 'Where are you going?');
-  await say(world, alice, '17:35', 'tamsin', 'Has Wren left anything', );
-  await say(world, alice, null, 'tamsin', 'Wren left you a note');
-  expect(flags.get(id(alice), 'today.has_note')).toBe(1);
-  await say(world, alice, '18:35', 'wren', 'He should hear it from you');
-  expect(await arrives(world, 'wren', 'workshop', 40, 3)).toBe(true);
-  await say(world, alice, null, 'elias', 'Read it with her');
-};
-
 // ---------- #43 ----------
-scenario('S7: with S1-S6 mended, one waker brings Wren home and Elias reads her note: mended', async (t) => {
-  const world = await t.startGame(game);
-  const loop = world.server.modules.use('loop');
-  const flags = world.server.modules.use('flags');
-  const alice = await world.bot('alice');
-  mendUpTo(world, 6);
-  await playS7(world, alice);
-  expect(loop.isMended('s7')).toBe(true);
-  expect(flags.get(id(alice), 'deed.s7')).toBe(1);
-  expect(loop.memory(id(alice), 'elias_jams')).toBe(2);
-});
-
 scenario('S7 is closed until S1-S6 are mended (R26)', async (t) => {
   const world = await t.startGame(game);
   const flags = world.server.modules.use('flags');
