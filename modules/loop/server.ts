@@ -750,6 +750,28 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   dialogue.condition('mended', (s) => w.mended.includes(str(s, 'sorrow')));
   dialogue.condition('today', (s) => w.today.includes(str(s, 'flag')));
   dialogue.condition('warned', (s) => w.warned.includes(str(s, 'npc')));
+
+  // Warnings (R29): fifteen townsfolk can be told to go up Rookery Hill; before seven, once S5 is mended.
+  const FINALE = () => `${NS}:${config.finaleQuest}`;
+  const warnBy = () => (w.mended.includes(config.earlyWarnSorrow) ? config.warnHourEarly : config.warnHour);
+  const warn = (npc: string, by: EntityId | null) => {
+    if (w.warned.includes(npc) || !w.mended.includes(config.warnSorrow) || phaseAt(minutes()) === 'flood') return false;
+    if (minutes() >= minutesOf(config.warnBefore)) return false;
+    w.warned = [...w.warned, npc];
+    save('warned');
+    schedule.override(`${NS}:${npc}`, { stops: [{ at: warnBy(), place: config.hillPlace }] });
+    for (const p of ctx.players()) if (quests.state(p.entity, FINALE()) === 'active') quests.progress(p.entity, 'custom', 'warned');
+    refreshBoard();
+    if (by !== null) chat.system(`${w.warned.length} of ${config.warnable} warned.`, [by]);
+    return true;
+  };
+  dialogue.action('warn', (s) => {
+    warn(str(s, 'npc'), s.player);
+  });
+  /** Starting the finale counts the townsfolk warned so far today. */
+  dialogue.action('warned_catchup', (s) => {
+    for (let i = 0; i < w.warned.length; i++) quests.progress(s.player, 'custom', 'warned');
+  });
   dialogue.condition('pinned', (s) => w.board[str(s, 'secret')] !== undefined);
   dialogue.condition('variant', (s) => (w.variants[str(s, 'secret')] ?? 'A') === (str(s, 'is') || 'A'));
 
@@ -882,6 +904,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     variant,
     setToday,
     today: () => w.today,
+    warn: (npc) => warn(npc, null),
+    warned: () => w.warned,
     onReset: (fn) => resetListeners.push(fn),
     onHour: (fn) => hourListeners.push(fn),
   };

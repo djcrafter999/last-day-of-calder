@@ -94,18 +94,6 @@
           "to": "s5"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
-          "if": [
-            {
-              "check": "mended",
-              "args": {
-                "sorrow": "s5"
-              }
-            }
-          ],
-          "to": "warn_soon"
-        },
-        {
           "text": "Goodbye."
         }
       ]
@@ -173,9 +161,6 @@
     },
     "s5": {
       "text": "Osric sees what he can afford to see. The repair money went somewhere, and not into stone. Find out where. If the town heard it from his own mouth..."
-    },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     },
     "reads": {
       "text": "\"Father. I'm going because I love you, not because I don't.\" ...She's here. She stayed. And I jammed the bell so the ferry would never go. The evening bell. The warning bell. It never rang, and the water came, and I have been winding this day back ever since.",

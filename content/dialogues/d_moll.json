@@ -97,16 +97,73 @@
           "to": "favour"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "moll"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -156,16 +213,73 @@
           "to": "favour"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "moll"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -307,16 +421,73 @@
           "to": "lost"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "moll"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "moll"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.sedge_wager",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -338,8 +509,11 @@
     "ring": {
       "text": "Bess's mother's. Pawned, not sold. It's in my strongbox, and it stays there till the debt's paid. I'm not a monster."
     },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
+    "warn_ok": {
+      "text": "You know what Sedge bet me. Fine. Drinks are on the hill tonight."
+    },
+    "warn_no": {
+      "text": "And leave the Pike to the river? Not without a better tale than that."
     }
   }
 }

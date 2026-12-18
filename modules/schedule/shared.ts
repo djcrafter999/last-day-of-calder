@@ -67,7 +67,7 @@ export interface ScheduleApi {
   stopAt(npc: string, minutes: number): Stop | undefined;
   /** Decides `when` tags (mended sorrows, variants). The loop module sets it. */
   setTagCheck(check: (tag: string) => boolean): void;
-  /** Gives an NPC a today override (R15); cleared by `resetAll`. */
+  /** Gives an NPC a today override (R15); cleared by `resetAll`. It takes over from its first stop: an earlier override's stops before that stay. */
   override(npc: string, today: TodayOverride): void;
   /** Clears today overrides and puts every townsperson at its stop for now (R13, reset step 5). */
   resetAll(): void;

@@ -148,16 +148,73 @@
           "to": "place"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "I'll manage.",
@@ -275,16 +332,73 @@
           "to": "note_given"
         },
         {
-          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "text": "Go up Rookery Hill at seven. Please.",
           "if": [
             {
               "check": "mended",
               "args": {
                 "sorrow": "s5"
               }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
             }
           ],
-          "to": "warn_soon"
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "It did come. And it will again, unless we stop it.",
@@ -415,9 +529,6 @@
         }
       ]
     },
-    "warn_soon": {
-      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
-    },
     "s7_start": {
       "text": "Elias and Wren again. Every morning the same words. You'd think one of them would learn a new one.",
       "choices": [
@@ -443,6 +554,12 @@
     },
     "note_given": {
       "text": "Take it, then. It's not mine to keep. But don't let her be on that ferry when he reads it. Please."
+    },
+    "warn_ok": {
+      "text": "You know about the note, so you know more than most. I'll bring the bread."
+    },
+    "warn_no": {
+      "text": "Leave my inn on a feeling? Give me a reason, love, not a feeling."
     }
   }
 }

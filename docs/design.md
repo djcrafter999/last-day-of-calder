@@ -325,7 +325,8 @@ actions every dialogue uses:
 | `variant` | condition | This Cycle's variant of a secret is A or B. |
 | `witness` | action | Sets a memory to 2 and pins it if first (R16-R18). |
 | `set_today` | action | Sets a world today flag and fires its effects (R22). |
-| `warn` | action | Adds a townsperson to the warned set and gives the override (R29). |
+| `warn` | action | Adds a townsperson to the warned set, gives the override and counts `warned` for finale players (R29). |
+| `warned_catchup` | action | On starting the finale, counts the townsfolk already warned today. |
 | `ask_helper` | action | Assigns a helper to a finale mark (R30). |
 | `moment_ready` | action | Marks the player as at a moment's stage (R27). |
 | `sorrow_open` | condition | A sorrow's quest can start now: gating memory held, prerequisites mended, not mended, quest startable (R21, R26). |
@@ -414,9 +415,16 @@ Mended effects of S4-S6 (R24): the twins work Hollis Yard at 15:30 and
 wait by their cart at the bridge at 18:30; Osric walks up to the hill
 gate at 18:30 instead of drinking; Pip climbs to the belfry at 18:50 and
 is at the tower door after seven, and the bell tolls every hour (R39).
-Every townsperson offers a warning choice once S5 is mended; until M4
-brings the finale it leads to a placeholder answer, and warned townsfolk
-leaving at 18:45 comes with the finale (#44).
+Warnings (R29): each of the fifteen warnable townsfolk has the choice
+"Go up Rookery Hill at seven. Please." from 06:00 to 19:00 once S5 is
+mended (written by `tools/gen-warnings.py`). The eight with a sorrow need
+it mended; the seven without one need their warning memory. Without it
+they refuse with a line of their own. The `warn` action adds them to the
+world's warned set, gives a today override to `rookery_hill` at 19:00
+(18:45 with S6), counts `warned` for every player with the finale active,
+and tells the warner the count. A today override now takes over from its
+first stop, keeping an earlier override's stops before it, so a warned
+helper can still walk to their mark.
 
 Crowds are two `npc_spawner`s, three market folk around the square and
 three Low Town neighbours on Low Lane, wandering within 4 tiles, with

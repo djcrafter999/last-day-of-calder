@@ -27,6 +27,14 @@ export const LoopConfigSchema = z.strictObject({
   floodMinutes: z.number().int().min(1).default(30).describe('Game minutes the flood phase lasts (R3).'),
   waveMinutes: z.array(z.number().int().min(0)).default([0, 10, 20]).describe('Game minutes after the flood hour each wave rises (R3).'),
   listenSeconds: z.number().int().min(1).default(10).describe('Real seconds in a listen area that witness a secret (R17).'),
+  warnSorrow: z.string().default('s5').describe('The sorrow that unlocks warnings (R24, R29).'),
+  earlyWarnSorrow: z.string().default('s6').describe('The sorrow that sends the warned up early (R24).'),
+  warnBefore: Clock.default('19:00').describe('Warnings count until this time (R29).'),
+  warnHour: Clock.default('19:00').describe('When a warned townsperson starts up the hill (R29).'),
+  warnHourEarly: Clock.default('18:45').describe('The same, once the early-warn sorrow is mended.'),
+  warnable: z.number().int().min(1).default(15).describe('How many townsfolk can be warned (shown with the count).'),
+  hillPlace: z.string().default('rookery_hill').describe('Where the warned go.'),
+  finaleQuest: z.string().default('the_last_bell').describe('The finale quest (short ID).'),
   newCycleAfterMs: z.number().int().min(0).default(48 * 3_600_000).describe('Real ms after an ending before a new Cycle starts (R34); 0 never.'),
 });
 export type LoopConfig = z.output<typeof LoopConfigSchema>;
@@ -245,6 +253,10 @@ export interface LoopApi {
   /** Sets a world today flag: shared progress and overrides (R22). Players can never clear one (R28). */
   setToday(flag: string): boolean;
   today(): readonly string[];
+  /** Warns a townsperson (R29), as if by dialogue; false if already warned, too late, or warnings are locked. */
+  warn(npc: string): boolean;
+  /** Townsfolk warned this loop (short NPC IDs). */
+  warned(): readonly string[];
   /** Runs `fn` after each reset, with the new loop number. */
   onReset(fn: (loop: number) => void): void;
   /** Runs `fn` when a game hour begins. */
