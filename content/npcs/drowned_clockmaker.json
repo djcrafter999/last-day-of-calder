@@ -1,6 +1,6 @@
 {
   "name": "The Drowned Clockmaker",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:drowned_clockmaker",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

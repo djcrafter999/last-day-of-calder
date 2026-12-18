@@ -2,7 +2,7 @@ import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
  * Builds the town of Calder (docs/content.md, Maps and Places) on
- * placeholder tiles. The files in content/maps/calder/ are this script's
+ * town and calder tiles. The files in content/maps/calder/ are this script's
  * output: change the script, delete content/maps/calder/ and run
  *   npx flagstone map script map-scripts/calder.ts
  *
@@ -27,7 +27,7 @@ const DOOR = 8;
 const UP = 9;
 const DOWN = 10;
 const ROOF = 12;
-// Calder placeholder tileset (first global ID 13).
+// Calder tileset (first global ID 13).
 const COBBLE = 13;
 export const FLOOD_WATER = 14;
 const PLANKS = 15;
@@ -62,7 +62,7 @@ export default (b: MapBuilder): string => {
     width: 128,
     height: 96,
     floors: [0, 1, 2],
-    tilesets: ['last-day-of-calder:placeholder', 'last-day-of-calder:calder-placeholder'],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(GRASS);

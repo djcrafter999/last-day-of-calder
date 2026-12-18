@@ -1,6 +1,6 @@
 {
   "name": "Ada Kemp",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:ada",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

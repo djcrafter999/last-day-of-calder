@@ -1,6 +1,6 @@
 {
   "name": "Lettice Crane",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:lettice",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

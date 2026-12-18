@@ -1,4 +1,5 @@
 {
-  "file": "warning_chime.wav",
-  "positional": false
+  "file": "warning_chime.ogg",
+  "positional": false,
+  "volume": 0.85
 }

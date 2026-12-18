@@ -1,6 +1,6 @@
 {
   "name": "Maren Tully",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:maren",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

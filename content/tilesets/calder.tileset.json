@@ -1,0 +1,59 @@
+{
+  "image": "calder.png",
+  "columns": 4,
+  "count": 12,
+  "tiles": {
+    "1": {
+      "animation": [
+        {
+          "tile": 1,
+          "ms": 300
+        },
+        {
+          "tile": 9,
+          "ms": 300
+        },
+        {
+          "tile": 10,
+          "ms": 300
+        },
+        {
+          "tile": 11,
+          "ms": 300
+        }
+      ],
+      "moveCost": 3,
+      "tags": [
+        "water",
+        "flood"
+      ]
+    },
+    "3": {
+      "blocksMove": true
+    },
+    "5": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 5,
+          "ms": 450
+        },
+        {
+          "tile": 6,
+          "ms": 450
+        },
+        {
+          "tile": 7,
+          "ms": 450
+        },
+        {
+          "tile": 8,
+          "ms": 450
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "Bess Hollis",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:bess",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

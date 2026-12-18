@@ -1,0 +1,25 @@
+{
+  "image": "town.png",
+  "columns": 4,
+  "count": 12,
+  "tiles": {
+    "4": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "5": {
+      "blocksMove": true,
+      "tags": [
+        "water"
+      ]
+    },
+    "6": {
+      "blocksMove": true,
+      "blocksSight": true,
+      "tall": true
+    },
+    "11": {
+      "blocksMove": true
+    }
+  }
+}

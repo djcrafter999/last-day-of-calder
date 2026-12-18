@@ -1,6 +1,6 @@
 {
   "name": "Low Town neighbour",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:crowd_lowtown",
   "speedMs": 600,
   "faction": "townsfolk",
   "attackable": false,

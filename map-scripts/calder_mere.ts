@@ -22,15 +22,15 @@ const CX = 32;
 const CY = 32;
 const R = 13;
 
-/** The stones, one per sorrow (second_morning), with where each stands on the shore. */
-export const STONES: [string, string, number, number][] = [
-  ['stone_mill', 'The Mill', 22, 24],
-  ['stone_letter', 'The Letter', 29, 20],
-  ['stone_lamp', 'The Lamp', 37, 20],
-  ['stone_twins', 'The Twins', 43, 26],
-  ['stone_weir', 'The Weir', 44, 35],
-  ['stone_bell', 'The Bell', 38, 43],
-  ['stone_clock', 'The Clock', 26, 43],
+/** The stones, one per sorrow (second_morning), with where each stands on the shore and the sign carved on it (an `objects` animation). */
+export const STONES: [string, string, number, number, string][] = [
+  ['stone_mill', 'The Mill', 22, 24, 'stone_wheel'],
+  ['stone_letter', 'The Letter', 29, 20, 'stone_letter'],
+  ['stone_lamp', 'The Lamp', 37, 20, 'stone_lamp'],
+  ['stone_twins', 'The Twins', 43, 26, 'stone_hands'],
+  ['stone_weir', 'The Weir', 44, 35, 'stone_weir'],
+  ['stone_bell', 'The Bell', 38, 43, 'stone_bell'],
+  ['stone_clock', 'The Clock', 26, 43, 'stone_clock'],
 ];
 
 export default (b: MapBuilder): string => {
@@ -38,7 +38,7 @@ export default (b: MapBuilder): string => {
     width: 64,
     height: 64,
     floors: [0],
-    tilesets: ['last-day-of-calder:placeholder', 'last-day-of-calder:calder-placeholder'],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(WATER);
@@ -60,7 +60,7 @@ export default (b: MapBuilder): string => {
     [35, 37],
   ] as const)
     m.set(x, y, TREE);
-  m.props({ properties: { lighting: { ambient: '#f4efe2' } } });
+  m.props({ properties: { music: 'last-day-of-calder:music_mere', lighting: { ambient: '#f4efe2' } } });
 
   // Where the ending (and every login while the town is sealed) arrives: below the bench (loop config mereSpawn).
   m.place({ id: 'start', type: 'spawn_point', x: CX, y: CY - 3 });
@@ -75,13 +75,13 @@ export default (b: MapBuilder): string => {
   m.place({ id: 'elias_mere', type: 'npc_spawner', x: CX - 1, y: CY - 4, props: { npc: 'last-day-of-calder:elias_mere', count: 1, radius: 0 } });
   m.place({ id: 'wren_mere', type: 'npc_spawner', x: CX + 1, y: CY - 4, props: { npc: 'last-day-of-calder:wren_mere', count: 1, radius: 0 } });
 
-  for (const [id, name, x, y] of STONES)
+  for (const [id, name, x, y, animation] of STONES)
     m.place({
       id,
       type: 'calder_object',
       x,
       y,
-      props: { object: id, dialogue: `last-day-of-calder:d_${id}`, sprite: 'last-day-of-calder:objects', animation: 'stone', name: `Memorial stone: ${name}` },
+      props: { object: id, dialogue: `last-day-of-calder:d_${id}`, sprite: 'last-day-of-calder:objects', animation, name: `Memorial stone: ${name}` },
     });
   return 'Built calder_mere.';
 };

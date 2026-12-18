@@ -1,6 +1,6 @@
 {
   "name": "Hal Corrin",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:hal",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

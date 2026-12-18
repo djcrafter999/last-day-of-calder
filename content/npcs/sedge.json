@@ -1,6 +1,6 @@
 {
   "name": "Old Sedge",
-  "sprite": "last-day-of-calder:character",
+  "sprite": "last-day-of-calder:sedge",
   "speedMs": 500,
   "faction": "townsfolk",
   "attackable": false,

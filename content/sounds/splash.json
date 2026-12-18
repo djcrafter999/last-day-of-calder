@@ -1,5 +1,6 @@
 {
-  "file": "splash.wav",
+  "file": "splash.ogg",
   "positional": true,
-  "range": 20
+  "range": 20,
+  "pitchSpread": 0.05
 }
