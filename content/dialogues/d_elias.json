@@ -1,0 +1,58 @@
+{
+  "npc": "last-day-of-calder:elias",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "07:00"
+          }
+        }
+      ],
+      "to": "dawn"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:00",
+            "to": "10:00"
+          }
+        }
+      ],
+      "to": "tower"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "12:00"
+          }
+        }
+      ],
+      "to": "weir"
+    },
+    {
+      "to": "day"
+    }
+  ],
+  "nodes": {
+    "dawn": {
+      "text": "Workshop's not open. Nor am I, before seven. Mind the springs on the floor."
+    },
+    "tower": {
+      "text": "The bell? Nothing wrong with the bell. Go and look at something else."
+    },
+    "weir": {
+      "text": "Two fingers over the mark. Two fingers. Nobody listens to a clockmaker about water."
+    },
+    "day": {
+      "text": "Elias Marrow. Clocks mended, watches cleaned. Not today, mind. Today I'm busy."
+    }
+  }
+}

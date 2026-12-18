@@ -1,0 +1,10 @@
+{
+  "npc": "last-day-of-calder:moll",
+  "leaving": "Customers, sweetheart. Shoo.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "pike_bar"
+    }
+  ]
+}

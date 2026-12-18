@@ -10,9 +10,22 @@
 
 ### v1.1.2 - v1.2.0 (read at kickoff, 2026-12-18)
 
-None of the gaps below is closed: there is still no npc walk-to or
-schedule API, no documented module tile-override API and no module
-teleport. What does change the plan:
+The CHANGELOG closes none of the gaps below, but reading the v1.2.0
+types (`@flagstone-engine/sim`) shows two of them were never gaps:
+
+- **Gap 2 (tile overrides) is closed:** `MapInstance` has public
+  `setTile`, `clearTile` and `tileOverrides()`. `loop` uses them
+  directly for the flood and the reset.
+- **Gap 3 (moving a player) is closed:** `MapInstance.requestTransfer
+  (entity, { map, x, y, floor })` moves an entity at the end of the tick,
+  on the same map or another; the admin `teleport` command is built on
+  it.
+- **Gap 1 (walk-to) stays:** the npc module walks home when an NPC is
+  farther than `leash` (default 10) from its spawn, so townsfolk need a
+  large `leash`, no wander and no patrol. `schedule` sets the path with
+  the sim's `findPath` and the `Movement` component, as npc does.
+
+Other changes since the packet:
 
 - **Node 24.11 or newer** is required by every engine package (CI uses
   `.nvmrc`). v1.1.2 fixed the CLI hanging on exit under Node 24.

@@ -1,0 +1,42 @@
+{
+  "npc": "last-day-of-calder:elias",
+  "leaving": "The clocks won't wind themselves.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "workshop"
+    },
+    {
+      "at": "06:40",
+      "place": "workshop_door"
+    },
+    {
+      "at": "07:00",
+      "place": "belfry"
+    },
+    {
+      "at": "07:30",
+      "place": "tower_ringing"
+    },
+    {
+      "at": "10:00",
+      "place": "weir_bank"
+    },
+    {
+      "at": "12:00",
+      "place": "workshop"
+    },
+    {
+      "at": "15:00",
+      "place": "tower_ringing"
+    },
+    {
+      "at": "18:00",
+      "place": "workshop"
+    },
+    {
+      "at": "19:15",
+      "place": "belfry"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "from": "17:00",
+  "to": "17:20",
+  "quest": "last-day-of-calder:s1_millers_debt",
+  "advances": "sluice_open",
+  "marks": [{ "place": "sluice_wheel", "npc": "last-day-of-calder:hal" }],
+  "helpers": 0,
+  "players": 1
+}

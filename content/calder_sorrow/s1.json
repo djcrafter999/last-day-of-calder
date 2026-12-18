@@ -1,0 +1,27 @@
+{
+  "name": "The Miller's Debt",
+  "quest": "last-day-of-calder:s1_millers_debt",
+  "gate": "hal_debt",
+  "requires": [],
+  "today": [
+    "debt_torn",
+    "sluice_open"
+  ],
+  "helper": {
+    "npc": "last-day-of-calder:hal",
+    "place": "sluice_wheel"
+  },
+  "overrides": {
+    "debt_torn": [
+      {
+        "npc": "last-day-of-calder:pryce",
+        "stops": [
+          {
+            "at": "now",
+            "place": "guild_hall"
+          }
+        ]
+      }
+    ]
+  }
+}

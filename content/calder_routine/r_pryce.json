@@ -1,0 +1,47 @@
+{
+  "npc": "last-day-of-calder:pryce",
+  "leaving": "I have accounts to keep. Good day.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "guild_hall"
+    },
+    {
+      "at": "11:00",
+      "place": "guild_office",
+      "when": [
+        "pryce_forgery=A"
+      ]
+    },
+    {
+      "at": "11:45",
+      "place": "pike_backroom",
+      "when": [
+        "pryce_forgery=B"
+      ]
+    },
+    {
+      "at": "13:00",
+      "place": "square"
+    },
+    {
+      "at": "14:00",
+      "place": "guild_hall"
+    },
+    {
+      "at": "16:00",
+      "place": "mill_yard",
+      "when": [
+        "!s1"
+      ]
+    },
+    {
+      "at": "17:00",
+      "place": "guild_hall"
+    },
+    {
+      "at": "19:00",
+      "place": "pike_bar"
+    }
+  ]
+}

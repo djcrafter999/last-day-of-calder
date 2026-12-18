@@ -1,0 +1,14 @@
+{
+  "npc": "last-day-of-calder:sedge",
+  "leaving": "Tide's turning. Sedge must go.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "low_lane"
+    },
+    {
+      "at": "11:00",
+      "place": "pike_bar"
+    }
+  ]
+}

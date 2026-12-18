@@ -1,0 +1,197 @@
+{
+  "speaker": "The Wakers' Board",
+  "start": "board",
+  "nodes": {
+    "board": {
+      "text": "Chalk on slate, in a dozen hands: names, hours, places. Some of it is in your own writing, though you never wrote it.",
+      "choices": [
+        {
+          "text": "Read the board.",
+          "do": [
+            {
+              "run": "open_board"
+            }
+          ]
+        },
+        {
+          "text": "Take it to heart: The note's seal is from a die cut last month.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "false_date"
+              }
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Hal reads a guild debt note in the mill yard at seven.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "hal_debt"
+              }
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "hal_debt"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Hal could open the sluices, if he weren't ruined.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "hal_sluice"
+              }
+            },
+            {
+              "flag": "memory.hal_sluice",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "hal_sluice"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Pryce practises Hal's signature.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "pryce_forgery"
+              }
+            },
+            {
+              "flag": "memory.pryce_forgery",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "pryce_forgery"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Sedge's rhyme of the lamp: \"A lamp for a man who's gone downriver; the river kept his letter, and a cat keeps the keeper.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_lamp"
+              }
+            },
+            {
+              "flag": "memory.rhyme_lamp",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_lamp"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Sedge's rhyme of the mill: \"The miller reads at seven what the guild has writ; the hand that wrote it practised it.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_mill"
+              }
+            },
+            {
+              "flag": "memory.rhyme_mill",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_mill"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Tamsin half-remembers the loop.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "tamsin_dejavu"
+              }
+            },
+            {
+              "flag": "memory.tamsin_dejavu",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "tamsin_dejavu"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Step away."
+        }
+      ]
+    }
+  }
+}

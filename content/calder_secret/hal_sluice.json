@@ -1,0 +1,9 @@
+{
+  "sorrow": "s1",
+  "kind": "spoken",
+  "place": "Hal, sluice_wheel",
+  "from": "17:00",
+  "to": "17:30",
+  "board": "Hal could open the sluices, if he weren't ruined.",
+  "remember": "Hal could open the sluices."
+}

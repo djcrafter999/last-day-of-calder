@@ -1,0 +1,34 @@
+{
+  "npc": "last-day-of-calder:ada",
+  "leaving": "The post won't sort itself, dear.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "post_office"
+    },
+    {
+      "at": "13:00",
+      "place": "square_well"
+    },
+    {
+      "at": "13:30",
+      "place": "post_office"
+    },
+    {
+      "at": "14:00",
+      "place": "square"
+    },
+    {
+      "at": "15:00",
+      "place": "post_office"
+    },
+    {
+      "at": "18:00",
+      "place": "inn_hall"
+    },
+    {
+      "at": "19:00",
+      "place": "post_office"
+    }
+  ]
+}

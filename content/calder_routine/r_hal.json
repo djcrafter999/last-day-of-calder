@@ -1,0 +1,56 @@
+{
+  "npc": "last-day-of-calder:hal",
+  "leaving": "The mill won't wait, friend.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "mill_floor"
+    },
+    {
+      "at": "07:00",
+      "place": "mill_yard"
+    },
+    {
+      "at": "07:30",
+      "place": "mill_floor"
+    },
+    {
+      "at": "10:00",
+      "place": "sluice_wheel",
+      "when": [
+        "s1"
+      ]
+    },
+    {
+      "at": "10:30",
+      "place": "mill_floor",
+      "when": [
+        "s1"
+      ]
+    },
+    {
+      "at": "12:00",
+      "place": "pike_bar"
+    },
+    {
+      "at": "13:00",
+      "place": "mill_floor"
+    },
+    {
+      "at": "16:00",
+      "place": "mill_yard"
+    },
+    {
+      "at": "17:00",
+      "place": "sluice_wheel"
+    },
+    {
+      "at": "18:00",
+      "place": "mill_yard"
+    },
+    {
+      "at": "19:00",
+      "place": "pike_bar"
+    }
+  ]
+}

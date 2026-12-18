@@ -157,10 +157,15 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   30 real seconds of pause it says its routine's leaving line ("The mill
   won't wait, friend.") and the dialogue closes.
 - **R13.** A townsperson's place at any time is reproducible: after a
-  reset or a server restart each one is put at the stop its routine says
-  for the current time.
-- **R14.** Townsfolk use door pairs: an NPC that arrives on a door mark
-  is moved to the paired door mark, as a portal moves a player.
+  reset, a server restart or an admin `loop:skip` each one is put at the
+  mark of the stop its routine says for the current time (not partway
+  along the walk). Townsfolk sharing a place stand beside the mark.
+- **R14.** Townsfolk go in and out of buildings as players do: doors are
+  walkable door tiles in the walls, and upper floors are reached by
+  `stairs`, which NPCs walk too. (The engine keeps NPCs off portals, so
+  no building uses a portal.) A `calder_door` pair moves an NPC that
+  arrives on one door mark to the other, for any place only a portal
+  could reach; the town has none at present.
 - **R15.** A routine can be overridden. A **today override** (Ned walks
   to the ferry with a player, a warned townsperson goes up Rookery Hill
   at 19:00) lasts until the reset. A **Cycle override** (the mended
@@ -277,7 +282,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   click per secret.
 - **R37.** A character with no `first_bell` state gets it from Tamsin at
   first talk, at any hour. Tamsin's opening line names the hour, how
-  many sorrows are mended and how many secrets are on the board.
+  many sorrows are mended and how many secrets are on the board. (The
+  engine's dialogue text takes only `{player}` and `{speaker}`, so the
+  counts come as Tamsin's line in chat, from the `news` action, right
+  under her dialogue; until the first memory it also names the next
+  overheard secret still ahead today.)
 - **R38.** The HUD shows the game time as a clock face with the hour,
   the loop number and the flood hour. At 19:00 the warning chime plays;
   from 19:50 the screen edges darken.
@@ -312,12 +321,18 @@ actions every dialogue uses:
 | `warn` | action | Adds a townsperson to the warned set and gives the override (R29). |
 | `ask_helper` | action | Assigns a helper to a finale mark (R30). |
 | `moment_ready` | action | Marks the player as at a moment's stage (R27). |
+| `sorrow_open` | condition | A sorrow's quest can start now: gating memory held, prerequisites mended, not mended, quest startable (R21, R26). |
+| `hear` | action | Sets a memory to 1 if unset (the board, R36). |
+| `open_board` | action | Opens the board panel and counts `board_read`. |
+| `news` | action | The speaker's chat line with the hour and counts (R37). |
 
 ### Routines (game-local module `schedule`)
 
 Moves townsfolk through their routines (R11-R15). Each townsperson has a
-`calder_routine` content object: stops with a time, a place mark and an
-idle line shown over their head while there. The module computes where
+`calder_routine` content object: stops with a time, a place mark (or
+none: out of town, despawned), an idle line, and `when` tags that make a
+stop depend on a mended sorrow (`s1`, `!s1`) or a Cycle variant
+(`pryce_forgery=A`); Cycle overrides are written as tagged stops. The module computes where
 each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
@@ -334,9 +349,12 @@ board and journal are client panels of the `loop` module.
 
 ### Sorrows and moments
 
-Each sorrow is a quest (stages as in `story.md`) plus a `calder_sorrow`
-content row: gating memory, prerequisites, the world today flags its
-stages use, its mended effects and helpers. A `calder_moment` content
+Each sorrow is a quest (stages as in `story.md`, `autoComplete`, so the
+last stage completes it) plus a `calder_sorrow` content row: gating
+memory, prerequisites, the world today flags its stages use, the today
+overrides each flag gives, and its helper. The first completion of a
+sorrow quest in a Cycle records it mended; its Cycle overrides are
+routine stops tagged with the sorrow. A `calder_moment` content
 object describes each place-and-time convergence: marks, window,
 whether helpers count, and the custom quest objective it advances.
 

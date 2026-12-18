@@ -1,0 +1,14 @@
+{
+  "npc": "last-day-of-calder:moll",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Moll Dunning, and this is the Crooked Pike, and no, the pike isn't crooked, the landlord was. What'll it be?",
+      "choices": [
+        {
+          "text": "Just looking."
+        }
+      ]
+    }
+  }
+}
