@@ -1,6 +1,6 @@
 import { z } from '@flagstone-engine/schema';
 import type { EntityId } from '@flagstone-engine/schema';
-import { defineEvent, defineModule } from '@flagstone-engine/sim';
+import { defineEvent, defineIntent, defineModule } from '@flagstone-engine/sim';
 
 /** A time of day, `HH:MM`. */
 export const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM, e.g. 07:30.');
@@ -136,6 +136,48 @@ export const MemoryGained = defineEvent({
   broadcast: false,
 });
 
+/** One line of the journal's Memories tab or the board. */
+const MemoryLine = z.strictObject({
+  secret: z.string(),
+  sorrow: z.string(),
+  text: z.string(),
+  place: z.string(),
+  from: z.string(),
+  to: z.string(),
+  level: z.number().int().min(0).max(2),
+});
+export type MemoryLine = z.output<typeof MemoryLine>;
+
+/** The whole journal of one character (sent to its owner on arrival and when it changes). */
+export const JournalSent = defineEvent({
+  name: 'loop:journal',
+  schema: z.strictObject({
+    memories: z.array(MemoryLine),
+    today: z.array(z.string()),
+    deeds: z.array(z.string()),
+    titles: z.array(z.string()),
+  }),
+  broadcast: false,
+});
+
+/** The Wakers' Board (R36): pinned secrets, mended sorrows, plans and the warned count. */
+export const BoardSent = defineEvent({
+  name: 'loop:board',
+  schema: z.strictObject({
+    pins: z.array(MemoryLine.extend({ by: z.string(), loop: z.number().int() })),
+    mended: z.array(z.string()),
+    plans: z.array(z.strictObject({ name: z.string(), text: z.string() })),
+    warned: z.number().int(),
+    open: z.boolean(),
+  }),
+  broadcast: false,
+});
+
+/** `loop:board {}`: open the board panel (within 3 tiles of the Wakers' Board). */
+export const BoardIntent = defineIntent({ name: 'loop:board', schema: z.strictObject({}) });
+/** `loop:take {secret}`: take a pinned secret to heart from the board (R36). */
+export const TakeIntent = defineIntent({ name: 'loop:take', schema: z.strictObject({ secret: z.string() }) });
+
 export const loopModule = defineModule({
   id: 'loop',
   version: '0.1.0',
@@ -148,8 +190,11 @@ export const loopModule = defineModule({
     calder_loop_quest: LoopQuestSchema,
     calder_moment: MomentSchema,
   },
+  // Secrets and sorrows stay on the server: the journal and board events carry what a player knows.
+  serverOnlyContent: ['calder_secret', 'calder_sorrow', 'calder_loop_quest', 'calder_moment'],
   entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
-  events: { StateChanged, HourStruck, MemoryGained },
+  intents: { BoardIntent, TakeIntent },
+  events: { StateChanged, HourStruck, MemoryGained, JournalSent, BoardSent },
 });
 
 /** What other modules and scripts get from ctx.use('loop'). */

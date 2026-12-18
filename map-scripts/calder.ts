@@ -95,6 +95,13 @@ export default (b: MapBuilder): string => {
     mark(m, `bed_${i + 1}`, x === 10 && y === 44 ? 11 : x, y, 1);
   }
   m.place({ id: 'start', type: 'spawn_point', x: 16, y: 48 });
+  m.place({
+    id: 'wakers_board',
+    type: 'calder_object',
+    x: 12,
+    y: 50,
+    props: { object: 'wakers_board', dialogue: 'last-day-of-calder:d_board', sprite: 'last-day-of-calder:objects', animation: 'board', name: "The Wakers' Board" },
+  });
   for (const [i, [x, y, f]] of [
     [10, 46, 0],
     [18, 46, 0],

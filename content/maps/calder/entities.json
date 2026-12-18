@@ -25,6 +25,7 @@
   {"id":"mark_bed_19","type":"calder_mark","x":18,"y":52,"floor":1,"props":{"place":"bed_19"}},
   {"id":"mark_bed_20","type":"calder_mark","x":19,"y":52,"floor":1,"props":{"place":"bed_20"}},
   {"id":"start","type":"spawn_point","x":16,"y":48},
+  {"id":"wakers_board","type":"calder_object","x":12,"y":50,"props":{"object":"wakers_board","dialogue":"last-day-of-calder:d_board","sprite":"last-day-of-calder:objects","animation":"board","name":"The Wakers' Board"}},
   {"id":"inn_lamp_1","type":"light","x":10,"y":46,"props":{"radius":4,"color":"#ffc880","flicker":0.2}},
   {"id":"inn_lamp_2","type":"light","x":18,"y":46,"props":{"radius":4,"color":"#ffc880","flicker":0.2}},
   {"id":"inn_lamp_3","type":"light","x":10,"y":52,"props":{"radius":4,"color":"#ffc880","flicker":0.2}},

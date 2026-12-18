@@ -6,15 +6,20 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
-import { type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
+import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
-import { defineServer } from '@flagstone-engine/server';
+import { defineServer, followPlaced } from '@flagstone-engine/server';
 import {
   type LoopApi,
   type LoopState,
   type Phase,
+  BoardIntent,
+  BoardSent,
   HourStruck,
+  JournalSent,
   MemoryGained,
+  type MemoryLine,
+  TakeIntent,
   type Secret,
   StateChanged,
   clockOf,
@@ -195,7 +200,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     // 7. The loop number. 8. The wake sound and the morning line.
     w.loop = next;
     save('today', 'warned', 'moments_done', 'helpers', 'plans', 'loop');
-    lastHour = Math.floor(dayStart / 60);
+    lastHour = Math.floor(dayStart / 60) - 1; // so the next tick strikes the first hour (R39)
     lastPhase = 'day';
     for (const fn of resetListeners) fn(w.loop);
     play('wake_chime');
@@ -231,10 +236,98 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
       save('board');
     }
-    if (changed) quests.progress(entity, 'custom', 'first_memory');
+    if (changed) {
+      quests.progress(entity, 'custom', 'first_memory');
+      sendJournal(entity);
+    }
     return changed;
   };
-  const hear = (entity: EntityId, id: string) => remember(entity, id, 1);
+  const hear = (entity: EntityId, id: string) => {
+    const changed = remember(entity, id, 1);
+    if (changed) sendJournal(entity);
+    return changed;
+  };
+
+  // The journal (J) and the Wakers' Board (B), built on the server from what each player knows.
+  const line = (id: string, level: number): MemoryLine | undefined => {
+    const s = secret(id);
+    const win = windowOf(id);
+    if (s === undefined || win === undefined) return undefined;
+    return { secret: short(id), sorrow: s.sorrow, text: s.board, place: win.place ?? '', from: win.from, to: win.to, level };
+  };
+  const sendJournal = (entity: EntityId) => {
+    const memories: MemoryLine[] = [];
+    for (const [flag, level] of Object.entries(flags.all(entity, 'memory.'))) {
+      const l = line(flag.slice('memory.'.length), level);
+      if (l !== undefined) memories.push(l);
+    }
+    ctx.notify(
+      JournalSent,
+      {
+        memories,
+        today: Object.keys(flags.all(entity, 'today.')).map((f) => f.slice('today.'.length)),
+        deeds: Object.keys(flags.all(entity, 'deed.')).map((f) => f.slice('deed.'.length)),
+        titles: Object.keys(flags.all(entity, 'title.')).map((f) => f.slice('title.'.length)),
+      },
+      [entity],
+    );
+  };
+  const boardData = (open: boolean) => ({
+    pins: Object.entries(w.board).flatMap(([id, pin]) => {
+      const l = line(id, 0);
+      return l === undefined ? [] : [{ ...l, by: pin.by, loop: pin.loop }];
+    }),
+    mended: [...w.mended],
+    plans: Object.entries(w.plans).map(([name, text]) => ({ name, text })),
+    warned: w.warned.length,
+    open,
+  });
+  const nearBoard = (instance: MapInstance, entity: EntityId) => {
+    const pos = instance.entities.get(entity, Position);
+    return ctx
+      .placed('calder_object')
+      .some(
+        (o) =>
+          o.props.object === 'wakers_board' &&
+          o.mapId === instance.mapId &&
+          pos !== undefined &&
+          (o.entity.floor ?? 0) === pos.floor &&
+          Math.max(Math.abs(o.entity.x - pos.x), Math.abs(o.entity.y - pos.y)) <= 3,
+      );
+  };
+  const openBoard = (entity: EntityId) => {
+    ctx.notify(BoardSent, boardData(true), [entity]);
+    quests.progress(entity, 'custom', 'board_read');
+  };
+  ctx.intent(BoardIntent, (instance, entity) => {
+    if (!nearBoard(instance, entity)) return reject('too_far');
+    openBoard(entity);
+    return OK;
+  });
+  ctx.intent(TakeIntent, (instance, entity, { secret: id }) => {
+    if (!nearBoard(instance, entity)) return reject('too_far');
+    if (w.board[short(id)] === undefined) return reject('not_pinned');
+    hear(entity, id);
+    ctx.notify(BoardSent, boardData(true), [entity]);
+    return OK;
+  });
+  dialogue.action('hear', (s) => {
+    hear(s.player, str(s, 'secret'));
+  });
+  dialogue.action('open_board', (s) => openBoard(s.player));
+  ctx.onPlayerArrive((_instance, entity) => sendJournal(entity));
+
+  // Talkable objects (the Wakers' Board; the gear bench and the belfry bell in M3).
+  followPlaced(ctx, 'calder_object', (instance, p) => {
+    const e = instance.entities.create();
+    instance.entities.set(e, Unsaved, {});
+    instance.entities.set(e, Position, { x: p.entity.x, y: p.entity.y, floor: p.entity.floor ?? 0, facing: 'south' });
+    instance.entities.set(e, Sprite, { spriteId: p.props.sprite, animation: p.props.animation });
+    instance.entities.set(e, Name, { name: p.props.name });
+    instance.entities.set(e, Blocker, { movement: true, sight: false });
+    dialogue.attach(e, p.props.dialogue);
+    return e;
+  });
   dialogue.action('witness', (s) => {
     witness(s.player, str(s, 'secret'));
   });
@@ -294,6 +387,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (hour !== lastHour) {
         lastHour = hour;
         ctx.notify(HourStruck, { hour }, 'all');
+        // The hour bell (R39): a toll at six; then a clunk from the jammed bell until S6 is mended.
+        const tower = schedule.place('belfry');
+        if (hour === minutesOf(config.dayStart) / 60 || w.mended.includes('s6')) play('bell_toll');
+        else if (tower !== undefined && ctx.has('audio')) ctx.use('audio').play(`${NS}:bell_clunk`, { ...tower, floor: 0, map: config.map });
+        // The warning chime at seven (R38).
+        if (hour === 19) play('warning_chime');
         for (const fn of hourListeners) fn(hour);
       }
       const phase = phaseAt(m);
