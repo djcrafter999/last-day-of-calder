@@ -263,6 +263,10 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R33.** A Cycle has a seed. Each secret with variants (`pryce_forgery`,
   `dead_letter`, `ring_found`, `weir_crack`) uses the variant the seed
   picks, for the whole Cycle.
+  The roll for each secret comes from the seed and the secret's own
+  name (the engine's seeded `Rng`), so adding a secret never changes
+  another's roll for the same seed. The first Cycle's seed comes from
+  the world's RNG; the seed and variants are kept in the store.
 - **R34.** A new Cycle starts with `loop:cycle new`, or automatically 48
   real hours after an ending (config). It clears the mended set, the
   board and the seal, sets the loop number to 1, rolls a new seed and

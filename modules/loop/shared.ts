@@ -203,6 +203,10 @@ export const loopModule = defineModule({
 /** What other modules and scripts get from ctx.use('loop'). */
 export interface LoopApi {
   readonly config: LoopConfig;
+  /** This Cycle's seed (R33). */
+  seed(): number;
+  /** Starts a new Cycle: new seed (or the one given) and variants, Cycle state cleared, then the reset (R34). */
+  newCycle(seed?: number): void;
   /** Game minutes since midnight, from the lighting clock. */
   minutes(): number;
   /** `HH:MM` now. */

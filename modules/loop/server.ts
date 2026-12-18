@@ -6,7 +6,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import { QuestCompleted } from '@flagstone-engine/quests/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
-import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
+import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Rng, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
 import { defineServer, followPlaced } from '@flagstone-engine/server';
 import {
@@ -77,6 +77,25 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const save = (...keys: (keyof World)[]) => {
     for (const key of keys) store.set(key, w[key]);
   };
+
+  // Cycle seeds (R33): each secret with variants gets A or B from the seed and its own name,
+  // so adding a secret later does not change the others' rolls for a seed.
+  const hash = (text: string) => {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    return h >>> 0;
+  };
+  const rollVariants = (seed: number): Record<string, 'A' | 'B'> => {
+    const out: Record<string, 'A' | 'B'> = {};
+    for (const [id, s] of ctx.content('calder_secret')) {
+      if (s.variants === undefined) continue;
+      const name = id.split(':').pop() ?? id;
+      out[name] = new Rng((seed ^ hash(name)) >>> 0).next() < 0.5 ? 'A' : 'B';
+    }
+    return out;
+  };
+  if (store.get('seed') === undefined) w.seed = ctx.world.rng.nextUint32();
+  if (Object.keys(w.variants).length === 0) w.variants = rollVariants(w.seed);
   save(...(Object.keys(w) as (keyof World)[]));
 
   const minutes = () => lighting.fraction() * 24 * 60;
@@ -176,6 +195,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (bed !== undefined && instance.mapId === config.map) instance.requestTransfer(entity, { map: config.map as MapId, ...bed });
     const woke = flags.get(entity, 'loop.last') !== 0;
     flags.set(entity, 'loop.last', loopNumber);
+    flags.set(entity, 'cycle.seen', w.cycle);
     if (woke) quests.progress(entity, 'custom', 'woke_again');
   };
 
@@ -479,7 +499,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
-    if (flags.get(entity, 'loop.last') !== w.loop) resetCharacter(instance, entity, name, w.loop);
+    if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
   });
 
   // The clock watcher: once a real second, on the town's shared instance (R1, R9).
@@ -603,8 +623,35 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   sorrowCommand('loop:mend', mend, 'mended');
   sorrowCommand('loop:unmend', unmend, 'not mended');
 
+  /** Starts a new Cycle (R34, the world part): new seed and variants, Cycle state cleared, then the reset. */
+  const newCycle = (seed?: number) => {
+    w.cycle += 1;
+    w.seed = seed ?? ctx.world.rng.nextUint32();
+    w.variants = rollVariants(w.seed);
+    w.mended = [];
+    w.board = {};
+    w.sealed = false;
+    w.ended_at = null;
+    w.loop = 0;
+    save('cycle', 'seed', 'variants', 'mended', 'board', 'sealed', 'ended_at', 'loop');
+    reset();
+  };
+  ctx.command({
+    name: 'loop:cycle',
+    role: 'admin',
+    usage: 'new [seed]',
+    description: 'Starts a new Cycle, with a random seed or the one given.',
+    run: ([verb, seed]) => {
+      if (verb !== 'new' || (seed !== undefined && !/^\d+$/.test(seed))) return { ok: false, output: 'Usage: loop:cycle new [seed]' };
+      newCycle(seed === undefined ? undefined : Number(seed) >>> 0);
+      return { ok: true, output: `Cycle ${w.cycle} (seed ${w.seed}): ${Object.entries(w.variants).map(([k, v]) => `${k}=${v}`).join(', ')}.` };
+    },
+  });
+
   return {
     config,
+    seed: () => w.seed,
+    newCycle,
     minutes,
     time: () => clockOf(minutes()),
     phase: () => phaseAt(minutes()),
