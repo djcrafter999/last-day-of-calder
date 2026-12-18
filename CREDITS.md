@@ -9,7 +9,9 @@ was picked, and which asset it fills, is in
 
 | What | Files in `content/` | Source | License |
 |------|---------------------|--------|---------|
-| Placeholder tiles and sprites | `tilesets/placeholder-tileset.png`, `sprites/placeholder-objects.png` | Flagstone template | MIT |
+| Placeholder tiles | `tilesets/placeholder-tileset.png`, `tilesets/calder-placeholder.png` | Flagstone template; our placeholder script | MIT |
+| Objects: board, benches, the Tide Bell (still and swinging), lamp, cart, memorial stones | `sprites/objects.png` | Drawn for the game by `tools/make-objects.py`; the stones' signs are the icons below | ours (CC-BY 3.0 for the carved signs) |
+| Icons: the seven signs, journal and board icons | `modules/loop/icons.ts` (path data), the signs in `sprites/objects.png` | [game-icons.net](https://game-icons.net) via [game-icons/icons](https://github.com/game-icons/icons): water-mill and easel by Caro Asercion; envelope, eyeball and laurel-crown by Lorc; old-lantern, shaking-hands, dam, watch, human-ear, scroll-quill, megaphone and notebook by Delapouite. The bell icon is ours | CC-BY 3.0 |
 | Characters (20 sheets) | `sprites/<name>.png` for the wakers and every NPC | Universal LPC Spritesheet Character Generator layers, see below | OGA-BY 3.0, CC-BY 3.0, CC0 (per layer) |
 
 ### Characters: layers from the Universal LPC Spritesheet Character Generator
@@ -103,7 +105,6 @@ Move a line up to "Imported", with its files, when it lands in
 | [LPC] City inside | Reemax, Sharm, HughSpectrum (see its `credits.txt`) | https://opengameart.org/content/lpc-city-inside | CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0 (share-alike: tile art only) |
 | [LPC] House interior and decorations | Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm) and others (see its `credits.txt`) | https://opengameart.org/content/lpc-house-interior-and-decorations | CC-BY-SA 3.0 / GPL 3.0, to confirm in `credits.txt` (share-alike: tile art only) |
 | [LPC] Terrains (gravestone for the memorial stones) | bluecarrot16 and others (see `CREDITS-terrain.txt`) | https://opengameart.org/content/lpc-terrains-repacked | CC-BY-SA 3.0 / GPL 3.0 (share-alike: tile art only) |
-| game-icons.net (HUD, journal, board icons; stone signs) | per icon (Lorc, Delapouite and others) | https://game-icons.net | CC-BY 3.0 |
 | UI Pack: Adventure | Kenney | https://kenney.nl/assets/ui-pack-adventure | CC0 |
 | UI Pack: RPG Expansion | Kenney | https://opengameart.org/content/ui-pack-rpg-extension | CC0 |
 

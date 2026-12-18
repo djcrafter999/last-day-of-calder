@@ -1,54 +1,74 @@
 {
-  "image": "placeholder-objects.png",
-  "frameWidth": 32,
-  "frameHeight": 32,
+  "image": "objects.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.95
+  },
   "animations": {
     "idle": {
-      "frames": [
-        0
-      ],
+      "frames": [0],
       "ms": 1000
     },
     "walk": {
-      "frames": [
-        0
-      ],
+      "frames": [0],
       "ms": 1000
     },
     "board": {
-      "frames": [
-        0
-      ],
+      "frames": [0],
       "ms": 1000
     },
     "bench": {
-      "frames": [
-        1
-      ],
+      "frames": [1],
       "ms": 1000
     },
     "bell": {
-      "frames": [
-        2
-      ],
+      "frames": [2],
       "ms": 1000
     },
+    "bell_swing": {
+      "frames": [2, 3],
+      "ms": 700
+    },
     "lamp": {
-      "frames": [
-        3
-      ],
+      "frames": [4],
       "ms": 1000
     },
     "cart": {
-      "frames": [
-        4
-      ],
+      "frames": [5],
       "ms": 1000
     },
     "stone": {
-      "frames": [
-        5
-      ],
+      "frames": [6],
+      "ms": 1000
+    },
+    "stone_wheel": {
+      "frames": [7],
+      "ms": 1000
+    },
+    "stone_letter": {
+      "frames": [8],
+      "ms": 1000
+    },
+    "stone_lamp": {
+      "frames": [9],
+      "ms": 1000
+    },
+    "stone_hands": {
+      "frames": [10],
+      "ms": 1000
+    },
+    "stone_weir": {
+      "frames": [11],
+      "ms": 1000
+    },
+    "stone_bell": {
+      "frames": [12],
+      "ms": 1000
+    },
+    "stone_clock": {
+      "frames": [13],
       "ms": 1000
     }
   }

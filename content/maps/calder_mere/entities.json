@@ -3,11 +3,11 @@
   {"id":"hill_bench","type":"calder_object","x":32,"y":27,"props":{"object":"hill_bench","dialogue":"last-day-of-calder:d_hill_bench","sprite":"last-day-of-calder:objects","animation":"bench","name":"The hill bench"}},
   {"id":"elias_mere","type":"npc_spawner","x":31,"y":28,"props":{"npc":"last-day-of-calder:elias_mere","count":1,"radius":0}},
   {"id":"wren_mere","type":"npc_spawner","x":33,"y":28,"props":{"npc":"last-day-of-calder:wren_mere","count":1,"radius":0}},
-  {"id":"stone_mill","type":"calder_object","x":22,"y":24,"props":{"object":"stone_mill","dialogue":"last-day-of-calder:d_stone_mill","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Mill"}},
-  {"id":"stone_letter","type":"calder_object","x":29,"y":20,"props":{"object":"stone_letter","dialogue":"last-day-of-calder:d_stone_letter","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Letter"}},
-  {"id":"stone_lamp","type":"calder_object","x":37,"y":20,"props":{"object":"stone_lamp","dialogue":"last-day-of-calder:d_stone_lamp","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Lamp"}},
-  {"id":"stone_twins","type":"calder_object","x":43,"y":26,"props":{"object":"stone_twins","dialogue":"last-day-of-calder:d_stone_twins","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Twins"}},
-  {"id":"stone_weir","type":"calder_object","x":44,"y":35,"props":{"object":"stone_weir","dialogue":"last-day-of-calder:d_stone_weir","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Weir"}},
-  {"id":"stone_bell","type":"calder_object","x":38,"y":43,"props":{"object":"stone_bell","dialogue":"last-day-of-calder:d_stone_bell","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Bell"}},
-  {"id":"stone_clock","type":"calder_object","x":26,"y":43,"props":{"object":"stone_clock","dialogue":"last-day-of-calder:d_stone_clock","sprite":"last-day-of-calder:objects","animation":"stone","name":"Memorial stone: The Clock"}}
+  {"id":"stone_mill","type":"calder_object","x":22,"y":24,"props":{"object":"stone_mill","dialogue":"last-day-of-calder:d_stone_mill","sprite":"last-day-of-calder:objects","animation":"stone_wheel","name":"Memorial stone: The Mill"}},
+  {"id":"stone_letter","type":"calder_object","x":29,"y":20,"props":{"object":"stone_letter","dialogue":"last-day-of-calder:d_stone_letter","sprite":"last-day-of-calder:objects","animation":"stone_letter","name":"Memorial stone: The Letter"}},
+  {"id":"stone_lamp","type":"calder_object","x":37,"y":20,"props":{"object":"stone_lamp","dialogue":"last-day-of-calder:d_stone_lamp","sprite":"last-day-of-calder:objects","animation":"stone_lamp","name":"Memorial stone: The Lamp"}},
+  {"id":"stone_twins","type":"calder_object","x":43,"y":26,"props":{"object":"stone_twins","dialogue":"last-day-of-calder:d_stone_twins","sprite":"last-day-of-calder:objects","animation":"stone_hands","name":"Memorial stone: The Twins"}},
+  {"id":"stone_weir","type":"calder_object","x":44,"y":35,"props":{"object":"stone_weir","dialogue":"last-day-of-calder:d_stone_weir","sprite":"last-day-of-calder:objects","animation":"stone_weir","name":"Memorial stone: The Weir"}},
+  {"id":"stone_bell","type":"calder_object","x":38,"y":43,"props":{"object":"stone_bell","dialogue":"last-day-of-calder:d_stone_bell","sprite":"last-day-of-calder:objects","animation":"stone_bell","name":"Memorial stone: The Bell"}},
+  {"id":"stone_clock","type":"calder_object","x":26,"y":43,"props":{"object":"stone_clock","dialogue":"last-day-of-calder:d_stone_clock","sprite":"last-day-of-calder:objects","animation":"stone_clock","name":"Memorial stone: The Clock"}}
 ]
