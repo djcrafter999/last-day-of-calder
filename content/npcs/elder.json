@@ -1,0 +1,7 @@
+{
+  "name": "Elder",
+  "sprite": "last-day-of-calder:character",
+  "faction": "town",
+  "attackable": false,
+  "behaviour": { "fightsBack": false }
+}

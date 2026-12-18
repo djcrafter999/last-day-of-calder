@@ -1,0 +1,6 @@
+{
+  "rolls": 1,
+  "entries": [{ "item": "last-day-of-calder:potion", "weight": 3 }, { "item": "last-day-of-calder:short_sword", "weight": 1 }],
+  "always": [{ "item": "last-day-of-calder:rat_tail", "chance": 1 }],
+  "currency": { "min": 1, "max": 3 }
+}

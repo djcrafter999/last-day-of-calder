@@ -1,0 +1,191 @@
+# The Last Day of Calder: engine notes
+
+- **Targets:** Flagstone v1.1.1 (commit `03eac82`, released 2026-12-15)
+- **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r4
+- **Scaffolded on:** Flagstone **v1.2.0** (2026-12-18). The engine is
+  updated often: read the CHANGELOG before each upgrade and add a
+  section below for each version the game moves to.
+
+## Engine changes since the packet
+
+### v1.1.2 - v1.2.0 (read at kickoff, 2026-12-18)
+
+None of the gaps below is closed: there is still no npc walk-to or
+schedule API, no documented module tile-override API and no module
+teleport. What does change the plan:
+
+- **Node 24.11 or newer** is required by every engine package (CI uses
+  `.nvmrc`). v1.1.2 fixed the CLI hanging on exit under Node 24.
+- **`npc` onThink now runs on every think** (v1.1.3), whatever state the
+  NPC chose. `schedule` may use an `onThink` script to notice arrival at
+  a mark instead of polling positions from the module, if that proves
+  simpler in M1.
+- **NPCs never step onto portal tiles** (v1.1.3) and plan walks around
+  them. Townsfolk therefore cannot use map portals to change floors or
+  maps; door pairs (R14) must be `calder_door` entities moved by
+  `schedule`, as already planned, and no mark may sit on a portal tile.
+  Stairs still work for NPCs as for players.
+- **`flagstone capture`** (v1.2.0) drives one player in the real browser
+  plus bots and saves PNGs/GIFs; a failed check exits 1. Use it for the
+  M5 look checks and the M6 playtest clips, and as an end-to-end test of
+  the HUD clock, journal and board panel.
+- Guild-owned building plots (v1.2.0) do not affect this game (guilds
+  and building are off).
+
+## Modules
+
+The game lists its modules one by one; it does not use `kit-rpg`,
+because it needs only 7 of the kit's 16 and none of combat, stats or
+inventory.
+
+| Module | On? | Config that matters (in words) | Why |
+|--------|-----|--------------------------------|-----|
+| flags | on | Default 1,000 flags per character (a character uses about 60) | Memories, today flags, deeds, titles, loop bookkeeping |
+| npc | on | Factions: only `townsfolk`, hostile to nobody; think every 500 ms; townsfolk step every 500 ms | Townsfolk, crowd, epilogue NPCs, memorial stones |
+| chat | on | Local range 12; global and whisper on; flood limit default; blocked words list set at launch | Planning across town (R40) |
+| quests | on | Max active 20 (default); reach checks every 500 ms | Sorrows, finale, side quests, tutorial, epilogue |
+| dialogue | on | Range 2 (default) | Every conversation; registered conditions and actions from `loop` |
+| lighting | on | Day length 2,880,000 ms; start time 06:00; the palette in art-and-audio.md; default map lighting outdoor | The loop clock (R1) and the look of the day |
+| audio | on | Music volume 0.4; max voices 16 | The bell, flood, chimes, phase music |
+| stats, combat, inventory, shops, skills, trade, parties, guilds, pvp, instances, building, particles, weather | off | | No combat, items, money or groups; maps are shared; no weather |
+
+Project config: tile size 32, start map `calder` at the inn, diagonals
+off, max characters per account 5 (default). Player step time should be
+about 250 ms per tile (twice the townsfolk's speed); the timings in
+`design.md` assume it, and M6 re-measures.
+
+## Game-local modules
+
+| Id | What it does | Depends on | Milestone |
+|----|--------------|------------|-----------|
+| `loop` | The Cycle and loop: clock watcher, flood, the reset list, login handling, secrets and listen areas, memories, the Wakers' Board, shared progress, moments, mending, warnings, helpers, the ending, Cycles; dialogue conditions and actions; player commands `/plan` and `/hour`; admin `loop:*`; client HUD clock, journal, board panel and phase music | flags, quests, dialogue, lighting, npc, audio, chat, `schedule` | M1-M4 |
+| `schedule` | Townsfolk routines: spawning by time, walks to marks, door pairs, talk pauses, today and Cycle overrides | npc, lighting | M1-M2 |
+
+## Hooks and scripts
+
+- **Dialogue hooks:** `loop` registers the conditions `hour`, `mended`,
+  `today`, `warned`, `pinned`, `variant` and the actions `witness`,
+  `set_today`, `warn`, `ask_helper`, `moment_ready`
+  (`dialogue.condition`, `dialogue.action`). `dialogue.attach` gives the
+  board, gear bench and belfry bell their dialogues.
+- **Quest hooks:** custom objectives advanced by `quests.progress` from
+  `loop`; `quests.abandon` in the reset; quest state reads for "who has
+  this sorrow active".
+- **Lighting:** `lighting.time()` read once a real second; `setTime`
+  at the reset; `setLight` for the Drowned Clockmaker and Maren's lamp.
+- **Audio:** server `audio.play` for the bell, chimes and flood; client
+  named music loop per phase.
+- **Runtime map changes:** tile overrides on the `calder` instance for
+  the flood waves (see gap 2).
+- **Module store:** all world state (content.md, Flags, world state).
+- **`onPlayerEnter`:** lazy reset, Cycle catch-up and the sealed
+  redirect.
+- **Map properties:** `lighting` on `calder_mere` (fixed ambient); no
+  music property on `calder` (the `loop` client plays phase music);
+  `music` on `calder_mere`.
+- **Formula hooks, combat rules, instance policies:** none.
+- **Admin commands the game relies on:** `loop:state`, `loop:skip`,
+  `loop:reset`, `loop:mend`, `loop:unmend`, `loop:cycle`, plus the
+  engine's `teleport`, `flags:show`, `quests:show` for support.
+
+## Performance budget
+
+- **Players:** 4-20 per world; tested at 20 bots in M6.
+- **NPCs:** 16 townsfolk + 6 crowd + 1 apparition on `calder`; 2 + 7
+  stones on `calder_mere`. About 30 NPCs in all, far under the 1,000
+  measured in `docs/performance.md`.
+- **Per-second work:** the clock watcher, listen areas (about 10 active
+  at a time) and moments (at most one active) are small loops over 20
+  players.
+- **The reset:** the heaviest moment: despawn and respawn 23 NPCs,
+  clear about 1,500 flood tile overrides and personal state for 20
+  characters in one tick. If it exceeds the 50 ms tick budget, spread
+  steps 2, 4 and 5 over a few ticks during the white fade.
+- **Expected:** comfortably inside the measured budget (100 players and
+  1,000 NPCs at tick p99 26-44 ms on 2 cores).
+
+## Engine gaps
+
+### 1. No NPC daily schedules or "walk to" API
+
+- **Needed for:** routines (R11-R15), M1.
+- **Workaround in the game:** the `schedule` module. The npc module's
+  public API has `spawn`, `despawn` and `state` but no walk-to; the sim
+  has a `core:moveTo` intent (server path-finding) and instances accept
+  queued intents. The module queues `core:moveTo` for each townsperson
+  entity when a stop begins. Check in M1 that a game-local module may
+  queue intents for an NPC entity and that the npc module's idle
+  behaviour does not fight it (set townsfolk with no wander and no
+  patrol). Fallback if not: move NPCs by despawn and spawn at the next
+  stop while no player is within view radius, and teleport them a few
+  tiles at a time when a player is near.
+- **Engine issue draft:** "npc: scheduled routines or a public walk-to
+  API." Body: Story games need townsfolk who go to places at times of
+  day. The npc module has patrol and wander but no way for a module to
+  send an NPC to a tile and know when it arrives. A `walkTo(entity, at)`
+  with an arrival event, or a `schedule` behaviour keyed to
+  `lighting.time()`, would cover it.
+
+### 2. No documented public API for tile overrides from a module
+
+- **Needed for:** the flood waves (R3) and clearing them (R4 step 4),
+  M1.
+- **Workaround in the game:** the building module sets tiles on an
+  instance (`instance.setTile`), so the capability exists; use the same
+  route from `loop`, remembering every changed tile and its template
+  value so the reset can write the template values back. Fallback: draw
+  the flood with placed water entities over Low Town (spawned and
+  despawned), or tint plus sound only.
+- **Engine issue draft:** "Public API for instance tile overrides from
+  modules: set, read and clear." Body: Modules can change tiles (the
+  building module does) but the docs do not name a public way to set an
+  instance's tile overrides or to clear them back to the template.
+  Story games need temporary map changes (floods, opened doors) that
+  reset; a documented `setTile` and `clearOverrides(instance)` would make
+  that safe.
+
+### 3. Moving a player from a module
+
+- **Needed for:** the reset (R4 step 2: to bed marks) and the ending
+  (R31: to `calder_mere`), M1 and M4.
+- **Workaround in the game:** the server has an admin `teleport`
+  command (by name, to a map and tile). Check in M1 whether the server
+  context offers a teleport for modules; if not, run the admin command
+  line from the module, or place a portal entity under the player.
+- **Engine issue draft:** "A module API to move an entity to a tile or
+  map." Body: Admins can teleport players, but a module that resets a
+  scene or moves players after a cutscene has no documented call for
+  it. A `ctx.teleport(entity, { map, x, y, floor })` would cover story
+  resets and endings.
+
+### 4. No world-wide story state
+
+- **Needed for:** mended sorrows, the board, today world flags,
+  warnings, Cycles; M1-M4.
+- **Workaround in the game:** the `loop` module's key-value store, as
+  the engine brief recommends. Not an engine issue.
+
+### 5. No hour-of-day dialogue condition
+
+- **Needed for:** every timed spoken secret; M1.
+- **Workaround in the game:** the registered `hour` condition. Not an
+  engine issue.
+
+### 6. Clearing flags by prefix
+
+- **Needed for:** the reset (R4) and new Cycles (R34).
+- **Workaround in the game:** `flags.all(entity, 'today.')` then
+  `clear` each; there are never more than about 10. Not an engine
+  issue.
+
+### 7. Several players talking to one townsperson
+
+- **Needed for:** busy NPCs such as Tamsin at dawn.
+- **Workaround in the game:** dialogue is one player and one speaker
+  per conversation, but several players can each be talking to the same
+  NPC. Check in M1; if the engine refuses a second talker, spread
+  important lines over two NPCs (Tamsin and Wren in the morning) and
+  keep talk pauses short (R12).
+- **Engine issue draft:** only if the check fails: "dialogue: allow
+  several players to talk to one NPC at once."
+
