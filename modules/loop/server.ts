@@ -1013,6 +1013,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   });
 
   // Plans (R35): one per player, 120 characters, replaced by a new one; the reset clears them.
+  // The chat module's own filter, which its API does not expose for other text (engine issue filed).
+  const blocked = chat.config.blockedWords.length === 0 ? null : new RegExp(`\\b(${chat.config.blockedWords.map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
+  const starBlocked = (text: string) => (blocked === null ? text : text.replace(blocked, (x) => '*'.repeat(x.length)));
   ctx.command({
     name: 'loop:plan',
     role: 'player',
@@ -1022,10 +1025,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const text = args.join(' ').trim();
       if (text === '') return { ok: false, output: 'Usage: /loop:plan <what you mean to do this loop>' };
       if (text.length > 120) return { ok: false, output: `A plan is at most 120 characters (that one is ${text.length}).` };
-      w.plans = { ...w.plans, [actor.name]: text };
+      // Plans are chat (#67): a muted player cannot post one, and blocked words are starred as in chat.
+      if (chat.muted(actor.name) > 0) return { ok: false, output: 'You are muted and cannot post a plan.' };
+      w.plans = { ...w.plans, [actor.name]: starBlocked(text) };
       save('plans');
       refreshBoard();
-      chat.system(`${actor.name} plans: ${text}`, 'all');
+      chat.system(`${actor.name} plans: ${w.plans[actor.name]}`, 'all');
       return { ok: true, output: 'Your plan is on the board.' };
     },
   });

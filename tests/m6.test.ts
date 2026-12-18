@@ -86,3 +86,30 @@ scenario(
   },
   90_000,
 );
+
+// ---------- #67 ----------
+scenario('moderation: blocked words are starred in chat and plans, flooding is refused, and a muted player cannot post a plan', async (t) => {
+  const world = await t.startGame(game);
+  const [alice, bob] = (await world.bots('alice', 'bob')) as [Awaited<ReturnType<typeof world.bot>>, Awaited<ReturnType<typeof world.bot>>];
+  await world.advance({ seconds: 1 });
+  // Chat: the word filter and the flood limit.
+  expect(await alice.say('well shit, the weir', 'global')).toEqual({ ok: true });
+  await world.advance({ ticks: 2 });
+  expect(bob.heard().some((h) => h.text.includes('well ****, the weir'))).toBe(true);
+  const said = [];
+  for (let i = 0; i < 6; i++) said.push(await alice.say(`line ${i}`, 'global'));
+  expect(said.some((r) => !r.ok && r.code === 'flood')).toBe(true);
+  // Plans go through the same filter.
+  expect((await alice.command('/loop:plan Bridge at noon, no shit this time')).ok).toBe(true);
+  await world.advance({ ticks: 2 });
+  expect(bob.heard().some((h) => h.text === 'alice plans: Bridge at noon, no **** this time')).toBe(true);
+  // A muted player can neither chat nor plan.
+  world.command('chat:mute bob 10 testing');
+  await world.advance({ ticks: 2 });
+  expect(await bob.say('hello', 'global')).toEqual({ ok: false, code: 'muted' });
+  const r = await bob.command('/loop:plan Sluice at five');
+  expect(r.ok).toBe(false);
+  expect(r.output).toContain('muted');
+  world.command('chat:unmute bob');
+  expect((await bob.command('/loop:plan Sluice at five')).ok).toBe(true);
+});

@@ -280,7 +280,12 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R35.** `/plan <text>` posts the player's plan for this loop (at most
   120 characters, one per player; a new one replaces the old). Plans
   show on the Wakers' Board panel and as one system line to everyone.
-  The reset clears them. `/hour` tells the time, the loop and the flood hour.
+  The reset clears them. A plan is moderated like chat: a muted player
+  cannot post one, and blocked words are starred (the engine has no API
+  to run its filter on other text yet: flagstone-engine#9, so the loop
+  module copies the built-in one). Chat blocks a short list of strong
+  swear words and allows 5 lines per 5 seconds.
+  `/hour` tells the time, the loop and the flood hour.
   (The engine makes a module's commands start with its id, so for now
   they are typed `/loop:plan` and `/loop:hour`; flagstone-engine#8 asks
   for short aliases.)

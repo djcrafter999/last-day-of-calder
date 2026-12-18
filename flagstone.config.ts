@@ -24,7 +24,8 @@ export default defineGame({
     // Seven engine modules, listed one by one (docs/engine-notes.md, Modules).
     [flags, {}],
     [npc, { factions: { townsfolk: { hostileTo: [] } }, thinkMs: 500 }],
-    [chat, { localRange: 12, global: true, whisper: true }],
+    // Blocked words are starred in chat and in plans (#67); five lines per five seconds at most.
+    [chat, { localRange: 12, global: true, whisper: true, blockedWords: ['fuck', 'fucking', 'shit', 'cunt', 'twat', 'wanker'], flood: { messages: 5, perMs: 5000 } }],
     [quests, { maxActive: 20, reachCheckMs: 500 }],
     [dialogue, { range: 2 }],
     [
