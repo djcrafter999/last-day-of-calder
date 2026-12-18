@@ -59,6 +59,11 @@ it out.
   most: a real recorded church bell, long tail, slightly detuned.
 - **When:** placeholder art and sounds from M1 to M4. M5 swaps
   everything.
+- **Chosen (issue #55):** the repository is public, so no paid packs.
+  CC-BY-SA 3.0 is accepted for tile art only (the LPC interiors and town
+  props have no other license); characters, icons, UI and audio are
+  CC0, CC-BY or OGA-BY. The pack for each asset is in
+  [art-sources.md](art-sources.md) and every pack is in `CREDITS.md`.
 
 ## Asset list
 
