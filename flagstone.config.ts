@@ -1,19 +1,48 @@
-import { kitRpg } from '@flagstone-engine/kit-rpg';
+import { audio } from '@flagstone-engine/audio';
+import { chat } from '@flagstone-engine/chat';
+import { dialogue } from '@flagstone-engine/dialogue';
+import { flags } from '@flagstone-engine/flags';
+import { lighting } from '@flagstone-engine/lighting';
+import { npc } from '@flagstone-engine/npc';
+import { quests } from '@flagstone-engine/quests';
 import { defineGame } from '@flagstone-engine/schema';
+
+/** One game day (06:00 to the flood at 20:00 and beyond) is 48 real minutes: a game hour is 2 real minutes (R1). */
+export const DAY_LENGTH_MS = 2_880_000;
 
 export default defineGame({
   id: 'last-day-of-calder',
   name: 'The Last Day of Calder',
   version: '0.1.0',
   tileSize: 32,
-  startMap: 'last-day-of-calder:town',
-  startPosition: { x: 6, y: 9 },
-  player: { sprite: 'last-day-of-calder:character', speedMs: 200 },
+  startMap: 'last-day-of-calder:calder',
+  startPosition: { x: 20, y: 20 },
+  player: { sprite: 'last-day-of-calder:character', speedMs: 250 },
   modules: [
-    // Every RPG module (`npx flagstone docs modules`); override a module's config by its ID, `false` drops one.
-    ...kitRpg({
-      inventory: { currency: { name: 'gold', sprite: 'last-day-of-calder:items' }, groundSprite: 'last-day-of-calder:items' },
-      skills: { startingSkills: ['last-day-of-calder:firebolt'] },
-    }),
+    // Seven engine modules, listed one by one (docs/engine-notes.md, Modules).
+    [flags, {}],
+    [npc, { factions: { townsfolk: { hostileTo: [] } }, thinkMs: 500 }],
+    [chat, { localRange: 12, global: true, whisper: true }],
+    [quests, { maxActive: 20, reachCheckMs: 500 }],
+    [dialogue, { range: 2 }],
+    [
+      lighting,
+      {
+        dayLengthMs: DAY_LENGTH_MS,
+        startTime: '06:00',
+        defaultMap: 'outdoor',
+        palette: [
+          { at: '05:30', ambient: '#2b3040' },
+          { at: '06:00', ambient: '#e8c4b0' },
+          { at: '08:00', ambient: '#ffffff' },
+          { at: '16:00', ambient: '#fff4e0' },
+          { at: '18:00', ambient: '#f0b070' },
+          { at: '19:00', ambient: '#d0603c' },
+          { at: '20:00', ambient: '#6a4a80' },
+          { at: '20:30', ambient: '#1a1a30' },
+        ],
+      },
+    ],
+    [audio, { musicVolume: 0.4, maxVoices: 16 }],
   ],
 });
