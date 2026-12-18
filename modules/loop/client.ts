@@ -1,6 +1,7 @@
 import { defineClient } from '@flagstone-engine/client';
+import type {} from '@flagstone-engine/audio/client';
 import type { z } from '@flagstone-engine/schema';
-import { BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf } from './shared.ts';
+import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
 type Board = z.output<(typeof BoardSent)['schema']>;
@@ -180,6 +181,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     mount: (root) => {
       journalBody = el('div', `${PAPER}padding:10px;width:440px;`);
       root.append(journalBody);
+      audio?.play('last-day-of-calder:page_turn');
       drawJournal();
       return () => {
         journalBody = null;
@@ -246,11 +248,13 @@ export const loop = defineClient(loopModule, (ctx) => {
   document.body.append(white);
   ctx.on(Fade, (f) => {
     white.style.opacity = f.to === 'white' ? '1' : '0';
+    if (f.to !== 'white') ending = false;
   });
 
   ctx.on(StateChanged, (s) => {
     state = s;
     drawJournal();
+    setMusic();
   });
   ctx.on(JournalSent, (j) => {
     journal = j;
@@ -263,13 +267,51 @@ export const loop = defineClient(loopModule, (ctx) => {
     drawBoard();
   });
 
+  // The sound of the day (R39): phase music on Calder, and the placed ambience near the river, mill and square.
+  const audio = ctx.has('audio') ? ctx.use('audio') : null;
+  const NS = 'last-day-of-calder';
+  let ending = false;
+  let music: string | null = null;
+  const onCalder = () => ctx.map()?.id === `${NS}:calder`;
+  const setMusic = () => {
+    const want = onCalder() && !ending ? `${NS}:${musicFor(minutes(), state.phase)}` : null;
+    if (want === music) return;
+    music = want;
+    audio?.loop('loop-music', want);
+  };
+  ctx.onMapEnter(() => setMusic());
+  ctx.onAnyEvent((name, data) => {
+    // The ending scene plays its own music once (R31): the phase music makes way for it.
+    if (name === 'audio:play' && String((data as { id?: unknown }).id).endsWith(':music_ending')) {
+      ending = true;
+      setMusic();
+    }
+  });
+  const nextAmbient = new Map<string, number>();
+  const ambience = (nowMs: number) => {
+    const self = ctx.self();
+    const at = self === null ? undefined : ctx.entity(self)?.position;
+    if (audio === null || at === undefined || at.floor !== 0 || !onCalder()) return;
+    const hour = minutes() / 60;
+    for (const src of AMBIENT) {
+      if (src.hours !== undefined && (hour < src.hours[0] || hour >= src.hours[1])) continue;
+      if ((nextAmbient.get(src.sound) ?? 0) > nowMs) continue;
+      const near = nearestAmbient(src, at.x, at.y);
+      if (near.distance > 14) continue; // beyond every ambient sound's range
+      nextAmbient.set(src.sound, nowMs + src.every * 1000);
+      audio.play(`${NS}:${src.sound}`, { x: near.x, y: near.y, floor: 0 });
+    }
+  };
+
   let last = -1;
-  ctx.onFrame(() => {
+  ctx.onFrame((nowMs) => {
+    ambience(nowMs);
     const m = Math.floor(minutes());
     if (m === last) return;
     last = m;
     drawClock();
     drawDusk();
+    setMusic();
   });
   return {};
 });

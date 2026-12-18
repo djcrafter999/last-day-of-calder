@@ -292,6 +292,46 @@ export interface LoopApi {
   onHour(fn: (hour: number) => void): void;
 }
 
+/** The phase music for a time of day (R39, design.md "Sound of the day"): dawn 06-09, morning 09-13, afternoon 13-17, dusk 17 to the flood, then the flood. */
+export const musicFor = (minutes: number, phase: Phase): string => {
+  if (phase === 'flood') return 'music_flood';
+  if (minutes < 9 * 60) return 'music_dawn';
+  if (minutes < 13 * 60) return 'music_morning';
+  if (minutes < 17 * 60) return 'music_afternoon';
+  return 'music_dusk';
+};
+
+/** A placed ambient sound on `calder`: heard within its sound's range of the nearest tile of its areas. */
+export interface AmbientSource {
+  readonly sound: string;
+  /** Rectangles [x, y, w, h] on floor 0. */
+  readonly areas: readonly (readonly [number, number, number, number])[];
+  /** Real seconds between plays: the clip's length, so the loop is seamless. */
+  readonly every: number;
+  /** Game hours when it plays [from, to), if not all day. */
+  readonly hours?: readonly [number, number];
+}
+export const AMBIENT: readonly AmbientSource[] = [
+  // The river down from the weir and west under the Old Bridge, and the millrace (map-scripts/calder.ts).
+  { sound: 'river', areas: [[86, 0, 4, 76], [0, 72, 90, 4], [2, 66, 2, 6]], every: 10 },
+  // Corrin Mill's sluice wheel, by the millrace.
+  { sound: 'mill_wheel', areas: [[3, 64, 2, 2]], every: 6 },
+  // Market hours in the square.
+  { sound: 'crowd_murmur', areas: [[28, 44, 9, 9]], every: 12, hours: [8, 17] },
+];
+
+/** The point of a source's areas nearest to (x, y), and its distance in tiles. */
+export const nearestAmbient = (src: AmbientSource, x: number, y: number): { x: number; y: number; distance: number } => {
+  let best = { x: 0, y: 0, distance: Number.POSITIVE_INFINITY };
+  for (const [ax, ay, w, h] of src.areas) {
+    const nx = Math.max(ax, Math.min(x, ax + w - 1));
+    const ny = Math.max(ay, Math.min(y, ay + h - 1));
+    const d = Math.hypot(nx - x, ny - y);
+    if (d < best.distance) best = { x: nx, y: ny, distance: d };
+  }
+  return best;
+};
+
 declare module '@flagstone-engine/sim' {
   interface ModuleApis {
     loop: LoopApi;

@@ -60,7 +60,7 @@ export default (b: MapBuilder): string => {
     [35, 37],
   ] as const)
     m.set(x, y, TREE);
-  m.props({ properties: { lighting: { ambient: '#f4efe2' } } });
+  m.props({ properties: { music: 'last-day-of-calder:music_mere', lighting: { ambient: '#f4efe2' } } });
 
   // Where the ending (and every login while the town is sealed) arrives: below the bench (loop config mereSpawn).
   m.place({ id: 'start', type: 'spawn_point', x: CX, y: CY - 3 });

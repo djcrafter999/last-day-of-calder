@@ -13,6 +13,7 @@
     }
   ],
   "properties": {
+    "music": "last-day-of-calder:music_mere",
     "lighting": {
       "ambient": "#f4efe2"
     }
