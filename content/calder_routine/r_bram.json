@@ -1,0 +1,46 @@
+{
+  "npc": "last-day-of-calder:bram",
+  "leaving": "Cart won't load itself.",
+  "stops": [
+    {
+      "at": "06:00",
+      "place": "hollis_yard"
+    },
+    {
+      "at": "12:00",
+      "place": "pike_bar"
+    },
+    {
+      "at": "14:00",
+      "place": "hollis_yard"
+    },
+    {
+      "at": "15:30",
+      "place": "bridge_mid",
+      "when": [
+        "!s4"
+      ]
+    },
+    {
+      "at": "15:30",
+      "place": "hollis_yard",
+      "when": [
+        "s4"
+      ]
+    },
+    {
+      "at": "17:00",
+      "place": "pike_bar",
+      "when": [
+        "!s4"
+      ]
+    },
+    {
+      "at": "18:30",
+      "place": "bridge_cart",
+      "when": [
+        "s4"
+      ]
+    }
+  ]
+}

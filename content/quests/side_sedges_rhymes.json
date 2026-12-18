@@ -1,0 +1,33 @@
+{
+  "name": "Sedge's Rhymes",
+  "description": "Old Sedge sings what he sees. Every rhyme is a hint.",
+  "repeatable": false,
+  "stages": [
+    {
+      "text": "Collect all seven of Sedge's rhymes.",
+      "objectives": [
+        {
+          "custom": "rhyme",
+          "count": 7,
+          "text": "Rhymes heard"
+        }
+      ]
+    },
+    {
+      "text": "Sing them back to Sedge.",
+      "objectives": [
+        {
+          "custom": "sung",
+          "count": 1,
+          "text": "Sing to Sedge"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "title.rhyme_keeper": 1
+    }
+  },
+  "autoComplete": true
+}

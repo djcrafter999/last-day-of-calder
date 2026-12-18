@@ -49,14 +49,14 @@ scenario("Biscuit and Moll's Wager give Ada's trust and Moll's favour, gone afte
   expect(flags.get(b, 'today.wager_lost')).toBe(0);
 });
 
-scenario('The Alto Line: fetch the hymn sheets from Moll for Lettice at the post office; hymn_sheet witnessed', async (t) => {
+scenario('The Alto Line: Lettice asks at the post office, Moll has the sheets, Lettice gets them at the chapel; hymn_sheet witnessed', async (t) => {
   const world = await t.startGame(game);
   const flags = world.server.modules.use('flags');
   const alice = await world.bot('alice');
   const a = alice.self().id as EntityId;
   await say(world, alice, '13:05', 'lettice', "I'll fetch them");
   await say(world, alice, null, 'moll', 'hymn sheets came here');
-  await say(world, alice, null, 'lettice', 'Here are your hymn sheets.');
+  await say(world, alice, '13:40', 'lettice', 'Here are your hymn sheets.');
   expect(flags.get(a, 'today.lettice_trust')).toBe(1);
   expect(flags.get(a, 'memory.hymn_sheet')).toBe(2);
 });

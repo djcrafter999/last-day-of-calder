@@ -1,19 +1,84 @@
 {
   "npc": "last-day-of-calder:tamsin",
   "start": [
-    { "if": [{ "quest": "last-day-of-calder:first_bell", "is": "none" }], "to": "newcomer" },
-    { "if": [{ "quest": "last-day-of-calder:first_bell", "is": "ready" }], "to": "remember" },
-    { "if": [{ "check": "hour", "args": { "from": "06:00", "to": "10:00" } }], "to": "morning" },
-    { "if": [{ "check": "hour", "args": { "from": "10:00", "to": "17:00" } }], "to": "day" },
-    { "to": "evening" }
+    {
+      "if": [
+        {
+          "quest": "last-day-of-calder:first_bell",
+          "is": "none"
+        }
+      ],
+      "to": "newcomer"
+    },
+    {
+      "if": [
+        {
+          "quest": "last-day-of-calder:first_bell",
+          "is": "ready"
+        }
+      ],
+      "to": "remember"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "10:00"
+          }
+        }
+      ],
+      "to": "morning"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "17:00"
+          }
+        }
+      ],
+      "to": "day"
+    },
+    {
+      "to": "evening"
+    }
   ],
   "nodes": {
     "newcomer": {
       "text": "Have we met? You have the look of someone who's already had breakfast. Breakfast's at seven, bed's paid, and you look like you've seen tomorrow. Sit.",
-      "do": [{ "startQuest": "last-day-of-calder:first_bell" }, { "run": "news" }],
+      "do": [
+        {
+          "startQuest": "last-day-of-calder:first_bell"
+        },
+        {
+          "run": "news"
+        }
+      ],
       "choices": [
-        { "text": "What is this place?", "to": "place" },
-        { "text": "I'll manage.", "to": "manage" }
+        {
+          "text": "What is this place?",
+          "to": "place"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "I'll manage.",
+          "to": "manage"
+        }
       ]
     },
     "place": {
@@ -24,27 +89,75 @@
       "text": "Keep an eye on the tower clock, and keep a little book. (The clock at the top of your view is the hour; press J for your journal.) Folk here keep their hours to the minute. Be where they'll be, and listen.",
       "next": "manage"
     },
-    "manage": { "text": "Mind the step on the way out. And watch the evening from the square, if you've nothing better. It's a fine light, the last light." },
+    "manage": {
+      "text": "Mind the step on the way out. And watch the evening from the square, if you've nothing better. It's a fine light, the last light."
+    },
     "remember": {
       "text": "You've that look again. Like you've seen today before. Funny. I dreamt the water came last night. Came right up Low Lane, and I was laying breakfast for folk who'd gone.",
-      "do": [{ "completeQuest": "last-day-of-calder:first_bell" }, { "run": "witness", "args": { "secret": "tamsin_dejavu" } }],
-      "choices": [{ "text": "It did come. And it will again, unless we stop it.", "to": "remember_2" }]
+      "do": [
+        {
+          "completeQuest": "last-day-of-calder:first_bell"
+        },
+        {
+          "run": "witness",
+          "args": {
+            "secret": "tamsin_dejavu"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "It did come. And it will again, unless we stop it.",
+          "to": "remember_2"
+        }
+      ]
     },
     "remember_2": {
       "text": "Then you'd better get on, hadn't you. And you'll come back and tell me how it ends. I'd like to hear one ending, just once.",
-      "do": [{ "run": "news" }]
+      "do": [
+        {
+          "run": "news"
+        }
+      ]
     },
     "morning": {
       "text": "Same bread, same burn on the crust. I'd swear I've baked this loaf before. Eat something, {player}.",
-      "do": [{ "run": "news" }]
+      "do": [
+        {
+          "run": "news"
+        }
+      ]
     },
     "day": {
       "text": "Back already? The board's where it was. So's the kettle.",
-      "do": [{ "run": "news" }]
+      "do": [
+        {
+          "run": "news"
+        }
+      ]
     },
     "evening": {
       "text": "Evening, {player}. Get yourself somewhere high if the river's in a mood. It has been, all day.",
-      "do": [{ "run": "news" }]
+      "do": [
+        {
+          "run": "news"
+        }
+      ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

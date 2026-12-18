@@ -117,6 +117,18 @@
           "to": "mended"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -135,6 +147,18 @@
             }
           ],
           "to": "tobin_out"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
         },
         {
           "text": "Goodbye."
@@ -165,6 +189,18 @@
           "to": "look"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -183,6 +219,18 @@
       "text": "The lamp's lit. He'll see it from the river. Don't you tell me he won't.",
       "choices": [
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -191,12 +239,27 @@
       "text": "Up the hill, lamp and all. It feels like the right place for it.",
       "choices": [
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
     },
     "mended": {
       "text": "I sleep now. The lamp goes up the hill tonight, with the rest of us."
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

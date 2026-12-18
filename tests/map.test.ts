@@ -46,3 +46,20 @@ scenario('map: a player walks from the square to the weir in 20-25 real seconds'
   expect(seconds).toBeGreaterThanOrEqual(20);
   expect(seconds).toBeLessThanOrEqual(25);
 });
+
+scenario('map: a player walks from the square to the hill gate in 10-13 real seconds, and up to the chapel loft by its stairs', async (t) => {
+  const world = await t.startGame(game);
+  const schedule = world.server.modules.use('schedule');
+  const square = schedule.place('square')!;
+  const gate = schedule.place('hill_gate')!;
+  const loft = schedule.place('chapel_loft')!;
+  const alice = await world.bot('alice');
+  expect(await alice.moveTo(square.x, square.y)).toEqual({ ok: true });
+  const start = world.server.world.tick;
+  expect(await alice.moveTo(gate.x, gate.y)).toEqual({ ok: true });
+  const seconds = (world.server.world.tick - start) / world.server.world.tickRate;
+  expect(seconds).toBeGreaterThanOrEqual(10);
+  expect(seconds).toBeLessThanOrEqual(13);
+  expect(await alice.moveTo(loft.x - 1, loft.y, loft.floor)).toEqual({ ok: true });
+  expect(alice.self().floor).toBe(1);
+});

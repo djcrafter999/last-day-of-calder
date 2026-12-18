@@ -22,6 +22,38 @@
       "text": "Moll Dunning, and this is the Crooked Pike, and no, the pike isn't crooked, the landlord was. What'll it be?",
       "choices": [
         {
+          "text": "Do you have the Hollis ring?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "14:30"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
           "text": "Lettice says her hymn sheets came here.",
           "if": [
             {
@@ -63,6 +95,18 @@
             }
           ],
           "to": "favour"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
         },
         {
           "text": "Goodbye."
@@ -110,6 +154,18 @@
             }
           ],
           "to": "favour"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
         },
         {
           "text": "Goodbye."
@@ -251,6 +307,18 @@
           "to": "lost"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -266,6 +334,12 @@
     },
     "favour": {
       "text": "Say the word and I'll have the warden off that window at a quarter to twelve. Cellar trouble. There's always cellar trouble."
+    },
+    "ring": {
+      "text": "Bess's mother's. Pawned, not sold. It's in my strongbox, and it stays there till the debt's paid. I'm not a monster."
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

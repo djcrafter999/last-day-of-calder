@@ -46,6 +46,7 @@ export const SecretSchema = z.strictObject({
     .describe('Per-variant place and window (R33); the Cycle seed picks one.'),
   board: z.string().describe('What the board and journal say about it.'),
   remember: z.string().describe('The system line on a new memory: "You will remember this: ...".'),
+  sets: z.string().optional().describe('A flag the witness also gets (e.g. today.saw_breach).'),
 });
 export type Secret = z.output<typeof SecretSchema>;
 
@@ -78,7 +79,16 @@ export const MomentSchema = z.strictObject({
   ...Window,
   quest: z.string().describe('The quest whose stage the moment completes.'),
   advances: z.string().describe('The custom objective it advances.'),
-  marks: z.array(z.strictObject({ place: z.string(), playerOnly: z.boolean().default(false), npc: z.string().optional() })).min(1),
+  marks: z
+    .array(
+      z.strictObject({
+        place: z.string(),
+        playerOnly: z.boolean().default(false),
+        npc: z.string().optional(),
+        ready: z.boolean().default(false).describe('The player at this mark must first pick the moment choice (action moment_ready).'),
+      }),
+    )
+    .min(1),
   helpers: z.number().int().min(0).default(0).describe('How many marks helpers may hold.'),
   players: z.number().int().min(1).default(1).describe('Different players needed.'),
 });

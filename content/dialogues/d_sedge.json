@@ -10,12 +10,83 @@
           "to": "mean"
         },
         {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
     },
     "mean": {
       "text": "Means listen, young 'un. Sedge sings what Sedge sees. Stand by me a while and you'll hear the rest of it."
+    },
+    "collect": {
+      "text": "All of 'em? Seven rhymes, seven places, seven hours. Stand where Sedge stands and you'll have 'em."
+    },
+    "sung": {
+      "text": "You've got 'em all! Every word. You're a Rhyme-Keeper now, young 'un. Sing 'em loud."
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

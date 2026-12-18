@@ -46,6 +46,18 @@
       "text": "Morning. Flour in the air, debt in the post. Not now, friend. I've a letter to read and no wish to read it.",
       "choices": [
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -53,6 +65,18 @@
     "pike": {
       "text": "Half a pint and a quiet corner, that's all I ask of noon.",
       "choices": [
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
         {
           "text": "Goodbye."
         }
@@ -121,6 +145,18 @@
           "to": "mended"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -163,6 +199,18 @@
           "to": "open"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -177,6 +225,9 @@
           }
         }
       ]
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

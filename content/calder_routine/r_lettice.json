@@ -4,15 +4,31 @@
   "stops": [
     {
       "at": "06:00",
-      "place": null
+      "place": "chapel"
+    },
+    {
+      "at": "07:00",
+      "place": "chapel_yard"
+    },
+    {
+      "at": "07:30",
+      "place": "chapel"
     },
     {
       "at": "12:45",
       "place": "post_office"
     },
     {
-      "at": "14:30",
-      "place": null
+      "at": "13:30",
+      "place": "chapel"
+    },
+    {
+      "at": "17:00",
+      "place": "tower_base"
+    },
+    {
+      "at": "18:00",
+      "place": "chapel"
     }
   ]
 }

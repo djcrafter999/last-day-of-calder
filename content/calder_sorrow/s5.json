@@ -1,0 +1,26 @@
+{
+  "name": "The Warden's Shame",
+  "quest": "last-day-of-calder:s5_wardens_shame",
+  "gate": "weir_crack",
+  "requires": [
+    "s1",
+    "s2"
+  ],
+  "today": [
+    "breach_and_warden",
+    "osric_confessed"
+  ],
+  "overrides": {
+    "breach_and_warden": [
+      {
+        "npc": "last-day-of-calder:osric",
+        "stops": [
+          {
+            "at": "now",
+            "place": "square_well"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "from": "16:00",
+  "to": "16:15",
+  "quest": "last-day-of-calder:s4_twins_quarrel",
+  "advances": "twins_met",
+  "marks": [
+    {
+      "place": "bridge_mid",
+      "npc": "last-day-of-calder:bram",
+      "ready": true
+    },
+    {
+      "place": "chapel_steps",
+      "npc": "last-day-of-calder:bess",
+      "ready": true
+    }
+  ],
+  "players": 2
+}

@@ -14,6 +14,106 @@
           ]
         },
         {
+          "text": "Take it to heart: A clock gear jams the bell's clapper.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "bell_jammed"
+              }
+            },
+            {
+              "flag": "memory.bell_jammed",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "bell_jammed"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Bess pawned the ring to pay Bram's debt.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "bess_truth"
+              }
+            },
+            {
+              "flag": "memory.bess_truth",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "bess_truth"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Bram says Bess sold their mother's ring.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "bram_ring"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "bram_ring"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: The spillway breaches at six.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "breach_seen"
+              }
+            },
+            {
+              "flag": "memory.breach_seen",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "breach_seen"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Biscuit the cat sleeps in the chapel loft after two.",
           "if": [
             {
@@ -58,6 +158,31 @@
               "run": "hear",
               "args": {
                 "secret": "dead_letter"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Elias wedges something in the bell at seven.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "elias_jams"
+              }
+            },
+            {
+              "flag": "memory.elias_jams",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "elias_jams"
               }
             }
           ],
@@ -214,6 +339,31 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: The bell rang six this morning, then nothing.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            },
+            {
+              "flag": "memory.lettice_bell",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Maren's lamp is for Tobin, three years gone.",
           "if": [
             {
@@ -264,6 +414,31 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: Osric spent the repair money.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "osric_repairs"
+              }
+            },
+            {
+              "flag": "memory.osric_repairs",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "osric_repairs"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Osric watches the bridge from the Pike's window.",
           "if": [
             {
@@ -283,6 +458,31 @@
               "run": "hear",
               "args": {
                 "secret": "osric_watch"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Pip fell from the belfry last spring.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "pip_fall"
+              }
+            },
+            {
+              "flag": "memory.pip_fall",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "pip_fall"
               }
             }
           ],
@@ -339,6 +539,56 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: Sedge's rhyme of the bell: \"A gear in the bell's mouth, a boy who will not climb; find his boat, free the tongue, and he'll ring it on time.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_bell"
+              }
+            },
+            {
+              "flag": "memory.rhyme_bell",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_bell"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Sedge's rhyme of the clock: \"The clockmaker's girl is packed for the boat; the baker holds her goodbye in a folded note.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_clock"
+              }
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_clock"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Sedge's rhyme of the lamp: \"A lamp for a man who's gone downriver; the river kept his letter, and a cat keeps the keeper.\"",
           "if": [
             {
@@ -364,6 +614,31 @@
           "to": "board"
         },
         {
+          "text": "Take it to heart: Sedge's rhyme of the letter: \"A letter on the bridge at noon, a warden at the glass; call the watcher to his cellar, and the post will pass.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_letter"
+              }
+            },
+            {
+              "flag": "memory.rhyme_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_letter"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
           "text": "Take it to heart: Sedge's rhyme of the mill: \"The miller reads at seven what the guild has writ; the hand that wrote it practised it.\"",
           "if": [
             {
@@ -383,6 +658,81 @@
               "run": "hear",
               "args": {
                 "secret": "rhyme_mill"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Sedge's rhyme of the twins: \"A ring was pawned and never sold, a sister kept it dark; at four the bridge, at four the steps: two hearts, and two marks.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_twins"
+              }
+            },
+            {
+              "flag": "memory.rhyme_twins",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_twins"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Sedge's rhyme of the weir: \"I hold the whole river and I am made of stone; I weep at eight, I break at six, and the warden spent my own.\"",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "rhyme_weir"
+              }
+            },
+            {
+              "flag": "memory.rhyme_weir",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "rhyme_weir"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: The ring was pawned, not sold.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "ring_found"
+              }
+            },
+            {
+              "flag": "memory.ring_found",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "ring_found"
               }
             }
           ],
@@ -458,6 +808,31 @@
               "run": "hear",
               "args": {
                 "secret": "tobin_last_crossing"
+              }
+            }
+          ],
+          "to": "board"
+        },
+        {
+          "text": "Take it to heart: Pip's boat is caught on the sluice grate.",
+          "if": [
+            {
+              "check": "pinned",
+              "args": {
+                "secret": "toy_boat"
+              }
+            },
+            {
+              "flag": "memory.toy_boat",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "run": "hear",
+              "args": {
+                "secret": "toy_boat"
               }
             }
           ],

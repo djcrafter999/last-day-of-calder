@@ -99,6 +99,22 @@ export default (b: MapBuilder): string => {
   // Crowds: market folk in the square, neighbours on Low Lane (three each).
   m.place({ id: 'crowd_market', type: 'npc_spawner', x: 31, y: 49, props: { npc: 'last-day-of-calder:crowd_market', count: 3, radius: 4 } });
   m.place({ id: 'crowd_lowtown', type: 'npc_spawner', x: 30, y: 66, props: { npc: 'last-day-of-calder:crowd_lowtown', count: 3, radius: 3 } });
+  // Elias's gear bench (the workshop) and the jammed bell (the belfry), for S6.
+  m.place({
+    id: 'gear_bench',
+    type: 'calder_object',
+    x: 41,
+    y: 31,
+    props: { object: 'gear_bench', dialogue: 'last-day-of-calder:d_gear_bench', sprite: 'last-day-of-calder:objects', animation: 'bench', name: "Elias's gear bench" },
+  });
+  m.place({
+    id: 'belfry_bell',
+    type: 'calder_object',
+    x: 31,
+    y: 39,
+    floor: 2,
+    props: { object: 'belfry_bell', dialogue: 'last-day-of-calder:d_belfry_bell', sprite: 'last-day-of-calder:objects', animation: 'bell', name: 'The Tide Bell' },
+  });
   m.place({
     id: 'wakers_board',
     type: 'calder_object',
@@ -199,6 +215,7 @@ export default (b: MapBuilder): string => {
 
   // The Old Bridge's middle, and the ferry: the landing on the north bank and Gideon's hut.
   mark(m, 'bridge_mid', 48, 73);
+  mark(m, 'bridge_cart', 51, 71); // where the Hollis cart waits once S4 is mended
   m.rect(62, 69, 6, 3, PLANKS); // the landing stage
   building(m, 66, 62, 6, 6, [[66, 65]]);
   mark(m, 'ferry_landing', 64, 70);
@@ -234,6 +251,18 @@ export default (b: MapBuilder): string => {
   listen('listen_dead_letter_a', 'dead_letter', 43, 53, 3, 0, 'A');
   listen('listen_dead_letter_b', 'dead_letter', 68, 64, 3, 0, 'B');
   listen('listen_cat_in_loft', 'cat_in_loft', 56, 38, 3, 1);
+  // M3 secrets.
+  listen('listen_bram_ring', 'bram_ring', 60, 61, 5);
+  listen('listen_bess_truth', 'bess_truth', 54, 39, 5);
+  listen('listen_breach_seen', 'breach_seen', 84, 3, 3);
+  listen('listen_pip_fall', 'pip_fall', 51, 44, 5);
+  listen('listen_elias_jams', 'elias_jams', 32, 38, 3, 2);
+  listen('listen_toy_boat', 'toy_boat', 4, 67, 3);
+  listen('listen_rhyme_letter', 'rhyme_letter', 48, 73, 5);
+  listen('listen_rhyme_twins', 'rhyme_twins', 64, 70, 5);
+  listen('listen_rhyme_weir', 'rhyme_weir', 32, 66, 5);
+  listen('listen_rhyme_bell', 'rhyme_bell', 34, 50, 5);
+  listen('listen_rhyme_clock', 'rhyme_clock', 72, 45, 5);
 
   // The flood (R3): three waves over Low Town, nearest the river first. Walls and the river stay as they are.
   for (const [wave, y, h] of [

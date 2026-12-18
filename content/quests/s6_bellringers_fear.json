@@ -1,0 +1,53 @@
+{
+  "name": "The Bellringer's Fear",
+  "description": "The bell rang six this morning, then nothing. Pip could ring it, if he'd climb.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Find out why the bell won't ring.",
+      "objectives": [
+        {
+          "flag": "memory.bell_jammed",
+          "count": 1,
+          "text": "Know what jams the bell"
+        }
+      ]
+    },
+    {
+      "text": "Free the clapper: take Elias's gear key while he is out, then work the gear loose in the belfry.",
+      "objectives": [
+        {
+          "custom": "clapper_freed",
+          "count": 1,
+          "text": "The clapper is free"
+        }
+      ]
+    },
+    {
+      "text": "Win Pip's trust.",
+      "objectives": [
+        {
+          "flag": "today.pip_trust",
+          "count": 1,
+          "text": "Pip trusts you"
+        }
+      ]
+    },
+    {
+      "text": "Ring at seven: one of you with Pip at the tower base, one in the belfry.",
+      "objectives": [
+        {
+          "custom": "pip_rang",
+          "count": 1,
+          "text": "Pip rings the bell"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s6": 1
+    }
+  },
+  "autoComplete": true
+}

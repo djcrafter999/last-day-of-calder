@@ -1,14 +1,38 @@
 {
   "npc": "last-day-of-calder:sedge",
-  "leaving": "Tide's turning. Sedge must go.",
+  "leaving": "Sedge has songs to be somewhere else for.",
   "stops": [
     {
       "at": "06:00",
       "place": "low_lane"
     },
     {
+      "at": "09:00",
+      "place": "bridge_mid"
+    },
+    {
       "at": "11:00",
       "place": "pike_bar"
+    },
+    {
+      "at": "13:00",
+      "place": "ferry_landing"
+    },
+    {
+      "at": "15:00",
+      "place": "low_lane"
+    },
+    {
+      "at": "17:00",
+      "place": "square_well"
+    },
+    {
+      "at": "19:00",
+      "place": "rookery_path"
+    },
+    {
+      "at": "19:40",
+      "place": "rookery_hill"
     }
   ]
 }

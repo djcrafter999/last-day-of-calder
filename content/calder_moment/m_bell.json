@@ -1,0 +1,17 @@
+{
+  "from": "18:55",
+  "to": "19:05",
+  "quest": "last-day-of-calder:s6_bellringers_fear",
+  "advances": "pip_rang",
+  "marks": [
+    {
+      "place": "tower_base",
+      "npc": "last-day-of-calder:pip",
+      "ready": true
+    },
+    {
+      "place": "belfry"
+    }
+  ],
+  "players": 2
+}

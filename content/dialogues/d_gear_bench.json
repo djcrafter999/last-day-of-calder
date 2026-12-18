@@ -1,0 +1,66 @@
+{
+  "start": "bench",
+  "nodes": {
+    "bench": {
+      "text": "Elias's bench: gears, springs, a jeweller's glass, and a ring of keys on a nail.",
+      "choices": [
+        {
+          "text": "Take the gear key.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s6_bellringers_fear",
+              "is": "active"
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 4
+              },
+              "not": true
+            },
+            {
+              "flag": "today.has_gear_key",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_gear_key"
+            }
+          ],
+          "to": "taken"
+        },
+        {
+          "text": "(Elias is right here. Not now.)",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s6_bellringers_fear",
+              "is": "active"
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 4
+              }
+            }
+          ],
+          "to": "watched"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "taken": {
+      "text": "You lift the key from the nail. It is warm from the lamp."
+    },
+    "watched": {
+      "text": "Elias looks up from his work. You look at the ceiling."
+    }
+  }
+}

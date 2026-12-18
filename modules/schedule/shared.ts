@@ -73,6 +73,8 @@ export interface ScheduleApi {
   resetAll(): void;
   /** Puts every townsperson at its stop for now, keeping today overrides (after the clock jumps). */
   placeAll(): void;
+  /** Walks any NPC on the town map (a crowd member, say) to beside a place mark. */
+  walkTo(entity: import('@flagstone-engine/schema').EntityId, place: string): boolean;
 }
 
 declare module '@flagstone-engine/sim' {

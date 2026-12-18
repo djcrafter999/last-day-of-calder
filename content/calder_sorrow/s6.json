@@ -1,0 +1,27 @@
+{
+  "name": "The Bellringer's Fear",
+  "quest": "last-day-of-calder:s6_bellringers_fear",
+  "gate": "pip_fall",
+  "requires": [],
+  "today": [
+    "clapper_freed",
+    "pip_rang"
+  ],
+  "overrides": {
+    "pip_rang": [
+      {
+        "npc": "last-day-of-calder:pip",
+        "stops": [
+          {
+            "at": "now",
+            "place": "belfry"
+          },
+          {
+            "at": "19:15",
+            "place": "routine"
+          }
+        ]
+      }
+    ]
+  }
+}

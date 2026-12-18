@@ -1,0 +1,43 @@
+{
+  "name": "The Warden's Shame",
+  "description": "The weir weeps and Osric did nothing. Make the town hear why.",
+  "repeatable": true,
+  "stages": [
+    {
+      "text": "Learn what Osric did with the repair money.",
+      "objectives": [
+        {
+          "flag": "memory.osric_repairs",
+          "count": 1,
+          "text": "Know where the repair money went"
+        }
+      ]
+    },
+    {
+      "text": "Two places at six: one of you at the spillway, one at the Pike with Osric.",
+      "objectives": [
+        {
+          "custom": "breach_and_warden",
+          "count": 1,
+          "text": "See the breach and face the warden"
+        }
+      ]
+    },
+    {
+      "text": "Make the town hear it: Osric at the square well, before twenty to seven.",
+      "objectives": [
+        {
+          "custom": "osric_confessed",
+          "count": 1,
+          "text": "Osric confesses"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "flags": {
+      "deed.s5": 1
+    }
+  },
+  "autoComplete": true
+}

@@ -1,0 +1,44 @@
+{
+  "name": "The Twins' Quarrel",
+  "quest": "last-day-of-calder:s4_twins_quarrel",
+  "gate": "bram_ring",
+  "requires": [],
+  "today": [
+    "twins_met",
+    "twins_reconciled"
+  ],
+  "helper": {
+    "npc": "last-day-of-calder:bram",
+    "place": "bridge_mid"
+  },
+  "overrides": {
+    "twins_met": [
+      {
+        "npc": "last-day-of-calder:bram",
+        "stops": [
+          {
+            "at": "now",
+            "place": "square_well"
+          },
+          {
+            "at": "18:00",
+            "place": "routine"
+          }
+        ]
+      },
+      {
+        "npc": "last-day-of-calder:bess",
+        "stops": [
+          {
+            "at": "now",
+            "place": "square_well"
+          },
+          {
+            "at": "18:00",
+            "place": "routine"
+          }
+        ]
+      }
+    ]
+  }
+}

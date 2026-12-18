@@ -1,0 +1,17 @@
+{
+  "from": "18:00",
+  "to": "18:10",
+  "quest": "last-day-of-calder:s5_wardens_shame",
+  "advances": "breach_and_warden",
+  "marks": [
+    {
+      "place": "spillway"
+    },
+    {
+      "place": "pike_bar",
+      "npc": "last-day-of-calder:osric",
+      "ready": true
+    }
+  ],
+  "players": 2
+}

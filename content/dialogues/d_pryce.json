@@ -29,6 +29,50 @@
       "text": "Augustin Pryce, of the guild. I'm busy, as you see. Paper is paper.",
       "choices": [
         {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -70,6 +114,18 @@
           "to": "bluff"
         },
         {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -91,6 +147,12 @@
     },
     "torn_2": {
       "text": "(He tears the note in half, then again, and walks off toward the guild hall without looking back.)"
+    },
+    "ring": {
+      "text": "The Hollis ring? Moll put it up as surety against her guild dues. Pawned, not sold. I keep very good books."
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }

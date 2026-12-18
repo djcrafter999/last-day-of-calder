@@ -5,6 +5,20 @@ import { BoardIntent, BoardSent, JournalSent, type LoopState, type MemoryLine, S
 type Journal = z.output<(typeof JournalSent)['schema']>;
 type Board = z.output<(typeof BoardSent)['schema']>;
 
+/** Today flags as plain notes (the journal's Today tab). */
+const TODAY: Record<string, string> = {
+  ada_trust: 'Ada trusts you today.',
+  moll_favour: 'Moll owes you a favour.',
+  lettice_trust: 'Lettice trusts you today.',
+  pip_trust: 'Pip trusts you today.',
+  has_dead_letter: "You carry Tobin's letter.",
+  has_gear_key: "You carry Elias's gear key.",
+  has_note: "You carry Wren's note.",
+  has_parcel: "You carry Lettice's hymn sheets.",
+  saw_breach: 'You saw the spillway breach.',
+  wager_lost: "You lost Moll's wager.",
+};
+const TITLES: Record<string, string> = { rhyme_keeper: 'Rhyme-Keeper', last_bell: 'Ringer of the Last Bell', keeper: 'Keeper of Calder' };
 const SORROWS: Record<string, string> = {
   first: 'The First Bell',
   s1: "The Miller's Debt",
@@ -140,15 +154,20 @@ export const loop = defineClient(loopModule, (ctx) => {
       }
     } else if (tab === 'today') {
       list.append(el('p', 'font-style:italic;', 'What you carry today is gone at the flood.'));
-      for (const t of journal.today) list.append(el('div', '', `• ${t.replace(/_/g, ' ')}`));
+      if (journal.today.length === 0) list.append(el('div', 'font-style:italic;', 'Nothing yet today.'));
+      for (const t of journal.today) list.append(el('div', '', `• ${TODAY[t] ?? t.replace(/_/g, ' ')}`));
     } else {
       list.append(el('div', '', `Cycle ${state.cycle}, loop ${state.loop}. The water comes at ${state.floodHour}.`));
       list.append(el('h4', 'margin:8px 0 2px;', 'Mended'));
       if (state.mended.length === 0) list.append(el('div', 'font-style:italic;', 'Nothing yet.'));
       for (const s of state.mended) list.append(el('div', '', `• ${SORROWS[s] ?? s}`));
+      if (journal.deeds.length > 0) {
+        list.append(el('h4', 'margin:8px 0 2px;', 'Your deeds'));
+        for (const d of journal.deeds) list.append(el('div', '', `• You helped mend ${SORROWS[d] ?? (d === 'last_bell' ? 'the Last Bell' : d)}`));
+      }
       if (journal.titles.length > 0) {
         list.append(el('h4', 'margin:8px 0 2px;', 'Titles'));
-        for (const t of journal.titles) list.append(el('div', '', `• ${t.replace(/_/g, ' ')}`));
+        for (const t of journal.titles) list.append(el('div', '', `• ${TITLES[t] ?? t.replace(/_/g, ' ')}`));
       }
     }
     journalBody.append(list);
@@ -210,6 +229,12 @@ export const loop = defineClient(loopModule, (ctx) => {
         boardBody = null;
       };
     },
+  });
+  // T turns the journal's page while it is open (the tabs are also buttons).
+  ctx.bind('KeyT', 'Journal: next tab', () => {
+    if (journalBody === null) return;
+    tab = tab === 'memories' ? 'today' : tab === 'today' ? 'town' : 'memories';
+    drawJournal();
   });
   ctx.bind('KeyB', "Wakers' Board", () => {
     if (boardPanel.isOpen) boardPanel.close();

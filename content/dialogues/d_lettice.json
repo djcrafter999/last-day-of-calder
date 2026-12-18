@@ -1,6 +1,34 @@
 {
   "npc": "last-day-of-calder:lettice",
-  "start": "post",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:45",
+            "to": "13:30"
+          }
+        }
+      ],
+      "to": "post"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:00"
+          }
+        }
+      ],
+      "to": "tower"
+    },
+    {
+      "to": "chapel"
+    }
+  ],
   "nodes": {
     "post": {
       "text": "My hymn sheets went to the Pike. The Pike! Forty hymns among the ale.",
@@ -19,6 +47,29 @@
           ],
           "to": "fetch"
         },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "fetch": {
+      "text": "Would you? Moll will have them behind the bar, if she hasn't used them for coasters. Bring them to the chapel by half past two."
+    },
+    "chapel": {
+      "text": "Lettice Crane, choir mistress, for my sins. Mind the font, it leaks.",
+      "choices": [
         {
           "text": "Here are your hymn sheets.",
           "if": [
@@ -55,15 +106,135 @@
           "to": "thanks"
         },
         {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
           "text": "Goodbye."
         }
       ]
     },
-    "fetch": {
-      "text": "Would you? Moll will have them behind the bar, if she hasn't used them for coasters."
+    "tower": {
+      "text": "I come and look at it every evening. Silly. It won't ring for looking.",
+      "choices": [
+        {
+          "text": "What happened to the bell?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            }
+          ],
+          "to": "bell"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "There'll be water tonight. Will you come up Rookery Hill at seven?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "to": "warn_soon"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "bell": {
+      "text": "It rang six this morning, then nothing. Like a tongue cut out."
+    },
+    "s6": {
+      "text": "Pip? After last spring? ...He would, for someone he trusted. If the bell would ring at all. Something's wrong in that belfry, and Elias won't hear of it."
     },
     "thanks": {
       "text": "Bless you. The alto line's the hard one, you know. Pip used to sing it, before he fell from the belfry last spring. He won't go near the tower now."
+    },
+    "pip": {
+      "text": "You fell once, Pip Asher, once, I tell him. He was ringing the six o'clock and missed a rung. Broke his arm and his nerve. He watches the tower every evening, from the bottom."
+    },
+    "warn_soon": {
+      "text": "Up the hill? At seven? ...Ask me again once the bell's been rung. I'll think on it."
     }
   }
 }
