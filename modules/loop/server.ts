@@ -1035,6 +1035,21 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     },
   });
   ctx.command({
+    name: 'loop:guide',
+    role: 'player',
+    usage: '',
+    description: 'How to play, in short (press H for the whole guide).',
+    run: () => ({
+      ok: true,
+      output: [
+        'Every loop runs from 06:00 to the flood at 20:00; then everyone wakes at six again. You keep your memories; the town forgets.',
+        'Overhear and ask about secrets, use them to mend the seven sorrows; a mended sorrow stays mended for the Cycle.',
+        "Keys: E talk, J journal (T turns the page), B the Wakers' Board (near it), H the guide, Enter chat, / commands.",
+        'Commands: /loop:plan <text> posts your plan on the board; /loop:hour tells the time and the flood hour.',
+      ].join('\n'),
+    }),
+  });
+  ctx.command({
     name: 'loop:hour',
     role: 'player',
     usage: '',

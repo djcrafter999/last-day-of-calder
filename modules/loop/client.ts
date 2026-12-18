@@ -1,5 +1,6 @@
 import { defineClient } from '@flagstone-engine/client';
 import type { z } from '@flagstone-engine/schema';
+import { renderGuide } from './guide.ts';
 import { BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
@@ -45,7 +46,34 @@ const el = (tag: string, style = '', text?: string) => {
 
 const where = (m: MemoryLine) => `${m.place.replace(/_/g, ' ')}, ${m.from}-${m.to}`;
 
+// On the login page (before any module starts): a "How to play" link that opens the guide.
+if (typeof document !== 'undefined' && document.getElementById('calder-guide-link') === null) {
+  const overlay = el('div', 'position:fixed;inset:0;background:rgba(20,18,14,0.6);display:none;z-index:30;align-items:center;justify-content:center;');
+  const card = el('div', `${PAPER}padding:14px 18px;width:min(560px,90vw);max-height:80vh;overflow-y:auto;font-size:14px;line-height:1.4;position:relative;`);
+  const close = el('button', 'position:absolute;top:8px;right:10px;font-family:Georgia,serif;cursor:pointer;', 'Close');
+  close.addEventListener('click', () => {
+    overlay.style.display = 'none';
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.style.display = 'none';
+  });
+  card.append(close, renderGuide());
+  overlay.append(card);
+  const link = el('a', `${PAPER}position:fixed;left:12px;bottom:12px;padding:6px 12px;z-index:25;cursor:pointer;text-decoration:none;`, 'How to play');
+  link.id = 'calder-guide-link';
+  link.setAttribute('href', '#guide');
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    overlay.style.display = 'flex';
+  });
+  const add = () => document.body.append(link, overlay);
+  if (document.body === null) document.addEventListener('DOMContentLoaded', add);
+  else add();
+}
+
 export const loop = defineClient(loopModule, (ctx) => {
+  // In the game, H opens the guide: the login page's link steps aside.
+  document.getElementById('calder-guide-link')?.remove();
   let state: LoopState = { cycle: 1, loop: 1, floodHour: '20:00', phase: 'day', mended: [] };
   let journal: Journal = { memories: [], today: [], deeds: [], titles: [] };
   let board: Board = { pins: [], mended: [], plans: [], warned: 0, open: false };
@@ -239,6 +267,20 @@ export const loop = defineClient(loopModule, (ctx) => {
   ctx.bind('KeyB', "Wakers' Board", () => {
     if (boardPanel.isOpen) boardPanel.close();
     else void ctx.send(BoardIntent, {});
+  });
+
+  // The player guide (H; #68).
+  ctx.panel({
+    id: 'loop-guide',
+    title: 'Guide',
+    key: 'KeyH',
+    position: 'center',
+    mount: (root) => {
+      const body = el('div', `${PAPER}padding:14px 18px;width:520px;max-height:70vh;overflow-y:auto;font-size:14px;line-height:1.4;`);
+      body.append(renderGuide());
+      root.append(body);
+      return () => undefined;
+    },
   });
 
   // The ending's white fade (R31).

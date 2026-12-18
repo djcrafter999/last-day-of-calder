@@ -289,7 +289,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   to run its filter on other text yet: flagstone-engine#9, so the loop
   module copies the built-in one). Chat blocks a short list of strong
   swear words and allows 5 lines per 5 seconds.
-  `/hour` tells the time, the loop and the flood hour.
+  `/hour` tells the time, the loop and the flood hour; `/guide` sums up
+  how to play.
   (The engine makes a module's commands start with its id, so for now
   they are typed `/loop:plan` and `/loop:hour`; flagstone-engine#8 asks
   for short aliases.)
@@ -497,6 +498,12 @@ Client panels from the `loop` module: the clock HUD (top centre), the
 journal (J) with three tabs (Memories, Today, The Town; T turns the page), and the board
 panel. The quest tracker (top right) and quest log (L) are the quests
 module's own.
+
+The player guide is `docs/player-guide.md`. The client bundles it (a
+Vite `?raw` import) and draws it as plain elements, never as HTML: H
+opens it in the game, and a "How to play" link on the login page opens
+it before logging in. `/help` lists the player commands with a line
+each; `/loop:guide` sums the game up in four lines.
 
 ### Sound of the day
 
