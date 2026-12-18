@@ -1,8 +1,12 @@
+import type {} from '@flagstone-engine/audio/shared';
 import type {} from '@flagstone-engine/chat/shared';
 import type { DialogueScope } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/lighting/shared';
+import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/quests/shared';
+import type { EntityId, MapId } from '@flagstone-engine/schema';
+import type { MapInstance } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
 import { defineServer } from '@flagstone-engine/server';
 import {
@@ -93,6 +97,48 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const broadcast = () => ctx.notify(StateChanged, state(), 'all');
   ctx.onPlayerArrive((_instance, entity) => ctx.notify(StateChanged, state(), [entity]));
 
+  const NS = config.map.split(':')[0] ?? '';
+  const town = (): MapInstance | undefined => ctx.world.instance(config.map as MapId);
+  const play = (sound: string) => {
+    if (ctx.has('audio')) ctx.use('audio').play(`${NS}:${sound}`, null);
+  };
+
+  // The flood (R3): waves of walkable water over Low Town, and the Drowned Clockmaker in the belfry.
+  const laid = new Set<number>();
+  let clockmaker: EntityId | null = null;
+  const layWave = (instance: MapInstance, wave: number) => {
+    laid.add(wave);
+    for (const p of ctx.placed('calder_flood')) {
+      if (p.mapId !== config.map || p.props.wave !== wave) continue;
+      const floor = p.entity.floor ?? 0;
+      for (let y = p.entity.y; y < p.entity.y + p.props.height; y++)
+        for (let x = p.entity.x; x < p.entity.x + p.props.width; x++)
+          if (!instance.grid.blocksMove(x, y, floor)) instance.setTile(x, y, floor, p.props.layer, p.props.tile);
+    }
+    play('water_rise');
+  };
+  const flood = (instance: MapInstance, m: number) => {
+    const elapsed = m - floodStart();
+    if (laid.size === 0) {
+      play('flood_roar');
+      const belfry = schedule.place('belfry');
+      if (belfry !== undefined && ctx.has('npc')) {
+        clockmaker = ctx.use('npc').spawn(instance, `${NS}:drowned_clockmaker`, belfry);
+        if (clockmaker !== null) lighting.setLight(clockmaker, { radius: 3, color: '#80c0ff', intensity: 1, flicker: 0.1 });
+      }
+    }
+    config.waveMinutes.forEach((at, i) => {
+      if (elapsed >= at && !laid.has(i + 1)) layWave(instance, i + 1);
+    });
+  };
+  /** Takes the water and the Drowned Clockmaker away (reset steps 4 and 5). */
+  const drain = (instance: MapInstance) => {
+    for (const t of instance.tileOverrides()) instance.clearTile(t.x, t.y, t.floor, t.layer);
+    laid.clear();
+    if (clockmaker !== null && ctx.has('npc') && instance.entities.exists(clockmaker)) ctx.use('npc').despawn(clockmaker);
+    clockmaker = null;
+  };
+
   const resetListeners: ((loop: number) => void)[] = [];
   const hourListeners: ((hour: number) => void)[] = [];
 
@@ -103,6 +149,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     w.moments_done = [];
     w.helpers = {};
     w.plans = {};
+    const instance = town();
+    if (instance !== undefined) drain(instance);
     lighting.setTime(config.dayStart);
     schedule.resetAll();
     w.loop += 1;
@@ -135,6 +183,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         for (const fn of hourListeners) fn(hour);
       }
       const phase = phaseAt(m);
+      if (phase === 'flood') flood(instance, m);
       if (phase !== lastPhase) {
         lastPhase = phase;
         broadcast();

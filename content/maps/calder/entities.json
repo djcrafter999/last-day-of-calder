@@ -59,5 +59,8 @@
   {"id":"mark_pike_backroom","type":"calder_mark","x":45,"y":60,"props":{"place":"pike_backroom"}},
   {"id":"mark_pike_window","type":"calder_mark","x":38,"y":63,"props":{"place":"pike_window"}},
   {"id":"mark_weir_bank","type":"calder_mark","x":84,"y":9,"props":{"place":"weir_bank"}},
-  {"id":"mark_low_lane","type":"calder_mark","x":32,"y":66,"props":{"place":"low_lane"}}
+  {"id":"mark_low_lane","type":"calder_mark","x":32,"y":66,"props":{"place":"low_lane"}},
+  {"id":"flood_1","type":"calder_flood","x":0,"y":66,"props":{"wave":1,"width":86,"height":6,"tile":14}},
+  {"id":"flood_2","type":"calder_flood","x":0,"y":60,"props":{"wave":2,"width":86,"height":6,"tile":14}},
+  {"id":"flood_3","type":"calder_flood","x":0,"y":55,"props":{"wave":3,"width":86,"height":5,"tile":14}}
 ]

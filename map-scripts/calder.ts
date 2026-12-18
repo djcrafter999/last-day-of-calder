@@ -164,6 +164,14 @@ export default (b: MapBuilder): string => {
   // Low Lane, west end.
   mark(m, 'low_lane', 32, 66);
 
+  // The flood (R3): three waves over Low Town, nearest the river first. Walls and the river stay as they are.
+  for (const [wave, y, h] of [
+    [1, 66, 6],
+    [2, 60, 6],
+    [3, 55, 5],
+  ] as const)
+    m.place({ id: `flood_${wave}`, type: 'calder_flood', x: 0, y, props: { wave, width: 86, height: h, tile: FLOOD_WATER } });
+
   // Trees along the edges of town.
   for (const [x, y] of [
     [3, 30],
