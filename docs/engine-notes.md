@@ -143,6 +143,20 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   (engine default); the live load test raised it in a scratch copy of
   the config only.
 
+## Open engine issues
+
+One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
+
+- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short command names: players type `/loop:plan`, `/loop:hour`, `/loop:guide` (#88).
+- [#9](https://github.com/djcrafter999/flagstone-engine/issues/9) word filters for other text: `loop` copies the chat filter for plans (#89).
+- [#11](https://github.com/djcrafter999/flagstone-engine/issues/11) re-plan around a blocked door searches the whole map: `schedule` waits 3 s after `core:moveBlocked` (#82).
+- [#12](https://github.com/djcrafter999/flagstone-engine/issues/12) walkers meeting head-on in a door stop for good: `schedule` steps one aside (#83).
+- [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
+- [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
+- [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the player and crowd colour variants wait on it (#85).
+- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
+- [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
+
 ## Engine gaps
 
 ### 1. No NPC daily schedules or "walk to" API
@@ -158,12 +172,8 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   patrol). Fallback if not: move NPCs by despawn and spawn at the next
   stop while no player is within view radius, and teleport them a few
   tiles at a time when a player is near.
-- **Engine issue draft:** "npc: scheduled routines or a public walk-to
-  API." Body: Story games need townsfolk who go to places at times of
-  day. The npc module has patrol and wander but no way for a module to
-  send an NPC to a tile and know when it arrives. A `walkTo(entity, at)`
-  with an arrival event, or a `schedule` behaviour keyed to
-  `lighting.time()`, would cover it.
+- **Engine issue:** filed as
+  [flagstone-engine#13](https://github.com/djcrafter999/flagstone-engine/issues/13).
 
 ### 2. No documented public API for tile overrides from a module
 
