@@ -373,13 +373,10 @@ stop depend on a mended sorrow (`s1`, `!s1`) or a Cycle variant
 each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
-writers can move a stop without code. Two townsfolk who meet head-on in a doorway
-would wait for each other for ever: after three still seconds, the one
-with a free tile to its side steps aside, and both walks go on.
-A townsperson whose way is blocked (a player standing in a doorway)
-waits 3 seconds before trying again: each failed try makes the engine
-search the whole map for a way round, and retrying every second made a
-busy town's ticks four times slower.
+writers can move a stop without code. Two townsfolk who meet head-on in a
+doorway make way for each other (the engine does this). A townsperson whose
+way is blocked, such as by a player standing in a doorway, tries again every
+second until the way is clear.
 
 ### Memories, secrets and the board
 

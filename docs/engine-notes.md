@@ -45,6 +45,25 @@ Other changes since the packet:
 - Guild-owned building plots (v1.2.0) do not affect this game (guilds
   and building are off).
 
+### v1.2.1 - v1.2.2 (upgraded 2026-12-21)
+
+- **Doorways** (v1.2.2, flagstone-engine#11 and #12): a blocked walker
+  re-plans near its walk only, and two walkers meeting head-on in a
+  one-tile door make way for each other. `schedule` dropped its 3-second
+  wait after `core:moveBlocked` and its side-step (#82, #83);
+  `tests/doorway.test.ts` covers both cases at the inn door.
+- **NPCs** (v1.2.1) no longer walk through a portal on a re-plan or spawn
+  on a portal tile. `calder` has no portals.
+- The other v1.2.2 fixes (arrivals on portals, `onSpawn` scripts at boot,
+  point sounds on `perParty` maps, `reach` floors below 0, trade, private
+  resources, centre windows under corner panels) had no workaround here.
+
+- **Regression in v1.2.2, blocks the upgrade:** the re-plan now has a
+  search budget (`64 + 8 * path length`) that is too small for long walks
+  on `calder`: one person in the way stops a walker for good, players
+  included. Five tests fail in `m1`, `m2`, `m2-secrets` and `routines`;
+  v1.2.1 passes them. Not worked around here.
+
 ## Modules
 
 The game lists its modules one by one; it does not use `kit-rpg`,
@@ -149,8 +168,6 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 
 - [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short command names: players type `/loop:plan`, `/loop:hour`, `/loop:guide` (#88).
 - [#9](https://github.com/djcrafter999/flagstone-engine/issues/9) word filters for other text: `loop` copies the chat filter for plans (#89).
-- [#11](https://github.com/djcrafter999/flagstone-engine/issues/11) re-plan around a blocked door searches the whole map: `schedule` waits 3 s after `core:moveBlocked` (#82).
-- [#12](https://github.com/djcrafter999/flagstone-engine/issues/12) walkers meeting head-on in a door stop for good: `schedule` steps one aside (#83).
 - [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the player and crowd colour variants wait on it (#85).
