@@ -39,6 +39,14 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   art, sound and music source with its license in `CREDITS.md`. A
   repository holding paid art stays private.
 
+## Team rules
+
+- Merging and approvals follow the project instructions.
+- Every pull request that changes what players see or hear shows it in the description: screenshots taken after the work is done, or a capture where motion matters.
+- End each milestone with a visual HTML report: what was built, screenshots and captures, test results, and what is next. Don't wait for it to be viewed.
+- Keep every @flagstone-engine package at the same exact version, with no ^ range.
+- Write each known engine problem and any stand-in for it in docs/engine-notes.md, and open an issue here labelled "engine" to remove the stand-in later.
+
 ## The engine
 
 - Do not edit `node_modules/` or the engine, and do not work around an
