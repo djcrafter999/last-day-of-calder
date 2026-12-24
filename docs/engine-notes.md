@@ -45,7 +45,7 @@ Other changes since the packet:
 - Guild-owned building plots (v1.2.0) do not affect this game (guilds
   and building are off).
 
-### v1.2.1 - v1.2.2 (upgraded 2026-12-21)
+### v1.2.1 - v1.2.2 (read on 2026-12-21, never merged)
 
 - **Doorways** (v1.2.2, flagstone-engine#11 and #12): a blocked walker
   re-plans near its walk only, and two walkers meeting head-on in a
@@ -58,11 +58,14 @@ Other changes since the packet:
   point sounds on `perParty` maps, `reach` floors below 0, trade, private
   resources, centre windows under corner panels) had no workaround here.
 
-- **Regression in v1.2.2, blocks the upgrade:** the re-plan now has a
-  search budget (`64 + 8 * path length`) that is too small for long walks
-  on `calder`: one person in the way stops a walker for good, players
-  included. Five tests fail in `m1`, `m2`, `m2-secrets` and `routines`;
-  v1.2.1 passes them. Not worked around here.
+### v1.3.0 (upgraded 2026-12-24)
+
+- The game skipped v1.2.2: its bounded re-plan stopped long walks at the
+  first person in the way. v1.3.0 fixes that, and the bots' `moveTo` no
+  longer answers `stopped` while a walker only waits.
+- Saves write only the tiles and entities that changed. The database
+  format is unchanged.
+- Packages are pinned to the exact version, with no `^` range.
 
 ## Modules
 
