@@ -4,7 +4,7 @@ import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { type MapInstance, MoveBlockedEvent, Movement, Position, findPath } from '@flagstone-engine/sim';
+import { type MapInstance, Movement, Position, findPath } from '@flagstone-engine/sim';
 import { type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
 
 const minutesOf = (text: string) => {
@@ -156,32 +156,6 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
     return false;
   };
 
-  /** Where each idle, not-arrived townsperson has stood still, and for how many checks. */
-  const still = new Map<EntityId, { x: number; y: number; floor: number; n: number }>();
-  // A townsperson whose way is blocked (a player in a doorway) waits 3 seconds before trying again:
-  // each failed try is a search of the whole map for a way round (#65).
-  const blockedUntil = new Map<EntityId, number>();
-  ctx.on(MoveBlockedEvent, (instance, { entity }) => {
-    if (instance.mapId === config.map) blockedUntil.set(entity as EntityId, instance.tick + ctx.world.ticksFor(3000));
-  });
-  /** Steps one tile aside from whoever blocks the way to `to`, if a tile to the side is free; true if it moved. */
-  const sidestep = (instance: MapInstance, e: EntityId, pos: Place, to: Place) => {
-    const steps: [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-    // The blocker: an occupied neighbouring tile on the way to the stop.
-    const block = steps.find(
-      ([bx, by]) => bx * (to.x - pos.x) + by * (to.y - pos.y) > 0 && instance.isOccupied(pos.x + bx, pos.y + by, pos.floor, e),
-    );
-    if (block === undefined) return false;
-    for (const [sx, sy] of [[block[1], block[0]], [-block[1], -block[0]]] as [number, number][]) {
-      const x = pos.x + sx;
-      const y = pos.y + sy;
-      if (instance.grid.blocksMove(x, y, pos.floor) || instance.isOccupied(x, y, pos.floor, e)) continue;
-      walk(instance, e, { x, y, floor: pos.floor });
-      return true;
-    }
-    return false;
-  };
-
   /** Walks townsfolk to their stops (R11), pausing while someone talks to them (R12). */
   let booted = false;
   ctx.system({
@@ -217,20 +191,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
         }
         if (pause(instance, id, e, talking.get(e))) continue;
         const pos = instance.entities.get(e, Position);
-        // Two townsfolk meeting head-on in a doorway stop for good: after three still seconds,
-        // one that has room to its side steps aside, and the other's walk goes on.
-        if (pos !== undefined && !near(pos, to) && idle(instance, e)) {
-          const was = still.get(e);
-          const same = was !== undefined && was.x === pos.x && was.y === pos.y && was.floor === pos.floor;
-          const n = same ? was.n + 1 : 0;
-          still.set(e, { x: pos.x, y: pos.y, floor: pos.floor, n });
-          if (n >= 3 && sidestep(instance, e, pos, to)) {
-            still.delete(e);
-            continue;
-          }
-        } else still.delete(e);
-        const waiting = (blockedUntil.get(e) ?? 0) > instance.tick;
-        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e) && !waiting)) {
+        if (key !== current.get(id) || (pos !== undefined && !near(pos, to) && idle(instance, e))) {
           current.set(id, key);
           // Several townsfolk can share a place (the Pike's bar): stand beside whoever is on the mark.
           walk(instance, e, instance.isOccupied(to.x, to.y, to.floor, e) ? (instance.findFreeTile(to) ?? to) : to);
