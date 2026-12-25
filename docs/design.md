@@ -311,6 +311,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
 - **R39.** The tower bell tolls the hour at 06:00. Elias jams it at
   07:00, so until S6 is mended every later hour gives only a dull
   clunk from the tower. With S6 mended the bell tolls every hour.
+  The Tide Bell in the belfry swings for as long as a toll sounds,
+  whoever or whatever rings it; it hangs still for a clunk.
 - **R40.** Chat: local lines reach 12 tiles; the global channel is the
   town-wide channel; whispers are on.
 
