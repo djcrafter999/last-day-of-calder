@@ -251,9 +251,9 @@ scenario('Second Morning: the stones and Elias make a Keeper; the lamp stone tha
   expect(await readObject(world, alice, 'Memorial stone: The Lamp')).toContain('Thank you, alice');
   expect(await readObject(world, bob, 'Memorial stone: The Lamp')).not.toContain('Thank you');
   // Elias waits until the stones are heard.
-  expect(await readObject(world, alice, 'Elias, the morning after')).toContain('hear them all');
+  expect(await readObject(world, alice, 'Elias')).toContain('hear them all');
   for (const s of STONES) await readObject(world, alice, `Memorial stone: ${s}`);
-  await talkNamed(world, alice, 'Elias, the morning after');
+  await talkNamed(world, alice, 'Elias');
   await choose(world, alice, 'Continue');
   await alice.intent('dialogue:close', {});
   await world.advance({ ticks: 2 });
@@ -262,7 +262,7 @@ scenario('Second Morning: the stones and Elias make a Keeper; the lamp stone tha
   // A waker who logs in later arrives in the mere and gets the epilogue from Wren.
   const eve = await world.bot('eve');
   await eve.waitFor(() => world.server.world.instanceOf(id(eve))?.mapId === `${NS}calder_mere`, { what: 'the mere', timeoutTicks: 200 });
-  await readObject(world, eve, 'Wren, the morning after');
+  await readObject(world, eve, 'Wren');
   expect(quests.state(id(eve), `${NS}second_morning`)).toBe('active');
 });
 
