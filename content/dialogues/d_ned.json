@@ -897,10 +897,166 @@
       "text": "Not watching? ...Then it's in my bag and my bag's going to the ferry. Walk with me. If he asks, you made me."
     },
     "ferry": {
-      "text": "Walking, walking. Gideon's at the landing. Stay close, would you?"
+      "text": "Walking, walking. Gideon's at the landing. Stay close, would you?",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ned"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s2"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ned"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ned"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s2"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     },
     "mended_bridge": {
-      "text": "Letter's gone to the ferry, same as every day now. Mother's doctor can wait a week. The river can't."
+      "text": "Letter's gone to the ferry, same as every day now. Mother's doctor can wait a week. The river can't.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ned"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s2"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ned"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ned"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s2"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     },
     "mended": {
       "text": "Mother's doctor can wait a week. The river can't. Funny thing to know.",

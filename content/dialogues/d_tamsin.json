@@ -564,6 +564,78 @@
             }
           ],
           "to": "s7_start"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
         }
       ]
     },
@@ -572,6 +644,80 @@
       "do": [
         {
           "run": "news"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
         }
       ]
     },
@@ -645,6 +791,75 @@
           "to": "note_given"
         },
         {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
           "text": "Goodbye."
         }
       ]
@@ -711,6 +926,78 @@
             }
           ],
           "to": "s7_start"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
         }
       ]
     },
@@ -719,6 +1006,80 @@
       "do": [
         {
           "run": "news"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
         }
       ]
     },
@@ -790,6 +1151,75 @@
             }
           ],
           "to": "note_given"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."
@@ -864,6 +1294,75 @@
             }
           ],
           "to": "note_given"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "tamsin"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "tamsin"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
         },
         {
           "text": "Goodbye."

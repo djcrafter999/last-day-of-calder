@@ -457,7 +457,7 @@ gate at 18:30 instead of drinking; Pip climbs to the belfry at 18:50 and
 is at the tower door after seven, and the bell tolls every hour (R39).
 Warnings (R29): each of the fifteen warnable townsfolk has the choice
 "Go up Rookery Hill at seven. Please." from 06:00 to 19:00 once S5 is
-mended (written by `tools/gen-warnings.py`). The eight with a sorrow need
+mended, at whatever stop they are met (written by `tools/gen-warnings.py`). The eight with a sorrow need
 it mended; the seven without one need their warning memory. Without it
 they refuse with a line of their own. The `warn` action adds them to the
 world's warned set, gives a today override to `rookery_hill` at 19:00

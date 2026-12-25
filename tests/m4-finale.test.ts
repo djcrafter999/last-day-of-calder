@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/quests/shared';
@@ -5,7 +6,7 @@ import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import { Position } from '@flagstone-engine/sim';
-import { expect } from 'vitest';
+import { expect, test } from 'vitest';
 import { NS, type Bot, choices, choose, put, talkTo, whereIs } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -349,4 +350,14 @@ scenario('Admin: loop:warn and loop:helper as players would; loop:ending plays t
   expect(loop.sealed()).toBe(true);
   await world.advance({ seconds: 2 });
   expect(world.server.world.instanceOf(id(alice))?.mapId).toBe(`${NS}calder_mere`);
+});
+
+test('R29: every one of the fifteen can be warned however their talk opens', () => {
+  const missing: string[] = [];
+  for (const npc of TOWNSFOLK) {
+    const d: { start: string | { to: string }[]; nodes: Record<string, { choices?: { text: string }[] }> } = JSON.parse(readFileSync(new URL(`../content/dialogues/d_${npc}.json`, import.meta.url), 'utf8'));
+    for (const node of typeof d.start === 'string' ? [d.start] : d.start.map((e) => e.to))
+      if (!d.nodes[node]?.choices?.some((c) => c.text === 'Go up Rookery Hill at seven. Please.')) missing.push(`${npc}: ${node}`);
+  }
+  expect(missing).toEqual([]);
 });

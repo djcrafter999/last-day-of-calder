@@ -2,8 +2,10 @@
 """Writes the warning choice (R29) into every warnable townsperson's dialogue,
 and the finale helper choice (R30) into the helpers' (Hal, the twins, Maren).
 
-Re-runnable: it replaces earlier warning choices and nodes. Run from the game folder:
-    python3 tools/gen-warnings.py
+Re-runnable: it replaces earlier warning choices and nodes. Every opening of a dialogue
+gets the choice, so a townsperson can be warned at any stop. Run from the game folder, then
+write the greetings again, which copy the openings:
+    python3 tools/gen-warnings.py && python3 tools/gen-greetings.py
 """
 import json
 from pathlib import Path
@@ -66,8 +68,15 @@ for name, (cond, yes, no) in WARN.items():
                    'do': [{'run': 'ask_helper', 'args': {'npc': name, 'place': place}}], 'to': 'helper_ok'}]
     ok = {'text': ASK, 'if': base + [need(cond)], 'do': [{'run': 'warn', 'args': {'npc': name}}], 'to': 'warn_ok'}
     refuse = {'text': ASK, 'if': base + [unneed(cond)], 'to': 'warn_no'}
-    for node in d['nodes'].values():
+    openings = {e['to'] for e in d['start']} if isinstance(d['start'], list) else {d['start']}
+    for key, node in d['nodes'].items():
         ch = node.get('choices', [])
+        if key in openings and not any(c['text'] in (PLACEHOLDER, ASK) for c in ch):
+            leave = next((i for i, c in enumerate(ch) if c['text'] == 'Goodbye.'), None)
+            if leave is None:
+                ch = ch + [{'text': 'Goodbye.'}]
+                leave = len(ch) - 1
+            ch = ch[:leave] + [{'text': ASK}] + ch[leave:]
         at = next((i for i, c in enumerate(ch) if c['text'] in (PLACEHOLDER, ASK)), None)
         if at is None:
             continue
