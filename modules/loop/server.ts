@@ -794,9 +794,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     const pos = instance.entities.get(e, Position);
     return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
   };
+  const finaleWakers = () => ctx.players().filter((p) => ['active', 'ready'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
   /** Stage 3 at the flood hour: on Rookery Hill or at a finale mark. True if anyone's finale is now complete. */
   const standFirm = (instance: MapInstance) => {
     let done = false;
+    // Who is on it now: a finale finished in an earlier Cycle still reads as done.
+    const onFinale = finaleWakers();
     for (const p of ctx.players()) {
       if (!atStage(p.entity, FINALE(), 'stood_firm')) continue;
       if (near(instance, p.entity, config.hillPlace, config.hillRange) || finaleMarks().some((place) => near(instance, p.entity, place, 1)))
@@ -805,7 +808,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     }
     if (done) {
       endingAt = 0;
-      finalists = ctx.players().filter((p) => ['active', 'ready', 'done'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
+      finalists = onFinale;
     }
     return done;
   };
@@ -1183,7 +1186,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const instance = town();
       if (instance === undefined || w.sealed || endingAt !== null) return { ok: false, output: 'The town is sealed or the ending is already playing.' };
       endingAt = 0;
-      finalists = ctx.players().filter((p) => ['active', 'ready', 'done'].includes(quests.state(p.entity, FINALE()))).map((p) => p.entity);
+      finalists = finaleWakers();
       return { ok: true, output: 'The ending begins.' };
     },
   });

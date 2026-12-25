@@ -174,6 +174,7 @@ scenario('R32: a finale that fails the four marks is an ordinary reset; the ques
 const playFinale = async (world: World, bots: Bot[]) => {
   const loop = world.server.modules.use('loop');
   await finaleMorning(world, bots);
+  for (const [i, b] of bots.slice(4).entries()) await put(world, b, 102 + 2 * i, 62); // more than four wait on the hill
   await warnTown(world, bots, 12);
   await skip(world, '19:29');
   await holdAt(world, bots[0]!, 'belfry');
@@ -259,6 +260,8 @@ scenario('Second Morning: the stones and Elias make a Keeper; the lamp stone tha
   await world.advance({ ticks: 2 });
   expect(quests.state(id(alice), `${NS}second_morning`)).toBe('done');
   expect(flags.get(id(alice), 'title.keeper')).toBe(1);
+  // A Keeper, this Cycle or a later one, is not sent round the stones again.
+  expect(await readObject(world, alice, 'Elias')).toContain('put the watch away');
   // A waker who logs in later arrives in the mere and gets the epilogue from Wren.
   const eve = await world.bot('eve');
   await eve.waitFor(() => world.server.world.instanceOf(id(eve))?.mapId === `${NS}calder_mere`, { what: 'the mere', timeoutTicks: 200 });
@@ -293,6 +296,18 @@ scenario('R34: after an ending, a new Cycle: memories forgotten, deeds and title
   }
   expect(world.server.modules.use('loop').time() < '06:05').toBe(true);
   expect(world.server.modules.use('loop').isMended('s1')).toBe(false);
+});
+
+scenario('R31: in a second Cycle only those on the finale get its ending; one who finished the first and stood by this time does not', async (t) => {
+  const world = await t.startGame(game);
+  const five = (await world.bots('alice', 'bob', 'carol', 'dan', 'eve')) as Bot[];
+  await playFinale(world, five);
+  world.command('loop:cycle new');
+  await world.advance({ seconds: 3 });
+  await playFinale(world, five.slice(0, 4));
+  const flags = world.server.modules.use('flags');
+  expect(five.map((b) => flags.get(id(b), 'cycle.endings'))).toEqual([2, 2, 2, 2, 1]);
+  expect(world.server.world.instanceOf(id(five[4]!))?.mapId).toBe(`${NS}calder_mere`);
 });
 
 scenario("R34: a new Cycle starts on its own 48 real hours after an ending (admins can bring it closer)", async (t) => {

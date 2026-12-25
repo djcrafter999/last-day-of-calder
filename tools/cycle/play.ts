@@ -125,7 +125,9 @@ const discover = (stage: Stage, crew: Crew) =>
       await dusk(w);
     },
     marlow: async (w) => {
-      await w.talk('tamsin', 'inn_hall', ['What is this place?']);
+      await w.approach(NAMES['tamsin']!, 'inn_hall');
+      await w.answerIf('What is this place?'); // for newcomers only
+      await w.close();
       await w.board();
       await w.listen('hal_debt', 'mill_yard', '07:00', '07:30');
       await w.until('12:20');
@@ -238,6 +240,7 @@ const mendFive = (stage: Stage, crew: Crew) => {
         await w.until('15:31');
         await w.talk('ada', 'post_office', ['M. Tully'], 's3-letter');
       }
+      await w.until('12:40'); // Maren is home from the post office
       await w.talk('maren', 'tully_house', ['I have a letter'], 's3-maren');
       await w.waitFor('S3 mended', () => w.heard("The Widow's Lamp: mended"), 5);
     },
@@ -323,11 +326,14 @@ const clockmaker = (stage: Stage, crew: Crew) =>
     },
     ivy: async (w) => {
       await w.board();
-      await w.talk('sedge', 'low_lane', ['Sing me all your rhymes']);
+      // Sedge gives his rhymes out once: a Rhyme-Keeper from an earlier Cycle is not asked again.
+      await w.approach(NAMES['sedge']!, 'low_lane');
+      const collects = await w.answerIf('Sing me all your rhymes');
+      await w.close();
       await w.listen('rhyme_letter', 'bridge_mid', '09:10', '10:00');
       await w.listen('rhyme_bell', 'square_well', '17:00', '18:00');
       await w.listen('rhyme_clock', 'rookery_path', '19:00', '20:00');
-      await w.talk('sedge', 'rookery_path', ['I have all seven'], 'sedge-sung');
+      if (collects) await w.talk('sedge', 'rookery_path', ['I have all seven'], 'sedge-sung');
     },
     juno: async (w) => {
       await w.board();
@@ -429,7 +435,7 @@ const secondMorning = async (stage: Stage, crew: Crew) => {
       await w.bot.moveTo(BENCH.x + i - 1, BENCH.y);
       await w.talk(NAMES['wren_mere']!, undefined, []);
       await w.approach(NAMES['elias_mere']!);
-      await w.answer('Continue');
+      await w.answerIf('Continue');
       if (i === 0) await stage.beat('elias-mere', w);
       await w.close();
     }),
@@ -452,6 +458,7 @@ export const DAYS = [discover, mendFive, warden, clockmaker, lastBell] as const;
 
 /** `first` is the day to begin with, for a town where the days before are already played. */
 export const playCycle = async (stage: Stage, crew: Crew, first = 0) => {
+  for (const w of Object.values(crew)) w.turnPage(); // loop numbers begin again
   for (const d of DAYS.slice(first)) await d(stage, crew);
   await secondMorning(stage, crew);
 };

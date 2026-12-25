@@ -77,6 +77,11 @@ export class Waker {
     this.stage.log(`${this.name}: ${line}`);
   }
 
+  /** Forgets every event but the latest journal: a new Cycle counts its loops from 1 again. */
+  turnPage() {
+    const journal = this.seen.findLast((e) => e.name === 'loop:journal');
+    this.seen.splice(0, this.seen.length, ...(journal === undefined ? [] : [journal]));
+  }
   /** 0 unknown, 1 heard, 2 witnessed: from the journal. */
   knows(secret: string): number {
     const j = this.seen.findLast((e) => e.name === 'loop:journal')?.data as { memories: { secret: string; level: number }[] } | undefined;
@@ -167,6 +172,12 @@ export class Waker {
     await this.stage.seconds(0.2);
     const next = this.open();
     if (next !== undefined) this.read.push({ npc: '', ...next });
+  }
+  /** Gives an answer if it is on offer; says whether it was. */
+  async answerIf(text: string) {
+    if (!this.has(text)) return false;
+    await this.answer(text);
+    return true;
   }
   /** Talks to a townsperson and gives each answer in turn; leaves the talk open for a look when `beat` names it. */
   async talk(npc: string, place: string | undefined, answers: string[], beat?: string) {

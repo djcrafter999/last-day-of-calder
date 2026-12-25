@@ -14,12 +14,24 @@
       "to": "last"
     },
     {
+      "if": [
+        {
+          "quest": "last-day-of-calder:second_morning",
+          "is": "done"
+        }
+      ],
+      "to": "after"
+    },
+    {
       "to": "wait"
     }
   ],
   "nodes": {
     "wait": {
       "text": "Go and hear them all first. They waited long enough to be heard."
+    },
+    "after": {
+      "text": "No need to go round the stones again. I've put the watch away. Sit, if you like."
     },
     "last": {
       "text": "You've heard them. Good.",

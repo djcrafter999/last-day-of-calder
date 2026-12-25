@@ -43,6 +43,10 @@ secrets and doing the right thing at the right time.
 - **Some things need two places at once.** A few moments need players
   on two marks at the same minute. A pale
   blue light shows a mark while its moment is open.
+- **On your own** you can mend the miller's debt, the courier's letter and
+  the widow's lamp. The twins, the warden and the bellringer need a second
+  waker, and the clockmaker's grief waits for all six. Post a plan on the
+  board to find someone.
 
 ## The journal
 
