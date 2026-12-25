@@ -41,19 +41,19 @@ mended and the flood comes half an hour later next loop.
 
 **Done when.**
 
-- [ ] `npx flagstone validate` passes with no warnings about unknown
+- [x] `npx flagstone validate` passes with no warnings about unknown
   types or missing sounds.
-- [ ] Scenario tests R1-R14, R16-R23, R27, R28, R36-R40 pass, and the
+- [x] Scenario tests R1-R14, R16-R23, R27, R28, R36-R40 pass, and the
   S1 parts of R24.
-- [ ] A scenario test runs a full loop (06:00 to reset) with two bots
+- [x] A scenario test runs a full loop (06:00 to reset) with two bots
   and checks: the bots wake on bed marks, `today.*` is empty, the loop
   number went up, and Hal is back at `mill_floor`.
-- [ ] A scenario test plays `first_bell` start to finish with one bot
+- [x] A scenario test plays `first_bell` start to finish with one bot
   across two loops.
-- [ ] A scenario test plays `s1_millers_debt` with one bot over three
+- [x] A scenario test plays `s1_millers_debt` with one bot over three
   loops (learn, then do it in one day) and checks the next flood starts
   at 20:30.
-- [ ] `npx flagstone map render calder` shows the west half with all M1
+- [x] `npx flagstone map render calder` shows the west half with all M1
   marks; a screenshot at 07:00 shows Hal in the mill yard with the HUD
   clock.
 
@@ -90,13 +90,13 @@ other with `/plan`.
 
 **Done when.**
 
-- [ ] Scenario tests R15, R33, R35 pass, and the S2 and S3 parts of R24.
-- [ ] A scenario test mends S2 with one bot using Moll's favour, and
+- [x] Scenario tests R15, R33, R35 pass, and the S2 and S3 parts of R24.
+- [x] A scenario test mends S2 with one bot using Moll's favour, and
   another with two bots using the Pike window.
-- [ ] A scenario test mends S3 in each variant (A and B).
-- [ ] A test with two seeds shows `pryce_forgery`, `dead_letter`,
+- [x] A scenario test mends S3 in each variant (A and B).
+- [x] A test with two seeds shows `pryce_forgery`, `dead_letter`,
   `ring_found` and `weir_crack` in different places.
-- [ ] `npx flagstone map render calder` shows the whole town but the
+- [x] `npx flagstone map render calder` shows the whole town but the
   chapel and the hill.
 
 **Playtest.** One tab only: from a fresh character, can a player who
@@ -126,13 +126,13 @@ the first time. Sedge's rhymes give a hint for every sorrow.
 
 **Done when.**
 
-- [ ] Scenario tests R25 and R26 pass, and the S4-S6 parts of R24 and
+- [x] Scenario tests R25 and R26 pass, and the S4-S6 parts of R24 and
   the ringing part of R39.
-- [ ] Scenario tests mend S4, S5 and S6 with two bots each, and show
+- [x] Scenario tests mend S4, S5 and S6 with two bots each, and show
   each moment fails with one bot standing at both marks in turn.
-- [ ] A test shows S5 cannot start before S1 and S2 are mended.
+- [x] A test shows S5 cannot start before S1 and S2 are mended.
 - [ ] A four-player playtest (four tabs or four people) mends one of
-  S4-S6 within two loops.
+  S4-S6 within two loops. (Waits on players: #42.)
 
 **Playtest.** Four people, voice off, chat only. Can they plan with
 `/plan` and the board alone? Is 29 real minutes too short to cross town
@@ -158,13 +158,13 @@ Cycles that start the mystery again.
 
 **Done when.**
 
-- [ ] Scenario tests R29-R32 and R34 pass.
-- [ ] A scenario test plays a whole Cycle with four bots and admin
+- [x] Scenario tests R29-R32 and R34 pass.
+- [x] A scenario test plays a whole Cycle with four bots and admin
   `loop:mend` only for S1-S6, then S7 and the finale properly, and ends
   with all four in `calder_mere`.
-- [ ] A test with two bots and three helpers shows the finale needs a
+- [x] A test with two bots and three helpers shows the finale needs a
   player in the belfry and at most two helpers.
-- [ ] A test of `loop:cycle new` shows memories cleared at next login
+- [x] A test of `loop:cycle new` shows memories cleared at next login
   and deeds and titles kept.
 
 **Playtest.** Two people play S7 and the finale with the earlier
@@ -214,13 +214,14 @@ text, deploy and backups, and a closed playtest.
 
 **Done when.**
 
-- [ ] A 20-bot load test runs a full loop with tick p99 under 50 ms.
-- [ ] A restart at 12:00 mid-loop continues the same loop with every
+- [x] A 20-bot load test runs a full loop with tick p99 under 50 ms.
+- [x] A restart at 12:00 mid-loop continues the same loop with every
   townsperson in place and today state kept.
 - [ ] The game is deployed with backups, following the engine's
-  `docs/deploy.md`.
+  `docs/deploy.md`. (Waits on a server: #69.)
 - [ ] A closed playtest of at least 4 players finishes a Cycle; issues
-  from it are fixed or moved to a post-launch milestone.
+  from it are fixed or moved to a post-launch milestone. (Waits on the
+  server and players: #70.)
 
 **Playtest.** The closed playtest, over several evenings.
 
