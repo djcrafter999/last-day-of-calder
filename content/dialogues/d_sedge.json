@@ -1,6 +1,150 @@
 {
   "npc": "last-day-of-calder:sedge",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:40",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "rookery_hill",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "rookery_path",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "square_well",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "14:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "ferry_landing",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "sedge",
+            "place": "bridge_mid",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g7"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "The water knows the hour, the bell forgot its tongue; mend what's broke at seven, and the town will hear it rung.",
@@ -147,6 +291,923 @@
     },
     "warn_no": {
       "text": "Sedge goes where the rhymes go. Sing me the clock one first."
+    },
+    "hello_g1": {
+      "text": "Sit. You can see the whole of it from here. Sedge never likes this part.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g2": {
+      "text": "Old knees know the weather. Up the hill, every night.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g3": {
+      "text": "Down the well there's a sky, same as up. Sedge has looked. It's darker.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g4": {
+      "text": "Back on the lane. The stone's warm by now, and so's Sedge.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g5": {
+      "text": "Gideon says there's no room for a man who won't pay. So Sedge sits on the rope.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g6": {
+      "text": "Buy Sedge a pint and he'll sing it twice. Don't, and he'll sing it once.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g7": {
+      "text": "Sedge isn't fishing. Sedge is letting the fish think about it.",
+      "choices": [
+        {
+          "text": "What does that mean?",
+          "to": "mean"
+        },
+        {
+          "text": "Sing me all your rhymes, Sedge.",
+          "if": [
+            {
+              "canStart": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 1
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:side_sedges_rhymes"
+            },
+            {
+              "run": "rhymes_catchup",
+              "args": {}
+            }
+          ],
+          "to": "collect"
+        },
+        {
+          "text": "I have all seven. Let me sing them back to you.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_sedges_rhymes",
+              "is": "active"
+            },
+            {
+              "check": "memories",
+              "args": {
+                "prefix": "rhyme_",
+                "min": 7
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "sung"
+              }
+            }
+          ],
+          "to": "sung"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "sedge"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "sedge"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.rhyme_clock",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }
