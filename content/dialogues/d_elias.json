@@ -48,12 +48,112 @@
         {
           "check": "hour",
           "args": {
+            "from": "06:50",
+            "to": "07:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "dawn_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:40",
+            "to": "07:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "workshop_door",
+            "range": 4
+          }
+        }
+      ],
+      "to": "dawn_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
             "from": "06:00",
             "to": "07:00"
           }
         }
       ],
       "to": "dawn"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "10:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "tower_ringing",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:00",
+            "to": "10:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:00",
+            "to": "10:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "workshop_door",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower_g4"
     },
     {
       "if": [
@@ -75,9 +175,215 @@
             "from": "10:00",
             "to": "12:00"
           }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "tower_ringing",
+            "range": 4
+          }
+        }
+      ],
+      "to": "weir_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "weir_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "workshop_door",
+            "range": 4
+          }
+        }
+      ],
+      "to": "weir_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "12:00"
+          }
         }
       ],
       "to": "weir"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s7"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:15",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g8"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:15",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "workshop",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g10"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "tower_ringing",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "15:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "tower_ringing",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "19:15"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g13"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "workshop_door",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g14"
     },
     {
       "to": "day"
@@ -256,6 +562,584 @@
     },
     "belfry_bell": {
       "text": "Ring it with me."
+    },
+    "dawn_g1": {
+      "text": "You shouldn't be up here. It's no place for visitors, and the rail's loose.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "dawn_g2": {
+      "text": "You're in the doorway, and I'm late for the tower. Every morning, somebody's in the doorway.",
+      "choices": [
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "tower_g3": {
+      "text": "You shouldn't be up here. It's no place for visitors, and the rail's loose."
+    },
+    "tower_g4": {
+      "text": "You're in the doorway, and I'm late for the tower. Every morning, somebody's in the doorway."
+    },
+    "weir_g5": {
+      "text": "The bell? Nothing wrong with the bell. Go and look at something else.",
+      "choices": [
+        {
+          "text": "What are you measuring?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "11:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_measures"
+              }
+            }
+          ],
+          "to": "measures"
+        },
+        {
+          "text": "The stone's weeping, Mr Marrow. Does Osric not see?",
+          "if": [
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s5_wardens_shame"
+            }
+          ],
+          "to": "s5"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir_g6": {
+      "text": "You shouldn't be up here. It's no place for visitors, and the rail's loose.",
+      "choices": [
+        {
+          "text": "What are you measuring?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "11:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_measures"
+              }
+            }
+          ],
+          "to": "measures"
+        },
+        {
+          "text": "The stone's weeping, Mr Marrow. Does Osric not see?",
+          "if": [
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s5_wardens_shame"
+            }
+          ],
+          "to": "s5"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir_g7": {
+      "text": "You're in the doorway, and I'm late for the tower. Every morning, somebody's in the doorway.",
+      "choices": [
+        {
+          "text": "What are you measuring?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "10:30",
+                "to": "11:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_measures"
+              }
+            }
+          ],
+          "to": "measures"
+        },
+        {
+          "text": "The stone's weeping, Mr Marrow. Does Osric not see?",
+          "if": [
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s5_wardens_shame"
+            }
+          ],
+          "to": "s5"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g8": {
+      "text": "I'll be up here when the bell's wanted tonight. It's time somebody was.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g9": {
+      "text": "I like to see the lamps come on. That's all. That's all I come up for.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g10": {
+      "text": "Sit anywhere there isn't a spring. I'm only tidying. An old man can tidy.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g11": {
+      "text": "Winding day. Eighty-one turns, and if you talk to me I have to start again.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g12": {
+      "text": "The bell? Nothing wrong with the bell. Go and look at something else.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g13": {
+      "text": "You shouldn't be up here. It's no place for visitors, and the rail's loose.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g14": {
+      "text": "You're in the doorway, and I'm late for the tower. Every morning, somebody's in the doorway.",
+      "choices": [
+        {
+          "text": "Wren's here. Read it with her.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "wren_stays"
+              }
+            },
+            {
+              "flag": "today.has_note",
+              "min": 1
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "wren",
+                "place": "workshop",
+                "range": 3
+              }
+            },
+            {
+              "check": "npc_at",
+              "args": {
+                "npc": "elias",
+                "place": "workshop",
+                "range": 3
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "elias_reconciled"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "elias_jams"
+              }
+            }
+          ],
+          "to": "reads"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

@@ -9,9 +9,93 @@
             "from": "17:00",
             "to": "17:30"
           }
+        },
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        }
+      ],
+      "to": "sluice_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "17:30"
+          }
         }
       ],
       "to": "sluice"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:45",
+            "to": "07:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "early_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:45",
+            "to": "07:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "early"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "07:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "early_g3"
     },
     {
       "if": [
@@ -28,6 +112,124 @@
     {
       "if": [
         {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "13:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g8"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "12:00",
@@ -36,6 +238,497 @@
         }
       ],
       "to": "pike"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g10"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:45",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:45",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g13"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g13"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g14"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g14"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g15"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g15"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:30",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g16"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g17"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "16:45"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "sluice_wheel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g17"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "10:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g18"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_floor",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g19"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g19"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "12:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g20"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "hal",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mill_g20"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          }
+        }
+      ],
+      "to": "mill_g21"
     },
     {
       "to": "mill"
@@ -630,6 +1323,3296 @@
     },
     "helper_ok": {
       "text": "I'll keep the sluices open to the last turn. That's minutes for the town."
+    },
+    "sluice_g1": {
+      "text": "Look at her turn. There was a time I'd not have dared. Open these and the mill stops for the night, and Pryce would have had the mill by morning.",
+      "do": [
+        {
+          "run": "witness",
+          "args": {
+            "secret": "hal_sluice"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": "The note's torn. Pryce has nothing. Open them, Hal.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s1_millers_debt",
+              "is": "active"
+            },
+            {
+              "check": "today",
+              "args": {
+                "flag": "debt_torn"
+              }
+            }
+          ],
+          "to": "open"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "early_g2": {
+      "text": "Morning. I've a letter here, and for once I don't mind the look of it. Funny, that.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "early_g3": {
+      "text": "Morning. You're up before the flour. Nothing's ground yet, me included.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g4": {
+      "text": "She's running light with the sluices open. Half the flour, twice the peace.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g5": {
+      "text": "Ten o'clock, and she's open. Hear that? That's the river going somewhere else.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g6": {
+      "text": "Three hundred. Sorry. Talking to myself. What is it?",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g7": {
+      "text": "Morning. I've a letter here, and for once I don't mind the look of it. Funny, that.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g8": {
+      "text": "Morning. Flour in the air, debt in the post. Not now, friend. I've a letter to read and no wish to read it.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g9": {
+      "text": "That's the mill shut. Whatever it is, ask me slowly.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g10": {
+      "text": "Another day swept into a corner. What can I do for you?",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g11": {
+      "text": "My father cut that wheel. He'd like to see it turning.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g12": {
+      "text": "My father cut that wheel. I keep it greased, and I keep it shut.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g13": {
+      "text": "Nobody's come about anything, all afternoon. I could get used to it.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g14": {
+      "text": "The sun's gone off the yard. I'd hoped to be further on by now.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g15": {
+      "text": "Afternoon grind. You'll have to shout. What is it?",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g16": {
+      "text": "She's running light with the sluices open. Half the flour, twice the peace.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g17": {
+      "text": "Ten o'clock, and she's open. Hear that? That's the river going somewhere else.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g18": {
+      "text": "Come in, mind the sacks. I slept last night. Right through. Can't think why.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g19": {
+      "text": "Morning. I've a letter here, and for once I don't mind the look of it. Funny, that.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g20": {
+      "text": "Morning. Flour in the air, debt in the post. Not now, friend. I've a letter to read and no wish to read it.",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mill_g21": {
+      "text": "No hurry. No hurry at all, these days. What is it?",
+      "choices": [
+        {
+          "text": "I saw you reading a note in the yard. Who says you owe?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 2
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "The wakers' board says you owe the guild. Who says so?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            },
+            {
+              "flag": "memory.hal_debt",
+              "min": 2,
+              "not": true
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s1_millers_debt"
+            }
+          ],
+          "to": "start"
+        },
+        {
+          "text": "How is the mill?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "hal"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "hal"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the sluice wheel at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s1"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "hal",
+                "place": "sluice_wheel"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }
