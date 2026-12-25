@@ -55,6 +55,7 @@ export const loadTown = (name: string) => {
       const gids = ground ? [layers.get('ground')?.get(key(x, y, floor)) ?? 0].filter((g) => g > 0) : tiles(x, y, floor);
       return gids.length > 0 && gids.every((g) => defs[g]?.blocksMove !== true);
     },
+    stairs: (x: number, y: number, floor: number) => stairs.has(key(x, y, floor)),
     cells: (floor: number): Cell[] => Array.from({ length: width * height }, (_, k) => ({ ...at(k), floor })),
     marks: entities.filter((e) => e.type === 'calder_mark').map((e) => ({ place: e.props?.place ?? '', x: e.x, y: e.y, floor: e.floor ?? 0 })),
     /** Steps from `from` to every tile a walk can reach, stairs included. */

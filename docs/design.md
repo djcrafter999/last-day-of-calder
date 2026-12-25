@@ -614,7 +614,8 @@ are left clear (`tests/town-art.test.ts`).
 map's `objects` layer and block the way. None may stand on a place mark,
 next to one, or in a doorway, and none may make a walk between two marks
 longer: routines are timed on those walks, and `tests/town-art.test.ts`
-checks every pair. In the flood they stand in the water.
+checks every pair. In a room, a crowd around a townsperson must still be
+able to get past the furniture. In the flood things stand in the water.
 
 Distances matter: from the square, the inn is 12 tiles, the chapel 30,
 the mill 35, the Old Bridge 40, the ferry 55, Rookery Hill gate 45 and

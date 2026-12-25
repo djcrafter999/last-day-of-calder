@@ -64,6 +64,59 @@ test('props: every walk between two marks is as short as it would be without the
   expect(longer).toEqual([]);
 });
 
+test('props: in a room, people standing still never shut another in', () => {
+  const STEPS = [[0, 1], [1, 0], [0, -1], [-1, 0]] as const;
+  const shut: string[] = [];
+  for (const m of town.marks.filter((k) => town.covered(k.x, k.y, ROOF) && !k.place.startsWith('bed_'))) {
+    /** The room's tiles that can be walked to from its ways out, with somebody on the mark and on `taken`. */
+    const flood = (ground: boolean, ...taken: string[]) => {
+      const open = (x: number, y: number) => town.open(x, y, m.floor, ground) && !(x === m.x && y === m.y) && !taken.includes(`${x},${y}`);
+      const seen = new Set<string>();
+      const queue = exits.filter(([x, y]) => open(x, y));
+      for (const [x, y] of queue) seen.add(`${x},${y}`);
+      for (const [x, y] of queue)
+        for (const [dx, dy] of STEPS) {
+          const next = [x + dx, y + dy] as const;
+          if (seen.has(next.join()) || !room.has(next.join()) || !open(...next)) continue;
+          seen.add(next.join());
+          queue.push(next);
+        }
+      return seen;
+    };
+    // The room: every tile around the mark up to its doors and stairs, which are its ways out.
+    const room = new Set([`${m.x},${m.y}`]);
+    const exits: (readonly [number, number])[] = [];
+    const cells: (readonly [number, number])[] = [[m.x, m.y]];
+    for (const [x, y] of cells)
+      for (const [dx, dy] of STEPS) {
+        const next = [x + dx, y + dy] as const;
+        if (room.has(next.join()) || !town.open(...next, m.floor, true)) continue;
+        room.add(next.join());
+        if (town.tags(...next, m.floor).includes('door') || town.stairs(...next, m.floor)) exits.push(next);
+        else cells.push(next);
+      }
+    // With somebody on every side of the mark (four players around Elias), each can still walk off.
+    const sides = STEPS.map(([dx, dy]) => [m.x + dx, m.y + dy] as const);
+    const crowd = sides.map((p) => p.join());
+    const leaves = (ground: boolean, [x, y]: readonly [number, number]) => {
+      const free = flood(ground, ...crowd);
+      return !town.open(x, y, m.floor, ground) || STEPS.some(([dx, dy]) => free.has(`${x + dx},${y + dy}`));
+    };
+    for (const p of sides) if (leaves(true, p) && !leaves(false, p)) shut.push(`${m.place}: a crowd shuts in ${p.join()}`);
+    // And one more person anywhere in the room cuts nobody off.
+    for (const [cx, cy] of cells) {
+      const taken = `${cx},${cy}`;
+      const now = flood(false, taken);
+      const bare = flood(true, taken);
+      for (const [dx, dy] of STEPS) {
+        const beside = `${m.x + dx},${m.y + dy}`;
+        if (beside !== taken && bare.has(beside) && !now.has(beside)) shut.push(`${m.place}: someone on ${taken} cuts off ${beside}`);
+      }
+    }
+  }
+  expect(shut).toEqual([]);
+});
+
 scenario('idle lines: a player outside sees none from under a roof, and those outdoors are drawn above the roofs', async (t) => {
   const world = await t.startGame(game);
   const alice = await world.bot('alice');
