@@ -29,7 +29,7 @@ scenario('R17, R20: ten real seconds in the mill yard at seven witness hal_debt;
   const bob = await world.bot('bob');
   const a = alice.self().id as EntityId;
   const b = bob.self().id as EntityId;
-  world.command('loop:skip 06:55');
+  world.command('loop:skip 06:50');
   expect(await alice.moveTo(yard.x - 1, yard.y - 1)).toEqual({ ok: true });
   world.command('loop:skip 07:00');
   await world.advance({ seconds: 9 });
