@@ -4,35 +4,43 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "low_lane"
+      "place": "low_lane",
+      "say": "Fish are sulking. So's Sedge."
     },
     {
       "at": "09:00",
-      "place": "bridge_mid"
+      "place": "bridge_mid",
+      "say": "Water's talking today. Hush, and listen."
     },
     {
       "at": "11:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "A riddle for a pint. Fair's fair."
     },
     {
       "at": "13:00",
-      "place": "ferry_landing"
+      "place": "ferry_landing",
+      "say": "Nothing's biting but the flies."
     },
     {
       "at": "14:45",
-      "place": "low_lane"
+      "place": "low_lane",
+      "say": "Sit a while. The lane won't mind."
     },
     {
       "at": "16:45",
-      "place": "square_well"
+      "place": "square_well",
+      "say": "Old knees. They knew it'd be a long day."
     },
     {
       "at": "18:45",
-      "place": "rookery_path"
+      "place": "rookery_path",
+      "say": "Up we go. One knee, then the other."
     },
     {
       "at": "19:40",
-      "place": "rookery_hill"
+      "place": "rookery_hill",
+      "say": "Best seat in Calder, this."
     }
   ]
 }

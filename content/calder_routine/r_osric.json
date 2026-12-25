@@ -4,31 +4,38 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "warden_lodge"
+      "place": "warden_lodge",
+      "say": "Is it morning? Blast."
     },
     {
       "at": "08:00",
-      "place": "weir_bank"
+      "place": "weir_bank",
+      "say": "Nothing to see here. Never is."
     },
     {
       "at": "08:45",
-      "place": "weir_milestone"
+      "place": "weir_milestone",
+      "say": "Walking. A man can walk, can't he?"
     },
     {
       "at": "09:30",
-      "place": "warden_lodge"
+      "place": "warden_lodge",
+      "say": "Paperwork. Endless paperwork."
     },
     {
       "at": "11:00",
-      "place": "pike_window"
+      "place": "pike_window",
+      "say": "Nobody sit here. It's taken."
     },
     {
       "at": "12:30",
-      "place": "warden_lodge"
+      "place": "warden_lodge",
+      "say": "An hour's quiet. That's all I ask."
     },
     {
       "at": "16:30",
       "place": "pike_bar",
+      "say": "Same again, Moll.",
       "when": [
         "!s5"
       ]
@@ -36,6 +43,7 @@
     {
       "at": "18:30",
       "place": "hill_gate",
+      "say": "This way. Mind the rut.",
       "when": [
         "s5"
       ]

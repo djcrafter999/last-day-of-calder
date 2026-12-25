@@ -4,19 +4,23 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "mill_floor"
+      "place": "mill_floor",
+      "say": "Stones want dressing before the week's out."
     },
     {
       "at": "06:45",
-      "place": "mill_yard"
+      "place": "mill_yard",
+      "say": "Fine morning, if you don't look too hard."
     },
     {
       "at": "07:30",
-      "place": "mill_floor"
+      "place": "mill_floor",
+      "say": "Flour in my hair again."
     },
     {
       "at": "10:00",
       "place": "sluice_wheel",
+      "say": "Easy, old girl. Round you come.",
       "when": [
         "s1"
       ]
@@ -24,33 +28,40 @@
     {
       "at": "10:30",
       "place": "mill_floor",
+      "say": "That's her running sweeter now.",
       "when": [
         "s1"
       ]
     },
     {
       "at": "12:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "Bread, cheese, and nobody asking."
     },
     {
       "at": "13:00",
-      "place": "mill_floor"
+      "place": "mill_floor",
+      "say": "Sacks don't fill themselves."
     },
     {
       "at": "16:00",
-      "place": "mill_yard"
+      "place": "mill_yard",
+      "say": "Long shadows already. Where's the day gone?"
     },
     {
       "at": "16:45",
-      "place": "sluice_wheel"
+      "place": "sluice_wheel",
+      "say": "This wheel's older than I am."
     },
     {
       "at": "18:00",
-      "place": "mill_yard"
+      "place": "mill_yard",
+      "say": "Sweep up, lock up, start again."
     },
     {
       "at": "19:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "I've earned a chair, I think."
     }
   ]
 }

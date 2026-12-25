@@ -4,7 +4,8 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "Wipe your boots, or wipe my floor."
     }
   ]
 }

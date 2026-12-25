@@ -4,19 +4,23 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "inn_hall"
+      "place": "inn_hall",
+      "say": "Bread's in. Mind the step, it's wet."
     },
     {
       "at": "08:30",
-      "place": "market_stalls"
+      "place": "market_stalls",
+      "say": "Two dozen eggs, and none of them cracked."
     },
     {
       "at": "10:00",
-      "place": "inn_hall"
+      "place": "inn_hall",
+      "say": "Sheets, soup, stairs. Round we go."
     },
     {
       "at": "19:00",
-      "place": "inn_door"
+      "place": "inn_door",
+      "say": "Lovely light tonight. Come and look."
     }
   ]
 }

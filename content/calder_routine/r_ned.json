@@ -4,27 +4,33 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "Up before the birds again."
     },
     {
       "at": "06:15",
-      "place": "workshop_door"
+      "place": "workshop_door",
+      "say": "Come on, come on. Long round today."
     },
     {
       "at": "07:00",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "This bag gets heavier every morning."
     },
     {
       "at": "08:30",
-      "place": "weir_milestone"
+      "place": "weir_milestone",
+      "say": "My feet know this road by now."
     },
     {
       "at": "09:30",
-      "place": "low_lane"
+      "place": "low_lane",
+      "say": "Nothing for you. Nor you. Sorry."
     },
     {
       "at": "11:30",
       "place": "bridge_mid",
+      "say": "Mind your hat up here. It's windy.",
       "when": [
         "!s2"
       ]
@@ -32,21 +38,25 @@
     {
       "at": "11:30",
       "place": "ferry_landing",
+      "say": "One more for the boat, Gideon.",
       "when": [
         "s2"
       ]
     },
     {
       "at": "12:15",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "First sit-down since six."
     },
     {
       "at": "14:00",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "Second post. Same as the first, only later."
     },
     {
       "at": "17:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "That's me done. Boots off."
     }
   ]
 }

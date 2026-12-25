@@ -4,11 +4,13 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "guild_hall"
+      "place": "guild_hall",
+      "say": "A tidy desk, a tidy town."
     },
     {
       "at": "10:45",
       "place": "guild_office",
+      "say": "Shut the door. There's a draught.",
       "when": [
         "pryce_forgery=A"
       ]
@@ -16,32 +18,38 @@
     {
       "at": "11:45",
       "place": "pike_backroom",
+      "say": "I was told this room was private.",
       "when": [
         "pryce_forgery=B"
       ]
     },
     {
       "at": "13:00",
-      "place": "square"
+      "place": "square",
+      "say": "Mind the coat. It's new."
     },
     {
       "at": "14:00",
-      "place": "guild_hall"
+      "place": "guild_hall",
+      "say": "Dues by Friday. No exceptions."
     },
     {
       "at": "16:00",
       "place": "mill_yard",
+      "say": "Dust. Everywhere, dust.",
       "when": [
         "!s1"
       ]
     },
     {
       "at": "17:00",
-      "place": "guild_hall"
+      "place": "guild_hall",
+      "say": "The ledgers balance. They always balance."
     },
     {
       "at": "19:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "A small sherry, if there is such a thing."
     }
   ]
 }

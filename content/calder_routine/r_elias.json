@@ -4,39 +4,48 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "workshop"
+      "place": "workshop",
+      "say": "This one's running slow again."
     },
     {
       "at": "06:40",
-      "place": "workshop_door"
+      "place": "workshop_door",
+      "say": "Is that the time? It always is."
     },
     {
       "at": "06:50",
-      "place": "belfry"
+      "place": "belfry",
+      "say": "Steep stairs, for an old man."
     },
     {
       "at": "07:30",
-      "place": "tower_ringing"
+      "place": "tower_ringing",
+      "say": "Keeps good time, this old clock."
     },
     {
       "at": "10:00",
-      "place": "weir_bank"
+      "place": "weir_bank",
+      "say": "High today. Higher than I'd like."
     },
     {
       "at": "12:00",
-      "place": "workshop"
+      "place": "workshop",
+      "say": "Now, where did I put that small screw?"
     },
     {
       "at": "15:00",
-      "place": "tower_ringing"
+      "place": "tower_ringing",
+      "say": "Wind her, oil her, leave her be."
     },
     {
       "at": "18:00",
-      "place": "workshop"
+      "place": "workshop",
+      "say": "Supper can wait. Supper always waits."
     },
     {
       "at": "19:15",
-      "place": "belfry"
+      "place": "belfry",
+      "say": "You can see the whole town from here."
     }
   ]
 }

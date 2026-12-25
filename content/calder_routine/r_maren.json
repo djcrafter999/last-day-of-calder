@@ -4,27 +4,33 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "tully_house"
+      "place": "tully_house",
+      "say": "One cup, one plate. Soon washed."
     },
     {
       "at": "08:00",
-      "place": "low_lane"
+      "place": "low_lane",
+      "say": "Good drying wind, if the rain keeps off."
     },
     {
       "at": "09:00",
-      "place": "tully_house"
+      "place": "tully_house",
+      "say": "There's always something wants mending."
     },
     {
       "at": "11:45",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "I'll not keep you, Ada. Only looking in."
     },
     {
       "at": "12:30",
-      "place": "tully_house"
+      "place": "tully_house",
+      "say": "Kettle's on, if you're passing."
     },
     {
       "at": "18:00",
       "place": "tully_window",
+      "say": "Nights are drawing in.",
       "when": [
         "!s3"
       ]
@@ -32,6 +38,7 @@
     {
       "at": "18:00",
       "place": "hill_gate",
+      "say": "Plenty of light to see by, up here.",
       "when": [
         "s3"
       ]
