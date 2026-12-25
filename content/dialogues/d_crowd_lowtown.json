@@ -6,6 +6,24 @@
         {
           "check": "mended",
           "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "weir"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
             "sorrow": "s2"
           }
         },
@@ -139,6 +157,21 @@
     },
     "e3": {
       "text": "Funny you say that. I dreamt of water last night. Brown water, up to the sills."
+    },
+    "weir": {
+      "text": "The weir money's gone, and it's us below it. I've put my good boots by the door.",
+      "choices": [
+        {
+          "text": "Where will you go tonight?",
+          "to": "weir_go"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir_go": {
+      "text": "Up the hill, if somebody goes first. I'd feel a fool on my own."
     }
   }
 }

@@ -6,6 +6,24 @@
         {
           "check": "mended",
           "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        }
+      ],
+      "to": "weir"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
             "sorrow": "s2"
           }
         },
@@ -166,6 +184,21 @@
     },
     "e4": {
       "text": "Every morning, I think. Same bread, same weather, same ache in my knee."
+    },
+    "weir": {
+      "text": "The warden's owned up. He spent the weir money, every penny. I bought him a pint last week, and all.",
+      "choices": [
+        {
+          "text": "Where will you go tonight?",
+          "to": "weir_go"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir_go": {
+      "text": "If the weir's as bad as he says, somewhere high. I never liked that river."
     }
   }
 }
