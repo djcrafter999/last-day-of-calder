@@ -1,11 +1,13 @@
 import { defineClient } from '@flagstone-engine/client';
 import type {} from '@flagstone-engine/audio/client';
+import { LightSource } from '@flagstone-engine/lighting/shared';
 import type { z } from '@flagstone-engine/schema';
 import { foldChat } from './chat-fold.ts';
 import { renderGuide } from './guide.ts';
+import { markRing } from './mark-ring.ts';
 import { onPanelOpen } from './panels.ts';
 import { applyTheme, fitPhone, sign } from './theme.ts';
-import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
+import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, MARK_LIGHT, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
 type Board = z.output<(typeof BoardSent)['schema']>;
@@ -216,15 +218,41 @@ export const loop = defineClient(loopModule, (ctx) => {
     );
   };
 
-  // From 19:50 the edges of the screen darken (R38).
-  const dusk = el('div', 'position:fixed;inset:0;pointer-events:none;transition:box-shadow 2s;z-index:5;');
-  document.body.append(dusk);
+  // From 19:50 the edges of the screen darken (R38): the town's edges, under the clock, the chat and the windows.
+  const dusk = el('div', 'position:absolute;inset:0;pointer-events:none;transition:box-shadow 2s;');
+  dusk.id = 'calder-dusk';
+  const town = document.querySelector('.tw-panels')?.parentElement?.querySelector(':scope > canvas');
+  if (town) town.after(dusk);
+  else document.body.append(dusk);
   const drawDusk = () => {
     const m = minutes();
     const flood = minutesOf(state.floodHour);
     const k = m >= flood - 10 && m < flood + 30 ? Math.min(1, (m - (flood - 10)) / 10) : 0;
     dusk.style.boxShadow = k > 0 ? `inset 0 0 ${80 + 120 * k}px ${40 * k}px rgba(10,6,20,${0.5 + 0.4 * k})` : 'none';
   };
+
+  // The reset goes from the darkest hour to the morning in one frame: a dark cover lifts instead, so the light comes up slowly.
+  const night = el('div', 'position:absolute;inset:0;pointer-events:none;background:#14141f;opacity:0;');
+  night.id = 'calder-night';
+  dusk.after(night);
+  const wake = () => {
+    night.style.transition = 'none';
+    night.style.opacity = '0.85';
+    void night.offsetWidth; // so the browser draws it dark before it lifts
+    night.style.transition = 'opacity 2.5s ease-in';
+    night.style.opacity = '0';
+  };
+
+  // A ring on the ground around each open mark of a two-player moment: by day its pale light cannot be seen.
+  ctx.effect({
+    id: 'loop:marks',
+    slot: 'world',
+    draw: () =>
+      [...ctx.entities()].flatMap((e) => {
+        const at = e.position;
+        return at !== undefined && e.get(LightSource)?.color === MARK_LIGHT ? markRing(at.x, at.y, at.floor) : [];
+      }),
+  });
 
   // The journal (J): Memories, Today, The Town.
   let tab: 'memories' | 'today' | 'town' = 'memories';
@@ -412,6 +440,7 @@ export const loop = defineClient(loopModule, (ctx) => {
   });
 
   ctx.on(StateChanged, (s) => {
+    if (state.phase === 'flood' && s.phase === 'day') wake();
     state = s;
     drawJournal();
     setMusic();
