@@ -258,7 +258,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   is no reset. The ending scene plays (story.md, Act 5), every character
   with the finale active gets `deed.last_bell` and the title
   `title.last_bell`, and at the end of the scene every online player is
-  moved to `calder_mere` at 06:00 and `second_morning` starts for them.
+  moved to `calder_mere` at 06:00 (each to a tile
+  of their own below the bench, so nobody is shut in) and `second_morning` starts for them.
   The town map is sealed: logins and the inn's portal lead to the mere
   until a new Cycle.
 - **R32. Failure** of the finale is a normal reset. Mended sorrows stay.

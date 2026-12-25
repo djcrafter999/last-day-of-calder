@@ -747,6 +747,15 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   };
 
   // The finale's end (R31): standing firm, the ending scene, the seal; and the next Cycle (R34).
+  /** Where the next player arrives in the mere: every other tile below the bench, so a standing crowd shuts nobody in. */
+  const arrivals = Array.from({ length: 44 }, (_, i) => ({ dx: (i % 11) - 5, dy: Math.floor(i / 11) }))
+    .filter(({ dx, dy }) => (dx + dy) % 2 === 0)
+    .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy));
+  let arrived = 0;
+  const mereArrival = () => {
+    const { dx, dy } = arrivals[arrived++ % arrivals.length]!;
+    return { map: config.mereMap as MapId, x: config.mereSpawn.x + dx, y: config.mereSpawn.y + dy, floor: 0 };
+  };
   let stoodChecked = false;
   let lastRun = -1;
   let endingAt: number | null = null;
@@ -823,7 +832,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     for (const p of ctx.players()) {
       dialogue.close(p.entity);
       const from = ctx.world.instanceOf(p.entity);
-      from?.requestTransfer(p.entity, { map: config.mereMap as MapId, ...config.mereSpawn, floor: 0 });
+      from?.requestTransfer(p.entity, mereArrival());
       const epilogue = `${NS}:${config.epilogueQuest}`;
       if (quests.state(p.entity, epilogue) === 'none') quests.start(p.entity, epilogue);
       sendJournal(p.entity);
@@ -854,7 +863,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
     // After an ending (R31) the town is sealed: everyone arrives in the mere.
     if (w.sealed) {
-      if (instance.mapId === config.map) instance.requestTransfer(entity, { map: config.mereMap as MapId, ...config.mereSpawn, floor: 0 });
+      if (instance.mapId === config.map) instance.requestTransfer(entity, mereArrival());
       return;
     }
     if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);

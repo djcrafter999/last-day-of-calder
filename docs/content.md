@@ -47,8 +47,8 @@ placed by time; crowd NPCs use ordinary npc spawners.
 | `drowned_clockmaker` | The Drowned Clockmaker | townsfolk | Spawned by `loop` on the belfry at the flood hour, despawned at the reset; not talkable; says "Again. Once more. Again." as he appears; a placed light (cold blue) moves with it | none | none | Belfry, flood only | M1 |
 | `crowd_market` | Market folk | townsfolk | Spawner in the square, 3, wander 4, respawn 30 s; greeting lines by hour; gather at the well when `osric_confessed`; one in each of three colours (`crowd_colours`) | none | none | Square | M2 |
 | `crowd_lowtown` | Low Town neighbour | townsfolk | Spawner on Low Lane, 3, wander 4; one in each of three colours (`crowd_colours`) | none | none | Low Lane | M2 |
-| `elias_mere` | Elias, the morning after | townsfolk | Stands at the hill bench | none | none | `calder_mere` | M4 |
-| `wren_mere` | Wren, the morning after | townsfolk | Sits at the hill bench; starts `second_morning` for late arrivals | none | none | `calder_mere` | M4 |
+| `elias_mere` | Elias | townsfolk | Stands at the hill bench | none | none | `calder_mere` | M4 |
+| `wren_mere` | Wren | townsfolk | Sits at the hill bench; starts `second_morning` for late arrivals | none | none | `calder_mere` | M4 |
 | `stone_mill`, `stone_letter`, `stone_lamp`, `stone_twins`, `stone_weir`, `stone_bell`, `stone_clock` | Memorial stones (one per sorrow) | townsfolk | Unmoving talkable NPCs with a stone sprite; each speaks its sorrow's farewell | none | none | `calder_mere` shore | M4 |
 
 ## Routines

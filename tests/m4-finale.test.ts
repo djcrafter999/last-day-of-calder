@@ -251,9 +251,9 @@ scenario('Second Morning: the stones and Elias make a Keeper; the lamp stone tha
   expect(await readObject(world, alice, 'Memorial stone: The Lamp')).toContain('Thank you, alice');
   expect(await readObject(world, bob, 'Memorial stone: The Lamp')).not.toContain('Thank you');
   // Elias waits until the stones are heard.
-  expect(await readObject(world, alice, 'Elias, the morning after')).toContain('hear them all');
+  expect(await readObject(world, alice, 'Elias')).toContain('hear them all');
   for (const s of STONES) await readObject(world, alice, `Memorial stone: ${s}`);
-  await talkNamed(world, alice, 'Elias, the morning after');
+  await talkNamed(world, alice, 'Elias');
   await choose(world, alice, 'Continue');
   await alice.intent('dialogue:close', {});
   await world.advance({ ticks: 2 });
@@ -262,7 +262,7 @@ scenario('Second Morning: the stones and Elias make a Keeper; the lamp stone tha
   // A waker who logs in later arrives in the mere and gets the epilogue from Wren.
   const eve = await world.bot('eve');
   await eve.waitFor(() => world.server.world.instanceOf(id(eve))?.mapId === `${NS}calder_mere`, { what: 'the mere', timeoutTicks: 200 });
-  await readObject(world, eve, 'Wren, the morning after');
+  await readObject(world, eve, 'Wren');
   expect(quests.state(id(eve), `${NS}second_morning`)).toBe('active');
 });
 
@@ -360,4 +360,19 @@ test('R29: every one of the fifteen can be warned however their talk opens', () 
       if (!d.nodes[node]?.choices?.some((c) => c.text === 'Go up Rookery Hill at seven. Please.')) missing.push(`${npc}: ${node}`);
   }
   expect(missing).toEqual([]);
+});
+
+scenario('R31: nobody who arrives in the mere is shut in by the others standing still', async (t) => {
+  const world = await t.startGame(game);
+  const bots = (await world.bots(...Array.from({ length: 20 }, (_, i) => `waker${i}`))) as Bot[];
+  world.command('loop:ending');
+  const loop = world.server.modules.use('loop');
+  for (let i = 0; i < 120 && !loop.sealed(); i++) await world.advance({ seconds: 1 });
+  await world.advance({ seconds: 3 });
+  // Each in turn walks to the far side of the island and back; the rest never move.
+  for (const b of bots) {
+    const from = b.self();
+    expect(await b.moveTo(26, 42), `${b.name} from ${from.x},${from.y}`).toEqual({ ok: true });
+    expect(await b.moveTo(from.x, from.y), `${b.name} back to ${from.x},${from.y}`).toEqual({ ok: true });
+  }
 });

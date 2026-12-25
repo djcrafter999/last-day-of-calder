@@ -103,7 +103,7 @@ Lighting only (no particles or weather modules).
   | 18:00 | amber | evening |
   | 19:00 | deep orange-red | dusk, the warning hour |
   | 20:00 | dusky violet | the flood |
-  | 20:30 | blue-black | the end of the flood |
+  | 20:30 | dark blue, light enough to see people and water | the end of the flood |
 
 - **Lights:** inn lamps and the workshop lamp are always on (they only
   show where it is dark); Maren's window lamp from 18:00 (and at the

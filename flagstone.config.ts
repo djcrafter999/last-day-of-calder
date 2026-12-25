@@ -44,7 +44,7 @@ export default defineGame({
           { at: '18:00', ambient: '#f0b070' },
           { at: '19:00', ambient: '#d0603c' },
           { at: '20:00', ambient: '#6a4a80' },
-          { at: '20:30', ambient: '#1a1a30' },
+          { at: '20:30', ambient: '#3c3c60' },
         ],
       },
     ],
