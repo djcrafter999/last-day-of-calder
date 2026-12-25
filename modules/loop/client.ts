@@ -106,7 +106,10 @@ export const loop = defineClient(loopModule, (ctx) => {
     music = want;
     audio?.loop('loop-music', want);
   };
-  ctx.onMapEnter(() => setMusic());
+  ctx.onMapEnter(() => {
+    setMusic();
+    document.body.dataset.calderMap = ctx.map()?.id ?? ''; // theme.ts asks which map this is
+  });
   ctx.onAnyEvent((name, data) => {
     // The ending scene plays its own music once (R31): the phase music makes way for it.
     if (name === 'audio:play' && String((data as { id?: unknown }).id).endsWith(':music_ending')) {

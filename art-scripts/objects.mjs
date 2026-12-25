@@ -12,6 +12,7 @@
  *   6 stone       a plain memorial stone
  *   7-13          the stones carved with the seven signs:
  *                 wheel, letter, lamp, hands, weir, bell, clock
+ *   14-15         Biscuit the cat, asleep (breathing out and in)
  *
  *   node art-scripts/objects.mjs   -> data/art-out/objects.png, modules/loop/icons.ts
  */
@@ -31,7 +32,7 @@ const GLOW = ['#fff4c8', '#ffd878', '#f0a848'];
 const SACK = ['#f0eadc', '#d4ccba'];
 
 const SIGNS_ORDER = ['wheel', 'letter', 'lamp', 'hands', 'weir', 'bell', 'clock'];
-const sheet = new Canvas(F * (7 + SIGNS_ORDER.length), F);
+const sheet = new Canvas(F * (9 + SIGNS_ORDER.length), F);
 let frame = 0;
 const draw = (paint) => {
   const cv = new Canvas(F, F);
@@ -161,6 +162,31 @@ const stone = (cv, sign) => {
 };
 draw((cv) => stone(cv, null)); // 6
 for (const s of SIGNS_ORDER) draw((cv) => stone(cv, s)); // 7-13
+
+/** Biscuit, a ginger cat curled up asleep; `breath` lifts his back a pixel. */
+const cat = (cv, breath) => {
+  const [LIGHT, GINGER, STRIPE, SHADE] = ['#f0b070', '#d98a44', '#b0642c', '#8a4a22'];
+  cv.ellipse(17, 23 - breath / 2, 7.5, 4.5 + breath / 2, GINGER); // the curl of his back
+  cv.ellipse(17, 21 - breath, 5, 1.6, LIGHT);
+  for (const [x, y, h] of [[14, 20, 3], [17, 19, 4], [20, 20, 4]]) for (let i = 0; i < h; i++) cv.set(x + (i > 1 ? 1 : 0), y - breath + i, STRIPE);
+  for (let x = 13; x < 25; x++) cv.rect(x, 26, 1, 2, x % 4 === 0 ? STRIPE : GINGER); // the tail, round to his nose
+  cv.rect(13, 26, 9, 1, SHADE);
+  cv.ellipse(10, 24, 4.6, 3.8, SHADE); // his head, on his paws
+  cv.ellipse(10, 24, 4, 3.2, GINGER);
+  for (const [x, tip] of [[7, 0], [12, 1]]) {
+    cv.rect(x, 20, 2, 2, GINGER);
+    cv.set(x + tip, 19, GINGER);
+    cv.set(x + 1 - tip, 21, '#e0a0a0');
+  }
+  cv.rect(10, 21, 1, 2, STRIPE);
+  cv.rect(7, 24, 2, 1, INK); // eyes shut
+  cv.rect(12, 24, 2, 1, INK);
+  cv.set(10, 25, '#c86a6a');
+  cv.rect(9, 26, 3, 1, '#f4ead0');
+  cv.rect(12, 27, 3, 1, '#f4ead0'); // the tip of the tail
+};
+draw((cv) => cat(cv, 0)); // 14
+draw((cv) => cat(cv, 1)); // 15
 
 sheet.save('data/art-out/objects.png', 2);
 

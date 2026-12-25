@@ -19,6 +19,12 @@
           "npc": "last-day-of-calder:gideon",
           "text": "M. Tully. Water's had this one. Now, how long have you been in my box?"
         }
+      ],
+      "said_mended": [
+        {
+          "npc": "last-day-of-calder:gideon",
+          "text": "M. Tully. Water's had this one. Maren's had the words, though, and that's the part that floats."
+        }
       ]
     }
   },
@@ -28,6 +34,12 @@
     {
       "npc": "last-day-of-calder:ada",
       "text": "Tully. Water's had this one. Dead letters stay dead."
+    }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:ada",
+      "text": "Tully. Water's had this one. But Maren's had the words out of it, so it can rest."
     }
   ]
 }

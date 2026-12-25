@@ -13,6 +13,22 @@ export const PAPER_BG = '#f3ead6';
 export const BRASS = '#a88a4a';
 export const RED = '#9a2a1c';
 
+/**
+ * Second Morning can only be walked on Calder Mere, so its lines leave the
+ * tracker anywhere else; the quest, its progress and its entry in the log
+ * (L) stay as they are. Stand-in for an engine gap: the quests module cannot
+ * leave a quest out of its tracker (docs/engine-notes.md, #124). The
+ * tracker is a flat list, so each line is found by counting from the title,
+ * and the count stops at the next quest's title.
+ */
+const EPILOGUE = '[data-quest$=":second_morning"]';
+const TRACKER = 'body:not([data-calder-map$=":calder_mere"]) [data-panel="quests:tracker"]';
+const LINES = 7; // the longest stage: seven stones
+export const EPILOGUE_CSS = `
+${Array.from({ length: LINES + 1 }, (_, n) => `${TRACKER} ${EPILOGUE}${' + div:not([data-quest])'.repeat(n)}`).join(',\n')},
+${TRACKER}:has(${EPILOGUE}):not(:has([data-quest]:not(${EPILOGUE}))) { display: none !important; }
+`;
+
 export const THEME_CSS = `
 .tw-panels { font: 14px/1.45 Georgia, 'Times New Roman', serif; }
 .tw-window {
@@ -58,7 +74,7 @@ export const THEME_CSS = `
 
 /* The quest tracker and log share the paper. */
 [data-panel^="quests"] { color: ${INK}; }
-`;
+${EPILOGUE_CSS}`;
 
 /** Adds the theme's stylesheet once. */
 export const applyTheme = () => {

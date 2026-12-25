@@ -11,5 +11,11 @@
       "npc": "last-day-of-calder:hal",
       "text": "Three hundred, the guild says. Three hundred."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:hal",
+      "text": "Three hundred, the guild says. Three hundred, and I never owed them a penny."
+    }
   ]
 }

@@ -34,7 +34,7 @@
       ]
     },
     {
-      "text": "Be at the sluice wheel with Hal between 17:00 and 17:20.",
+      "text": "Talk to Hal at the sluice wheel between 17:00 and 17:20, and tell him the note is torn.",
       "objectives": [
         {
           "custom": "sluice_open",

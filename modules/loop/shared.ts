@@ -60,12 +60,13 @@ export const SecretSchema = z.strictObject({
   place: z.string().optional().describe('The place mark or speaker, for the board.'),
   ...Window,
   variants: z
-    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window, said: Said.optional() }))
+    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window, said: Said.optional(), said_mended: Said.optional() }))
     .optional()
-    .describe('Per-variant place, window and, where it differs, lines (R33); the Cycle seed picks one.'),
+    .describe('Per-variant place, window and, where they differ, lines (R33); the Cycle seed picks one.'),
   board: z.string().describe('What the board and journal say about it.'),
   remember: z.string().describe('The system line on a new memory: "You will remember this: ...".'),
   said: Said.optional().describe('Overheard only: the lines the witness hears, just before the memory.'),
+  said_mended: Said.optional().describe('The lines instead of `said` once the sorrow is mended: the same secret, looked back on.'),
   sets: z.string().optional().describe('A flag the witness also gets (e.g. today.saw_breach).'),
 });
 export type Secret = z.output<typeof SecretSchema>;
@@ -138,6 +139,18 @@ export const FloodProps = z.strictObject({
   height: z.number().int().min(1),
   tile: z.number().int().min(1).describe('Global tile ID of the water tile to lay.'),
   layer: z.string().default('ground'),
+});
+
+/** Placed `calder_change`: a rectangle of the map that looks different for part of the day (the weir). It changes nobody's way. */
+export const ChangeProps = z.strictObject({
+  from: Clock,
+  to: Clock.optional().describe('When the map looks as before again; without it, at the reset.'),
+  width: z.number().int().min(1).default(1),
+  height: z.number().int().min(1).default(1),
+  tile: z.number().int().min(1).describe('Global tile ID shown meanwhile.'),
+  layer: z.string().default('ground'),
+  sound: z.string().optional().describe('A sound (short ID) as it changes, for players within `range` tiles.'),
+  range: z.number().int().min(0).default(24),
 });
 
 /** Placed `calder_object`: a talkable thing (the Wakers' Board, the gear bench, the belfry bell). */
@@ -238,7 +251,7 @@ export const loopModule = defineModule({
   },
   // Secrets and sorrows stay on the server: the journal and board events carry what a player knows.
   serverOnlyContent: ['calder_secret', 'calder_sorrow', 'calder_loop_quest', 'calder_moment', 'calder_ending'],
-  entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
+  entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_change: ChangeProps, calder_object: ObjectProps },
   intents: { BoardIntent, TakeIntent },
   events: { StateChanged, HourStruck, MemoryGained, JournalSent, BoardSent, Fade },
 });

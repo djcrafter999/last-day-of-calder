@@ -26,7 +26,8 @@ when they are on (talk pauses and the leaving line).
 
 ## Content types
 
-`calder_routine`, one per townsperson: `npc`, the `leaving` line and the
+`calder_routine`, one per townsperson: `npc`, the `leaving` line (and in
+`leaving_when` others, for when it is no longer true, by tag) and the
 `stops`. A stop has `at` (HH:MM), `place` (a mark, or null to leave town)
 and `when` (tags that must all hold). It can also have `say`, an idle line
 of at most 44 characters, shown over the head of a townsperson who stands

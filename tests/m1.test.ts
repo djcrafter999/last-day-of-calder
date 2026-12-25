@@ -104,6 +104,8 @@ scenario(
     world.command('loop:skip 16:55');
     await goTo(world, alice, 'sluice_wheel', 1, 0);
     world.command('loop:skip 17:02');
+    await talkTo(world, alice, 'hal');
+    await choose(world, alice, "The note's torn");
     await world.advance({ seconds: 3 });
     expect(quests.state(a, S1)).toBe('done');
     expect(loop.isMended('s1')).toBe(true);

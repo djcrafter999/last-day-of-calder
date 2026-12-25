@@ -234,9 +234,10 @@ lines.
      seal was cut last month. Ada knows it, and now so does Hal." needs
      `memory.pryce_forgery` at least 1 and `memory.false_date` at 2. Sets
      the world today flag `debt_torn`; Pryce leaves early.
-  4. "Stand with Hal at the sluice wheel at five." Custom `sluice_open`:
-     moment `m_sluice` (17:00-17:20, one mark, Hal present). Sets the
-     world today flag `sluice_open`.
+  4. "Tell Hal at the sluice wheel at five that the note is torn." Custom
+     `sluice_open`: moment `m_sluice` (17:00-17:20, one mark, Hal
+     present), once a player there has picked "The note's torn. Pryce has
+     nothing. Open them, Hal." Sets the world today flag `sluice_open`.
 - **Rewards:** `deed.s1`; sorrow S1 mended (R23, R24).
 - **Flags set:** `deed.s1`.
 - **Prerequisites:** none. Loop quest.

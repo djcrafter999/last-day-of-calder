@@ -15,5 +15,15 @@
       "npc": "last-day-of-calder:ned",
       "text": "Into their hands. Right you are, Mr Marrow."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:elias",
+      "text": "For the county, Ned. Straight to the ferry, mind."
+    },
+    {
+      "npc": "last-day-of-calder:ned",
+      "text": "Straight to Gideon, Mr Marrow. It won't so much as see the bridge."
+    }
   ]
 }

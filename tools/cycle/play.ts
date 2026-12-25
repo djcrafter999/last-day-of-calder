@@ -196,9 +196,8 @@ const mendFive = (stage: Stage, crew: Crew) => {
       await w.until('16:01');
       await w.talk('pryce', 'mill_yard', ['That seal was cut last month'], 's1-pryce');
       await w.until('17:00');
-      // Standing with Hal is enough, so the sorrow can be mended before the answer is given (#118).
       await w.approach(NAMES['hal']!, 'sluice_wheel');
-      if (w.has("The note's torn")) await w.answer("The note's torn").catch(() => stage.log('juno: Hal opened the sluices before the answer'));
+      await w.answer("The note's torn");
       await stage.beat('s1-hal', w);
       await w.close();
       await w.go('sluice_wheel');

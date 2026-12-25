@@ -38,3 +38,24 @@ scenario('R12: talking to Hal at 06:44 holds him; after 30 real seconds he leave
   const p = town?.entities.get(hal, Position);
   expect(p !== undefined && yard !== undefined && Math.abs(p.x - yard.x) <= 1 && Math.abs(p.y - yard.y) <= 1).toBe(true);
 });
+
+scenario('R12: with her sorrow mended Wren is not packing: she leaves a talk with another line', async (t) => {
+  const world = await t.startGame(game);
+  const schedule = world.server.modules.use('schedule');
+  await world.advance({ seconds: 2 });
+  const alice = await world.bot('alice');
+  const leaves = async () => {
+    world.command('loop:reset');
+    world.command('loop:skip 08:30');
+    await world.advance({ seconds: 1 });
+    const wren = schedule.entity(`${NS}wren`) as EntityId;
+    const at = world.instance(`${NS}calder`)!.entities.get(wren, Position)!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) if ((await alice.moveTo(at.x + dx, at.y + dy)).ok) break;
+    expect(await alice.intent('dialogue:talk', { entity: wren })).toEqual({ ok: true });
+    await world.advance({ seconds: 32 });
+    return alice.heard().filter((l) => l.text.startsWith('Wren Marrow:')).map((l) => l.text).at(-1);
+  };
+  expect(await leaves()).toContain('packing');
+  world.command('loop:mend s7');
+  expect(await leaves()).toContain('kettle');
+});

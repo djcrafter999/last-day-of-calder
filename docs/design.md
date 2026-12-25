@@ -159,7 +159,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   mark stands in front of a door: one standing there blocks the way.
 - **R12.** While a player talks to a townsperson, its walk pauses. After
   30 real seconds of pause it says its routine's leaving line ("The mill
-  won't wait, friend.") and the dialogue closes.
+  won't wait, friend.") and the dialogue closes. A mended sorrow can
+  change that line (Wren is not packing any more).
 - **R13.** A townsperson's place at any time is reproducible: after a
   reset, a server restart or an admin `loop:skip` each one is put at the
   mark of the stop its routine says for the current time (not partway
@@ -411,7 +412,9 @@ has variants), the board text and the journal line. Overheard secrets use
 placed `calder_listen` areas that the `loop` module watches; spoken ones
 are dialogue choices with an `hour` condition and a `witness` action. A
 player who listens long enough to an overheard scene first reads its lines
-(`said`, per variant where they differ) in chat, then the memory. The
+(`said`, per variant where they differ) in chat, then the memory. Once the
+scene's sorrow is mended they are other lines (`said_mended`), which look
+back on it, so a latecomer can still learn the memory. The
 board and journal are client panels of the `loop` module.
 
 ### Sorrows and moments
@@ -438,10 +441,17 @@ S4 waker within 6 sets `twins_reconciled`; once `osric_confessed` is set
 the market crowd walks to the well and one of them speaks; once
 `pip_rang` is set the bell tolls; and with S4 mended the Hollis cart (a
 sprite) stands at the bridge from 18:30, where the twins wait by it.
+Biscuit (a sprite) sleeps in a corner of the chapel loft from 14:00 to 15:00,
+and blocks nobody.
+
+The weir shows the day too: from 08:00 to 09:00 a crack in its stone weeps,
+and at 18:00 the spillway breaks, heard by whoever is within 24 tiles, and
+stays broken until the reset. Each is a placed `calder_change`: other tiles
+for part of the day, on tiles nobody can walk on either way.
 
 A moment mark with `ready` counts only a player who has picked the
 dialogue choice that runs `moment_ready` this loop (Osric's "Say it to
-the town", Pip's "Every rung"). While a two-player moment's window is
+the town", Pip's "Every rung", Hal's "The note's torn"). While a two-player moment's window is
 open, each of its marks glows (a pale blue light, radius 2), so players
 who split up can find their tile; the glow goes out when the window
 closes or the moment is done.
@@ -532,7 +542,10 @@ watch and the quest gives `title.keeper`.
 Client panels from the `loop` module: the clock HUD (top centre), the
 journal (J) with three tabs (Memories, Today, The Town; T turns the page), and the board
 panel. The quest tracker (top right) and quest log (L) are the quests
-module's own.
+module's own. Second Morning shows in the tracker only on Calder Mere: a
+player who has not heard every stone when the next Cycle begins keeps the
+quest and what they heard, in the log, and takes it up again at the town's
+next ending.
 
 The UI theme (`modules/loop/theme.ts`, art-and-audio.md "UI feel") is a
 stylesheet the loop client adds: every window is cream paper with a

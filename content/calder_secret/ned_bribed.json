@@ -11,5 +11,15 @@
       "npc": "last-day-of-calder:osric",
       "text": "Off the bridge at noon. Make it look like the wind."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:osric",
+      "text": "Off the bridge at noon, I told you. I paid you for it."
+    },
+    {
+      "npc": "last-day-of-calder:ned",
+      "text": "You did, Mr Hale. You can have your coin back."
+    }
   ]
 }

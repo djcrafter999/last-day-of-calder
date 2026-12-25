@@ -19,6 +19,10 @@ export type Stop = z.output<typeof StopSchema>;
 export const RoutineSchema = z.strictObject({
   npc: z.string().describe('The NPC content ID.'),
   leaving: z.string().default('I must be going.').describe('Said when a talk pause runs out (R12).'),
+  leaving_when: z
+    .array(z.strictObject({ say: z.string().min(1), when: z.array(z.string()).min(1).describe('Tags that must all hold, as for a stop.') }))
+    .default([])
+    .describe('Other leaving lines, for when the usual one is no longer true; the first whose tags hold is said.'),
   stops: z.array(StopSchema).min(1),
 });
 export type Routine = z.output<typeof RoutineSchema>;
