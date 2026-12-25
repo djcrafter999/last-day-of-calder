@@ -19,6 +19,8 @@ export default defineGame({
   tileSize: 32,
   startMap: 'last-day-of-calder:calder',
   startPosition: { x: 20, y: 20 },
+  // A 1536x730 laptop window shows 48 tiles across: a smaller radius leaves black strips and people popping in at the edges.
+  viewRadius: 26,
   player: { sprite: 'last-day-of-calder:character', speedMs: 250 },
   modules: [
     // Seven engine modules, listed one by one (docs/engine-notes.md, Modules).
