@@ -221,7 +221,7 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
-- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
+- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86), also for the quest log, whose line colours are made for a dark window.
 - [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
 - Not reported to flagstone-engine yet: the quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
 - Reported to flagstone-engine, no public issue yet: a lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
@@ -230,6 +230,8 @@ Known engine bug, confirmed by the engine project, with no stand-in here:
 
 - A double click on a dialogue answer or on "Continue" also answers the next question when that window has an answer under the pointer (dialogue 1.3.0). A player can lose Moll's wager for the loop this way: a double click on "I'll take that bet." also answers "The mill." The fix comes after 1.4.0 (#107).
 - Local chat floats only the first 40 characters of a line over the speaker (chat 1.3.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
+- Not reported yet: names and speech over heads are darkened with the town, so from 20:00 they are nearly black (#139), and their size is fixed at 10 and 11 px (#140). No stand-in.
+- Not reported yet: the client does not heed a player's reduced-motion setting for flickering lights, animated tiles and rising text (#141). No stand-in; what moves is mild.
 - Not reported yet: the quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
 
 ## Engine gaps
