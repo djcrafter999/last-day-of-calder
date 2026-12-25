@@ -48,7 +48,8 @@ corners of town.
   find on the Wakers' Board, post plans with `/plan`, and split up to be
   in two places at once.
 - **First 10 minutes:** a new character wakes in a bed at the Drowsy
-  Heron at whatever hour the loop is at (R7). Tamsin the innkeeper looks
+  Heron at whatever hour the loop is at, and a line in the chat sends them
+  to Tamsin (R7). Tamsin the innkeeper looks
   at them strangely ("Have we met? You have the look of someone who's
   already had breakfast."), starts `first_bell` and shows the Wakers'
   Board, where earlier players' discoveries are already pinned. The HUD
@@ -132,8 +133,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   `loop.last` differs from the world's loop number.
 - **R7. Joining mid-loop.** A character that logs out and back in during
   the same loop keeps its today state and its position. A new character
-  appears at the Drowsy Heron's bed marks at the current hour. Nothing
-  about the world waits for a player.
+  appears at the Drowsy Heron's bed marks at the current hour and reads one
+  chat line: "You wake in a bed at the Drowsy Heron. Tamsin, the
+  innkeeper, may know what day it is." One who joins after an ending reads
+  it at their first morning in town. Nothing about the world waits for a
+  player.
 - **R8.** Every sorrow quest, the finale and the four short side quests
   are **loop quests**: repeatable, and abandoned by the reset. The list
   is kept as content (a `loop_quest` tag on the quest's entry in the

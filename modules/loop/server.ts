@@ -266,6 +266,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     flags.set(entity, 'loop.last', loopNumber);
     flags.set(entity, 'cycle.seen', w.cycle);
     if (woke) quests.progress(entity, 'custom', 'woke_again');
+    else chat.system('You wake in a bed at the Drowsy Heron. Tamsin, the innkeeper, may know what day it is.', [entity]); // R7
     sendJournal(entity);
   };
 
