@@ -24,3 +24,41 @@ scenario('R7: a new character is pointed to Tamsin once, at any hour', async (t)
   await world.advance({ seconds: 1 });
   expect(count(again, WELCOME)).toBe(0);
 });
+
+scenario('R4, R34: a new Cycle is announced once to each returning waker, there or not; a newcomer reads only the welcome', async (t) => {
+  const world = await t.startGame(game);
+  await world.advance({ seconds: 1 });
+  const line = 'Cycle 2 has begun. The town has forgotten its mended sorrows, and you your memories. Some secrets may not be where you left them.';
+  const same = 'Morning. The same morning. Loop 1.';
+  const [alice, bob] = await world.bots('alice', 'bob');
+  await world.advance({ seconds: 1 });
+  bob!.close();
+  await world.advance({ seconds: 2 });
+  // A newcomer who arrives after an ending wakes in a bed for the first time as the next Cycle starts.
+  world.command('loop:ending');
+  await world.advance({ seconds: 30 });
+  expect(world.server.modules.use('loop').sealed()).toBe(true);
+  const cara = await world.bot('cara');
+  await world.advance({ seconds: 1 });
+  expect(cara.mapId()).toBe(`${NS}calder_mere`);
+  expect(count(cara, WELCOME)).toBe(0);
+  world.command('loop:cycle new 19');
+  await world.advance({ seconds: 2 });
+  expect([count(alice!, `Morning. ${line}`), count(alice!, line), count(alice!, same)]).toEqual([1, 0, 0]);
+  expect(count(cara, WELCOME)).toBe(1);
+  // Bob comes back two loops later; Dan is new.
+  world.command('loop:reset');
+  world.command('loop:reset');
+  await world.advance({ seconds: 1 });
+  expect(count(alice!, 'Morning. The same morning. Loop 3.')).toBe(1);
+  const [back, dan] = await world.bots('bob', 'dan');
+  await world.advance({ seconds: 1 });
+  expect([count(back!, line), count(back!, WELCOME)]).toEqual([1, 0]);
+  expect([count(dan!, line), count(dan!, WELCOME)]).toEqual([0, 1]);
+  expect(world.server.modules.use('flags').get(back!.self().id as EntityId, 'cycle.seen')).toBe(2);
+  back!.close();
+  await world.advance({ seconds: 1 });
+  const third = await world.bot('bob');
+  await world.advance({ seconds: 1 });
+  expect(count(third, line)).toBe(0);
+});

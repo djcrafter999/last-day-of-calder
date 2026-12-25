@@ -122,7 +122,10 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   6. Sets the lighting time to 06:00.
   7. Adds 1 to the world's loop number.
   8. Plays the wake sound to everyone and sends one system chat line:
-     "Morning. The same morning. Loop <n>."
+     "Morning. The same morning. Loop <n>." In the first loop of a new
+     Cycle the line is "Morning. Cycle <c> has begun. The town has
+     forgotten its mended sorrows, and you your memories. Some secrets may
+     not be where you left them."
 - **R5. What survives the reset:** flags starting `memory.`, `deed.`,
   `title.`, `cycle.`, `loop.` and `seen.`; non-loop quests
   (`first_bell`, `side_sedges_rhymes`, `second_morning`); and the
@@ -283,7 +286,9 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   board and the seal, sets the loop number to 1, rolls a new seed and
   runs a reset. Each character, on its next login, clears its `memory.*`
   flags and its `side_sedges_rhymes` progress and gets `cycle.seen` set
-  to the new Cycle; `deed.*`, `title.*` and `cycle.endings` are kept.
+  to the new Cycle; `deed.*`, `title.*` and `cycle.endings` are kept. A
+  returning character who was offline as it began reads step 8's line,
+  without its "Morning", at that login.
 
 ### Players together
 

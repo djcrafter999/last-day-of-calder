@@ -270,6 +270,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     sendJournal(entity);
   };
 
+  /** What a returning waker reads when a Cycle begins, or at their first login in it (R34). */
+  const newCycleLine = () => `Cycle ${w.cycle} has begun. The town has forgotten its mended sorrows, and you your memories. Some secrets may not be where you left them.`;
+
   /** The reset list (R4), in order. */
   const reset = () => {
     const next = w.loop + 1;
@@ -299,7 +302,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     lastPhase = 'day';
     for (const fn of resetListeners) fn(w.loop);
     play('wake_chime');
-    chat.system(`Morning. The same morning. Loop ${w.loop}.`, 'all');
+    chat.system(w.loop === 1 ? `Morning. ${newCycleLine()}` : `Morning. The same morning. Loop ${w.loop}.`, 'all');
     broadcast();
     refreshBoard();
   };
@@ -904,7 +907,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (instance.mapId === config.map) instance.requestTransfer(entity, mereArrival());
       return;
     }
-    if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
+    const seen = flags.get(entity, 'cycle.seen');
+    if (flags.get(entity, 'loop.last') !== w.loop || seen !== w.cycle) resetCharacter(instance, entity, name, w.loop);
+    if (seen !== 0 && seen !== w.cycle) chat.system(newCycleLine(), [entity]);
   });
 
   // Nobody makes small talk in the flood or the ending.
