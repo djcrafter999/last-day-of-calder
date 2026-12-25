@@ -33,8 +33,9 @@ export const THEME_CSS = `
 .tw-window-body { padding: 8px 12px !important; }
 .tw-window button { font-family: Georgia, serif; }
 
-/* The dialogue window: this game is mostly reading. */
-[data-panel="dialogue:window"] .tw-window-body > div { min-width: 440px !important; max-width: 600px !important; font-size: 17px; line-height: 1.5; }
+/* The dialogue window: this game is mostly reading. The board's list of notes can be longer than the screen, so it scrolls. */
+[data-panel="dialogue:window"] .tw-window-body { box-sizing: border-box; min-width: 464px !important; max-width: 600px !important; max-height: 70vh; overflow-y: auto; }
+[data-panel="dialogue:window"] .tw-window-body > div { font-size: 17px; line-height: 1.5; }
 [data-panel="dialogue:window"] div[style*="font-weight: bold"] { color: ${RED} !important; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; }
 [data-panel="dialogue:window"] button[data-choice] {
   background: #ebdfc2 !important;
