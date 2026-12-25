@@ -150,7 +150,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const floor = p.entity.floor ?? 0;
       for (let y = p.entity.y; y < p.entity.y + p.props.height; y++)
         for (let x = p.entity.x; x < p.entity.x + p.props.width; x++)
-          if (!instance.grid.blocksMove(x, y, floor)) instance.setTile(x, y, floor, p.props.layer, p.props.tile);
+          // Dry: walls, trees and the river. A barrel or a table stands in the water.
+          if (!tileProperties(ctx.world.project, instance.map, instance.tileAt(x, y, floor, p.props.layer)).blocksMove && instance.tileAt(x, y, floor, p.props.layer) > 0)
+            instance.setTile(x, y, floor, p.props.layer, p.props.tile);
     }
     play('water_rise');
   };

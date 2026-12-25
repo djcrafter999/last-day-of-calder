@@ -1,4 +1,6 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
+import { streets } from './lib/calder-streets.ts';
+import { out, wear } from './lib/ground.ts';
 import { ROOF_FLOOR, b as wall, house } from './lib/houses.ts';
 import type { BUILDINGS } from './tiles/buildings.ts';
 
@@ -23,17 +25,14 @@ import type { BUILDINGS } from './tiles/buildings.ts';
 const GRASS = 1;
 const DIRT = 2;
 const FLOOR = 4;
-const WALL = 5;
-const WATER = 6;
 const TREE = 7;
 const UP = 9;
 const DOWN = 10;
-const STALL = 12;
 // Calder tileset (first global ID 13).
 const COBBLE = 13;
 export const FLOOD_WATER = 14;
 const PLANKS = 15;
-const FENCE = 16;
+const RAILS = 16; // a stretch of fence, on grass
 const FIELD = 17;
 const RIVER = 18;
 
@@ -48,6 +47,21 @@ const stairs = (m: Ed, id: string, from: number, up: [number, number], down: [nu
   m.place({ id: `${id}_down`, type: 'stairs', x: down[0], y: down[1], floor: to, props: { to: { floor: from, x: down[0] + dx, y: down[1] } } });
 };
 
+/** A fence along straight runs from corner to corner, leaving out the `gaps`. */
+const fence = (m: Ed, corners: readonly (readonly [number, number])[], gaps: readonly (readonly [number, number])[] = []) => {
+  const on = new Map<string, [number, number]>();
+  corners.slice(1).forEach(([x2, y2], i) => {
+    const [x1, y1] = corners[i] as readonly [number, number];
+    for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) on.set(`${x},${y}`, [x, y]);
+  });
+  for (const [x, y] of on.values()) {
+    if (gaps.some(([gx, gy]) => gx === x && gy === y)) continue;
+    const [n, e, s, w] = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy]) => on.has(`${x + (dx as number)},${y + (dy as number)}`));
+    const tile = !e && !w ? 'fence_v' : e && s ? 'fence_nw' : w && s ? 'fence_ne' : e && n ? 'fence_sw' : w && n ? 'fence_se' : null;
+    m.set(x, y, tile === null ? RAILS : out(tile));
+  }
+};
+
 /** A place mark (routines, moments and secrets refer to it by name). */
 const mark = (m: Ed, place: string, x: number, y: number, floor = 0) =>
   m.place({ id: `mark_${place}`, type: 'calder_mark', x, y, floor, props: { place } });
@@ -60,8 +74,11 @@ export default (b: MapBuilder): string => {
     width: 128,
     height: 96,
     floors: [0, 1, 2, ROOF_FLOOR],
-    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings'],
-    layers: [{ id: 'ground', pass: 'ground' }],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings', 'last-day-of-calder:outdoors'],
+    layers: [
+      { id: 'ground', pass: 'ground' },
+      { id: 'objects', pass: 'sorted' }, // furniture, stalls, trees: lib/props.ts
+    ],
   });
   m.fill(GRASS);
 
@@ -132,9 +149,7 @@ export default (b: MapBuilder): string => {
   ].entries())
     light(m, `inn_lamp_${i + 1}`, x as number, y as number, f as number, { radius: 4, color: '#ffc880', flicker: 0.2 });
 
-  // The square: the well and market stalls.
-  m.set(35, 51, WATER);
-  for (const x of [27, 29]) m.set(x, 53, STALL);
+  // The square (its well and stalls are in lib/calder-streets.ts).
   mark(m, 'square', 32, 46);
   mark(m, 'square_well', 34, 50);
   mark(m, 'market_stalls', 28, 52);
@@ -182,7 +197,8 @@ export default (b: MapBuilder): string => {
     front: ['stone_window', 'stone_wall', 'stone_hoist', 'stone_wall'],
     extras: [['chimney', 2, 4], ['patched', 5, 5], ['patched', 3, 6], ['skylight', 6, 4]],
   });
-  m.rect(13, 58, 6, 9, DIRT).rect(13, 57, 6, 1, FENCE).rect(19, 57, 1, 6, FENCE);
+  m.rect(13, 58, 6, 9, DIRT);
+  fence(m, [[13, 57], [19, 57], [19, 62]]);
   m.rect(4, 67, 12, 5, DIRT);
   m.rect(2, 66, 2, 6, RIVER); // the millrace
   mark(m, 'mill_floor', 8, 62);
@@ -208,7 +224,8 @@ export default (b: MapBuilder): string => {
   });
   mark(m, 'tully_house', 53, 61);
   mark(m, 'tully_window', 54, 65);
-  m.rect(57, 58, 7, 8, DIRT).rect(57, 57, 7, 1, FENCE).rect(64, 57, 1, 9, FENCE);
+  m.rect(57, 58, 7, 8, DIRT);
+  fence(m, [[57, 57], [64, 57], [64, 65]]);
   mark(m, 'hollis_yard', 60, 61);
   m.rect(34, 56, 16, 1, COBBLE); // a back lane behind the Pike, to Tully House
   m.rect(49, 56, 1, 2, COBBLE);
@@ -227,8 +244,9 @@ export default (b: MapBuilder): string => {
   mark(m, 'chapel_yard', 51, 44);
 
   // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate.
-  m.rect(64, 22, 17, 21, FIELD).rect(64, 21, 17, 1, FENCE).rect(63, 21, 1, 23, FENCE).rect(81, 21, 1, 23, FENCE);
-  m.rect(64, 43, 17, 1, FENCE).set(72, 43, DIRT);
+  m.rect(64, 22, 17, 21, FIELD).set(72, 43, DIRT);
+  fence(m, [[71, 43], [63, 43], [63, 21], [81, 21], [81, 43], [73, 43]], [[81, 30]]); // the milestone stands in the gap
+  m.set(71, 43, out('fence_end_e')).set(73, 43, out('fence_end_w')).set(81, 30, out('milestone'));
   m.rect(72, 44, 1, 3, DIRT); // the Rookery path, up from the weir road
   mark(m, 'rookery_path', 72, 45);
   mark(m, 'hill_gate', 72, 42);
@@ -237,7 +255,7 @@ export default (b: MapBuilder): string => {
   // The Old Bridge's middle, and the ferry: the landing on the north bank and Gideon's hut.
   mark(m, 'bridge_mid', 48, 73);
   mark(m, 'bridge_cart', 51, 71); // where the Hollis cart waits once S4 is mended
-  m.rect(62, 69, 6, 3, PLANKS); // the landing stage
+  m.rect(62, 69, 6, 2, PLANKS).rect(62, 71, 6, 1, out('planks_edge')); // the landing stage
   house(m, { x: 66, y: 62, w: 6, h: 6, floor: FLOOR, walls: 'timber', roof: 'moss', door: 'timber_door', doors: [[66, 65]],
     front: ['timber_wall', 'timber_window'],
     extras: [['chimney', 4, 2]],
@@ -246,7 +264,6 @@ export default (b: MapBuilder): string => {
   mark(m, 'ferry_hut', 68, 64);
 
   // The Weir Road: the milestone, the warden's lodge, the weir and its spillway (north edge).
-  m.set(81, 30, WALL); // the milestone itself
   mark(m, 'weir_milestone', 83, 30);
   house(m, { x: 75, y: 11, w: 7, h: 6, floor: FLOOR, walls: 'stone', roof: 'warm', door: 'stone_door', doors: [[81, 14]],
     front: ['stone_wall', 'stone_window'],
@@ -254,7 +271,7 @@ export default (b: MapBuilder): string => {
   });
   mark(m, 'warden_lodge', 78, 14);
   m.rect(82, 2, 3, 6, COBBLE);
-  m.rect(86, 6, 4, 2, WALL); // the weir's stone
+  m.rect(86, 6, 4, 2, out('weir_stone')).rect(86, 8, 4, 2, out('weir_foam'));
   mark(m, 'weir_bank', 84, 9);
   mark(m, 'spillway', 84, 3);
 
@@ -312,6 +329,9 @@ export default (b: MapBuilder): string => {
     m.set(x, y, TREE);
 
   // The Old Bridge over the river, south from Low Lane (Low Town is painted in M2).
-  m.rect(47, 69, 3, 3, COBBLE).rect(47, 72, 3, 4, PLANKS);
+  m.rect(47, 69, 3, 3, COBBLE).rect(48, 72, 1, 4, PLANKS).rect(47, 72, 1, 4, out('planks_rail_w')).rect(49, 72, 1, 4, out('planks_rail_e'));
+
+  streets(m, { grass: GRASS, tree: TREE });
+  wear(m, { grass: GRASS, dirt: DIRT, cobble: COBBLE, river: RIVER });
   return 'Built calder (M1: the western half).';
 };

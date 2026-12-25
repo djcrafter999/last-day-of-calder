@@ -4,12 +4,17 @@
   "floors": [0],
   "tilesets": [
     "last-day-of-calder:town",
-    "last-day-of-calder:calder"
+    "last-day-of-calder:calder",
+    "last-day-of-calder:outdoors"
   ],
   "layers": [
     {
       "id": "ground",
       "pass": "ground"
+    },
+    {
+      "id": "objects",
+      "pass": "sorted"
     }
   ],
   "properties": {
