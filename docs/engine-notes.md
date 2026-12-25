@@ -66,6 +66,19 @@ Other changes since the packet:
 - Saves write only the tiles and entities that changed. The database
   format is unchanged.
 - Packages are pinned to the exact version, with no `^` range.
+- **The seven open gaps were rechecked on 2026-12-25** against the
+  installed 1.3.0 packages, the CHANGELOG and the engine's docs. 1.3.0
+  closes none of them, so every stand-in stays:
+
+  | Engine issue | What 1.3.0 still does | Game issue |
+  | --- | --- | --- |
+  | #8 | A module's command name must start with its ID and `:` or `-`; there are no aliases | #88 |
+  | #9 | `ChatApi.filter` adds a filter; nothing runs the filters on other text | #89 |
+  | #13 | `NpcApi` has no walk-to and no arrival event; past `leash` an NPC walks home | #81 |
+  | #14 | Dialogue text fills only `{player}` and `{speaker}` | #84 |
+  | #15 | `core:sprite` holds a sprite and an animation, no tint (only client effects have one) | #85 |
+  | #16 | Windows and the chat have class names; the inside of the dialogue and quest panels has inline styles only | #86 |
+  | #17 | The module guide (`05-modules.md`) names neither `setTile` nor `requestTransfer`; only the API listing does | #87 |
 
 ## Modules
 
@@ -200,16 +213,13 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 ### 1. No NPC daily schedules or "walk to" API
 
 - **Needed for:** routines (R11-R15), M1.
-- **Workaround in the game:** the `schedule` module. The npc module's
-  public API has `spawn`, `despawn` and `state` but no walk-to; the sim
-  has a `core:moveTo` intent (server path-finding) and instances accept
-  queued intents. The module queues `core:moveTo` for each townsperson
-  entity when a stop begins. Check in M1 that a game-local module may
-  queue intents for an NPC entity and that the npc module's idle
-  behaviour does not fight it (set townsfolk with no wander and no
-  patrol). Fallback if not: move NPCs by despawn and spawn at the next
-  stop while no player is within view radius, and teleport them a few
-  tiles at a time when a player is near.
+- **Stand-in in the game:** the `schedule` module. The npc module's
+  public API has `spawn`, `despawn` and `state` but no walk-to. The
+  module plans each walk with the sim's `findPath`, as npc does for its
+  own walks, and sets the path on the `Movement` component. Townsfolk
+  have no wander, no patrol and a `leash` of 1000, so npc's idle
+  behaviour does not send them home. Arrival is noticed by reading
+  positions once a second.
 - **Engine issue:** filed as
   [flagstone-engine#13](https://github.com/djcrafter999/flagstone-engine/issues/13).
 
