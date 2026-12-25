@@ -24,6 +24,26 @@
         {
           "check": "hour",
           "args": {
+            "from": "08:30",
+            "to": "10:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "market_stalls",
+            "range": 4
+          }
+        }
+      ],
+      "to": "morning_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
             "from": "06:00",
             "to": "10:00"
           }
@@ -39,9 +59,109 @@
             "from": "10:00",
             "to": "17:00"
           }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "inn_hall",
+            "range": 4
+          }
         }
       ],
       "to": "day"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "market_stalls",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:00",
+            "to": "17:00"
+          }
+        }
+      ],
+      "to": "day"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "inn_door",
+            "range": 4
+          }
+        }
+      ],
+      "to": "evening_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "inn_hall",
+            "range": 4
+          }
+        }
+      ],
+      "to": "evening"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "tamsin",
+            "place": "market_stalls",
+            "range": 4
+          }
+        }
+      ],
+      "to": "evening_g4"
     },
     {
       "to": "evening"
@@ -560,6 +680,195 @@
     },
     "warn_no": {
       "text": "Leave my inn on a feeling? Give me a reason, love, not a feeling."
+    },
+    "morning_g1": {
+      "text": "Eggs, butter, and a word with the butcher. Go on, {player}, I can carry and talk.",
+      "do": [
+        {
+          "run": "news"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Elias and Wren again?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:30",
+                "to": "08:30"
+              }
+            },
+            {
+              "flag": "memory.quarrel",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s7"
+              }
+            }
+          ],
+          "to": "s7_start"
+        }
+      ]
+    },
+    "day_g2": {
+      "text": "Eggs, butter, and a word with the butcher. Go on, {player}, I can carry and talk.",
+      "do": [
+        {
+          "run": "news"
+        }
+      ]
+    },
+    "evening_g3": {
+      "text": "Come and stand in the door a minute, {player}. It's a lovely light. It's always a lovely light.",
+      "do": [
+        {
+          "run": "news"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Has Wren left anything with you?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "farewell_note"
+              }
+            }
+          ],
+          "to": "note_told"
+        },
+        {
+          "text": "Wren left you a note for her father.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_note",
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_note"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_note"
+              }
+            }
+          ],
+          "to": "note_given"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "evening_g4": {
+      "text": "Eggs, butter, and a word with the butcher. Go on, {player}, I can carry and talk.",
+      "do": [
+        {
+          "run": "news"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Has Wren left anything with you?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.wren_leaves",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "farewell_note"
+              }
+            }
+          ],
+          "to": "note_told"
+        },
+        {
+          "text": "Wren left you a note for her father.",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:30",
+                "to": "18:30"
+              }
+            },
+            {
+              "flag": "memory.farewell_note",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s7_clockmakers_grief",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_note",
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_note"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_note"
+              }
+            }
+          ],
+          "to": "note_given"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

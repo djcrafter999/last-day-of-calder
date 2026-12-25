@@ -39,9 +39,135 @@
             "from": "09:00",
             "to": "11:45"
           }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_house",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:00",
+            "to": "11:45"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:00",
+            "to": "11:45"
+          }
         }
       ],
       "to": "home"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_house",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s3"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "home_g2"
     },
     {
       "if": [
@@ -56,12 +182,264 @@
       "to": "home"
     },
     {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_window",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "hill_gate",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_house",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g8"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s3"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:45",
+            "to": "12:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s3"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:45",
+            "to": "12:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g10"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g10"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:45",
+            "to": "12:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_house",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "09:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:45",
+            "to": "12:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "low_lane",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "09:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "maren",
+            "place": "tully_house",
+            "range": 4
+          }
+        }
+      ],
+      "to": "out_g13"
+    },
+    {
       "to": "out"
     }
   ],
   "nodes": {
     "home": {
-      "text": "Come in, mind the step. Tea's stewed, but it's hot.",
+      "text": "I'm only out for a little. What is it, love?",
       "choices": [
         {
           "text": "Who is the lamp for?",
@@ -233,7 +611,7 @@
       ]
     },
     "out": {
-      "text": "Nothing today, Ada? Nothing today, Maren. Same every day, and I ask anyway.",
+      "text": "I'm only out for a little. What is it, love?",
       "choices": [
         {
           "text": "Who is the lamp for?",
@@ -761,6 +1139,1914 @@
     },
     "helper_ok": {
       "text": "The lamp will be at the gate. They'll see the way up by it."
+    },
+    "home_g1": {
+      "text": "Come in, mind the step. Tea's stewed, but it's hot.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "I have a letter. It's from Tobin. You should sit down.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "maren_read"
+              }
+            }
+          ],
+          "to": "read"
+        },
+        {
+          "text": "How are you, Maren?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "home_g2": {
+      "text": "Sheets out, sheets in. It's a good lane for wind.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "I have a letter. It's from Tobin. You should sit down.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "maren_read"
+              }
+            }
+          ],
+          "to": "read"
+        },
+        {
+          "text": "How are you, Maren?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "home_g3": {
+      "text": "Back again, and the kettle's on. You'll have to take me as you find me.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "I have a letter. It's from Tobin. You should sit down.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "maren_read"
+              }
+            }
+          ],
+          "to": "read"
+        },
+        {
+          "text": "How are you, Maren?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "home_g4": {
+      "text": "I only came in for stamps, Ada. Fancy that. Only stamps.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "I have a letter. It's from Tobin. You should sit down.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "maren_read"
+              }
+            }
+          ],
+          "to": "read"
+        },
+        {
+          "text": "How are you, Maren?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "home_g5": {
+      "text": "Nothing today, Ada? Nothing today, Maren. Same every day, and I ask anyway.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin"
+        },
+        {
+          "text": "I have a letter. It's from Tobin. You should sit down.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "set_today",
+              "args": {
+                "flag": "maren_read"
+              }
+            }
+          ],
+          "to": "read"
+        },
+        {
+          "text": "How are you, Maren?",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "to": "mended"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g6": {
+      "text": "The lamp's lit. He'll see it from the river. Don't you tell me he won't.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g7": {
+      "text": "Up the hill, lamp and all. It feels like the right place for it.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g8": {
+      "text": "Back again, and the kettle's on. You'll have to take me as you find me.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g9": {
+      "text": "I only came in for stamps, Ada. Fancy that. Only stamps.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g10": {
+      "text": "Nothing today, Ada? Nothing today, Maren. Same every day, and I ask anyway.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g11": {
+      "text": "Come in, mind the step. Tea's stewed, but it's hot.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g12": {
+      "text": "Sheets out, sheets in. It's a good lane for wind.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "out_g13": {
+      "text": "You're early. Sit, if you can find the chair under the mending.",
+      "choices": [
+        {
+          "text": "Who is the lamp for?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "maren_waits"
+              }
+            }
+          ],
+          "to": "tobin_out"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "maren"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "maren"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the hill gate at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s3"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "maren",
+                "place": "hill_gate"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

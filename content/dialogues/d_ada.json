@@ -18,12 +18,192 @@
         {
           "check": "hour",
           "args": {
+            "from": "15:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "office_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:30",
+            "to": "14:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "office_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "14:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "square_well",
+            "range": 4
+          }
+        }
+      ],
+      "to": "office_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "square_well",
+            "range": 4
+          }
+        }
+      ],
+      "to": "office_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "13:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "office_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
             "from": "08:00",
             "to": "16:00"
           }
         }
       ],
       "to": "office"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "inn_hall",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "19:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "post_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "ada",
+            "place": "square_well",
+            "range": 4
+          }
+        }
+      ],
+      "to": "hello_g8"
     },
     {
       "to": "hello"
@@ -152,7 +332,7 @@
       ]
     },
     "office": {
-      "text": "Letters in, letters out, and all of them wet this week. What can I do for you?",
+      "text": "Out and about, for once. If it's post, it'll keep till I'm behind the counter.",
       "choices": [
         {
           "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
@@ -474,6 +654,1162 @@
     },
     "warn_no": {
       "text": "The post office closes at six and opens at six. Hills don't come into it."
+    },
+    "office_g1": {
+      "text": "Afternoon sorting. Talk if you like, only I'll be counting.",
+      "choices": [
+        {
+          "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "seal"
+        },
+        {
+          "text": "Biscuit's asleep in the chapel loft.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_lost_cat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "16:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "told_ada"
+              }
+            }
+          ],
+          "to": "told"
+        },
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "office_g2": {
+      "text": "Back to it. I was gone half an hour and they've all been in, I can tell.",
+      "choices": [
+        {
+          "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "seal"
+        },
+        {
+          "text": "Biscuit's asleep in the chapel loft.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_lost_cat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "16:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "told_ada"
+              }
+            }
+          ],
+          "to": "told"
+        },
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "office_g3": {
+      "text": "I'm not at my counter, so I'm not the post. I'm a woman eating an apple.",
+      "choices": [
+        {
+          "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "seal"
+        },
+        {
+          "text": "Biscuit's asleep in the chapel loft.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_lost_cat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "16:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "told_ada"
+              }
+            }
+          ],
+          "to": "told"
+        },
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "office_g4": {
+      "text": "Letters in, letters out, and all of them wet this week. What can I do for you?",
+      "choices": [
+        {
+          "text": "What do you make of the guild's seal on Hal Corrin's debt note?",
+          "if": [
+            {
+              "flag": "memory.hal_debt",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "false_date"
+              }
+            }
+          ],
+          "to": "seal"
+        },
+        {
+          "text": "Biscuit's asleep in the chapel loft.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_lost_cat",
+              "is": "active"
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "16:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "told_ada"
+              }
+            }
+          ],
+          "to": "told"
+        },
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g5": {
+      "text": "I only came back for my shawl. And to check the door. And then to check it again.",
+      "choices": [
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g6": {
+      "text": "Tamsin's soup and a chair with arms. Ask me about stamps and I'll scream.",
+      "choices": [
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g7": {
+      "text": "Afternoon sorting. Talk if you like, only I'll be counting.",
+      "choices": [
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "hello_g8": {
+      "text": "I'm not at my counter, so I'm not the post. I'm a woman eating an apple.",
+      "choices": [
+        {
+          "text": "The water-stained letter for M. Tully. May I take it to her?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "dead_letter",
+                "is": "A"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "15:30",
+                "to": "20:30"
+              }
+            },
+            {
+              "flag": "today.ada_trust",
+              "min": 1
+            },
+            {
+              "quest": "last-day-of-calder:s3_widows_lamp",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_dead_letter",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "do": [
+            {
+              "setFlag": "today.has_dead_letter"
+            },
+            {
+              "run": "progress",
+              "args": {
+                "objective": "got_dead_letter"
+              }
+            }
+          ],
+          "to": "letter"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "ada"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "ada"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.cat_in_loft",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

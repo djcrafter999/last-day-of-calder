@@ -16,9 +16,156 @@
             "flag": "debt_torn"
           },
           "not": true
+        },
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s1"
+          },
+          "not": true
         }
       ],
       "to": "yard"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "guild_hall",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "mill_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "14:00",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "guild_hall",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "square",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "pike_backroom",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "10:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "pryce",
+            "place": "guild_office",
+            "range": 4
+          }
+        }
+      ],
+      "to": "brush_g7"
     },
     {
       "to": "brush"
@@ -270,6 +417,769 @@
     },
     "warn_no": {
       "text": "Paper is paper. And a hill is a hill. Good day."
+    },
+    "brush_g1": {
+      "text": "The sherry is not sherry. I've made a note of it.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g2": {
+      "text": "I'm closing the books. They close very neatly.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g3": {
+      "text": "I was just leaving.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g4": {
+      "text": "If it's dues, the tray. If it's a grievance, also the tray.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g5": {
+      "text": "One must be seen in the square. You may consider that you've seen me.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g6": {
+      "text": "You'll have mistaken the door. The bar is that way. Good day.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "brush_g7": {
+      "text": "This is a private office. You'll find the public on the other side of the door.",
+      "choices": [
+        {
+          "text": "Do you know where the Hollis ring went?",
+          "if": [
+            {
+              "check": "variant",
+              "args": {
+                "secret": "ring_found",
+                "is": "B"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "14:00",
+                "to": "15:00"
+              }
+            },
+            {
+              "flag": "memory.bram_ring",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "ring_found"
+              }
+            }
+          ],
+          "to": "ring"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "pryce"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "pryce"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.false_date",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }
