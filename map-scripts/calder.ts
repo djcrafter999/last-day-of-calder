@@ -1,4 +1,6 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
+import { ROOF_FLOOR, b as wall, house } from './lib/houses.ts';
+import type { BUILDINGS } from './tiles/buildings.ts';
 
 /**
  * Builds the town of Calder (docs/content.md, Maps and Places) on
@@ -13,7 +15,8 @@ import type { MapBuilder } from '@flagstone-engine/schema';
  *
  * Doors are walkable door tiles in a building's wall, so townsfolk walk
  * through them like players; stairs are `stairs` entities, which NPCs use
- * too. Floors 1 and 2 exist only inside buildings with an upstairs.
+ * too. Floors 1 and 2 exist only inside buildings with an upstairs; floor 3
+ * holds the roofs (lib/houses.ts).
  */
 
 // Placeholder tileset (first global ID 1).
@@ -23,10 +26,9 @@ const FLOOR = 4;
 const WALL = 5;
 const WATER = 6;
 const TREE = 7;
-const DOOR = 8;
 const UP = 9;
 const DOWN = 10;
-const ROOF = 12;
+const STALL = 12;
 // Calder tileset (first global ID 13).
 const COBBLE = 13;
 export const FLOOD_WATER = 14;
@@ -36,10 +38,6 @@ const FIELD = 17;
 const RIVER = 18;
 
 type Ed = ReturnType<MapBuilder['newMap']>;
-
-/** A walled room on a floor, with door tiles in its wall. */
-const building = (m: Ed, x: number, y: number, w: number, h: number, doors: [number, number][], floor = 0) =>
-  m.room(x, y, w, h, { floor: FLOOR, wall: WALL, doors: doors.map(([dx, dy]) => ({ x: dx, y: dy, tile: DOOR })) }, { floor });
 
 /** A two-way flight of stairs: `up` on `from` leads to `to` floor beside it, `down` there leads back. */
 const stairs = (m: Ed, id: string, from: number, up: [number, number], down: [number, number], dx = 1) => {
@@ -61,8 +59,8 @@ export default (b: MapBuilder): string => {
   const m = b.newMap('calder', {
     width: 128,
     height: 96,
-    floors: [0, 1, 2],
-    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder'],
+    floors: [0, 1, 2, ROOF_FLOOR],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(GRASS);
@@ -84,8 +82,10 @@ export default (b: MapBuilder): string => {
   m.rect(82, 8, 3, 39, COBBLE); // the weir road, north along the river
 
   // The Drowsy Heron: hall on floor 0, bed rooms on floor 1 (20 bed marks).
-  building(m, 8, 42, 13, 13, [[20, 48]]);
-  building(m, 8, 42, 13, 13, [], 1);
+  house(m, { x: 8, y: 42, w: 13, h: 13, floor: FLOOR, walls: 'timber', roof: 'warm', door: 'timber_door', doors: [[20, 48]], upper: [1],
+    front: ['timber_flowers', 'timber_brace', 'timber_flowers', 'timber_wall'],
+    extras: [['chimney', 2, 6], ['skylight', 4, 8], ['skylight', 7, 8], ['chimney', 10, 2], ['patched', 5, 6], ['patched', 9, 9], ['skylight', 10, 8]],
+  });
   stairs(m, 'inn_stairs', 0, [9, 43], [9, 44]);
   mark(m, 'inn_hall', 16, 48);
   mark(m, 'inn_door', 22, 48);
@@ -134,15 +134,17 @@ export default (b: MapBuilder): string => {
 
   // The square: the well and market stalls.
   m.set(35, 51, WATER);
-  for (const x of [27, 29]) m.set(x, 53, ROOF);
+  for (const x of [27, 29]) m.set(x, 53, STALL);
   mark(m, 'square', 32, 46);
   mark(m, 'square_well', 34, 50);
   mark(m, 'market_stalls', 28, 52);
 
   // The Tide Tower, north side of the square: base, ringing chamber (floor 1), belfry (floor 2).
-  building(m, 30, 36, 5, 5, [[32, 40]]);
-  building(m, 30, 36, 5, 5, [], 1);
-  building(m, 30, 36, 5, 5, [], 2);
+  house(m, { x: 30, y: 36, w: 5, h: 5, floor: FLOOR, walls: 'stone', roof: 'slate', door: 'stone_door', doors: [[32, 40]], upper: [1, 2],
+    front: ['stone_slit'],
+  });
+  for (let y = 0; y < 4; y++)
+    for (let x = 0; x < 5; x++) m.set(30 + x, 36 + y, wall(`tower_${x}_${y}` as keyof typeof BUILDINGS), { floor: ROOF_FLOOR });
   stairs(m, 'tower_stairs_1', 0, [31, 37], [31, 38]);
   stairs(m, 'tower_stairs_2', 1, [33, 37], [33, 38], -1);
   mark(m, 'tower_base', 32, 38);
@@ -151,24 +153,35 @@ export default (b: MapBuilder): string => {
   light(m, 'tower_lantern', 32, 37, 2, { radius: 5, color: '#ffc880', flicker: 0.1 });
 
   // Marrow Clockworks.
-  building(m, 36, 30, 7, 7, [[39, 36]]);
+  house(m, { x: 36, y: 30, w: 7, h: 7, floor: FLOOR, walls: 'timber', roof: 'slate', door: 'timber_door', doors: [[39, 36]],
+    front: ['timber_shop', 'timber_wall', 'timber_wall', 'timber_flowers', 'timber_shop'],
+    extras: [['chimney', 5, 3], ['skylight', 2, 4]],
+  });
   mark(m, 'workshop', 39, 33);
   mark(m, 'workshop_door', 39, 38);
   light(m, 'workshop_lamp', 38, 32, 0, { radius: 3, color: '#ffc880' });
 
   // The Guild Hall, Pryce's office upstairs.
-  building(m, 22, 30, 7, 7, [[25, 36]]);
-  building(m, 22, 30, 7, 7, [], 1);
+  house(m, { x: 22, y: 30, w: 7, h: 7, floor: FLOOR, walls: 'stone', roof: 'slate', door: 'stone_door', doors: [[25, 36]], upper: [1],
+    front: ['stone_window'],
+    extras: [['chimney', 1, 3], ['skylight', 3, 4], ['chimney', 5, 1]],
+  });
   stairs(m, 'guild_stairs', 0, [23, 31], [23, 32]);
   mark(m, 'guild_hall', 25, 33);
   mark(m, 'guild_office', 26, 33, 1);
 
   // The Post Office, east of the square.
-  building(m, 40, 50, 7, 6, [[40, 53]]);
+  house(m, { x: 40, y: 50, w: 7, h: 6, floor: FLOOR, walls: 'timber', roof: 'warm', door: 'post_door', doors: [[40, 53]],
+    front: ['timber_shop', 'timber_wall', 'timber_flowers', 'timber_wall', 'timber_shop'],
+    extras: [['chimney', 5, 2], ['patched', 2, 3]],
+  });
   mark(m, 'post_office', 43, 53);
 
   // Corrin Mill: the mill floor, the yard, the sluice wheel and the millrace with its grate.
-  building(m, 4, 58, 9, 9, [[12, 62]]);
+  house(m, { x: 4, y: 58, w: 9, h: 9, floor: FLOOR, walls: 'stone', roof: 'moss', door: 'stone_door', doors: [[12, 62]],
+    front: ['stone_window', 'stone_wall', 'stone_hoist', 'stone_wall'],
+    extras: [['chimney', 2, 4], ['patched', 5, 5], ['patched', 3, 6], ['skylight', 6, 4]],
+  });
   m.rect(13, 58, 6, 9, DIRT).rect(13, 57, 6, 1, FENCE).rect(19, 57, 1, 6, FENCE);
   m.rect(4, 67, 12, 5, DIRT);
   m.rect(2, 66, 2, 6, RIVER); // the millrace
@@ -179,14 +192,20 @@ export default (b: MapBuilder): string => {
   mark(m, 'sluice_grate', 4, 67);
 
   // The Crooked Pike: the bar and the back room.
-  building(m, 36, 57, 11, 8, [[36, 61]]);
-  m.rect(43, 58, 1, 6, WALL).set(43, 62, DOOR);
+  house(m, { x: 36, y: 57, w: 11, h: 8, floor: FLOOR, walls: 'timber', roof: 'moss', door: 'pike_door', doors: [[36, 61]],
+    front: ['timber_window', 'timber_brace', 'timber_flowers', 'timber_wall'],
+    extras: [['chimney', 3, 4], ['chimney', 9, 3], ['patched', 6, 4], ['skylight', 5, 5]],
+  });
+  m.rect(43, 58, 1, 6, wall('timber_wall')).set(43, 62, wall('pike_door'));
   mark(m, 'pike_bar', 40, 61);
   mark(m, 'pike_backroom', 45, 60);
   mark(m, 'pike_window', 42, 63);
 
   // Low Town (M2): Tully House with its window lamp, the Hollis carters' yard.
-  building(m, 50, 58, 7, 7, [[53, 64]]);
+  house(m, { x: 50, y: 58, w: 7, h: 7, floor: FLOOR, walls: 'timber', roof: 'moss', door: 'timber_door', doors: [[53, 64]],
+    front: ['timber_flowers', 'timber_brace', 'timber_wall', 'timber_flowers', 'timber_brace'],
+    extras: [['chimney', 1, 3], ['patched', 4, 4]],
+  });
   mark(m, 'tully_house', 53, 61);
   mark(m, 'tully_window', 54, 65);
   m.rect(57, 58, 7, 8, DIRT).rect(57, 57, 7, 1, FENCE).rect(64, 57, 1, 9, FENCE);
@@ -195,8 +214,10 @@ export default (b: MapBuilder): string => {
   m.rect(49, 56, 1, 2, COBBLE);
 
   // The Chapel of Still Water, east of the square, with its loft (floor 1), yard and steps.
-  building(m, 50, 35, 9, 8, [[54, 42]]);
-  building(m, 50, 35, 9, 8, [], 1);
+  house(m, { x: 50, y: 35, w: 9, h: 8, floor: FLOOR, walls: 'stone', roof: 'slate', door: 'chapel_door', doors: [[54, 42]], upper: [1],
+    front: ['stone_lancet', 'stone_wall'],
+    extras: [['patched', 2, 4], ['patched', 6, 3]],
+  });
   stairs(m, 'chapel_stairs', 0, [51, 36], [51, 37]);
   m.rect(48, 43, 13, 3, DIRT); // the chapel yard
   m.rect(54, 46, 1, 1, COBBLE);
@@ -217,14 +238,20 @@ export default (b: MapBuilder): string => {
   mark(m, 'bridge_mid', 48, 73);
   mark(m, 'bridge_cart', 51, 71); // where the Hollis cart waits once S4 is mended
   m.rect(62, 69, 6, 3, PLANKS); // the landing stage
-  building(m, 66, 62, 6, 6, [[66, 65]]);
+  house(m, { x: 66, y: 62, w: 6, h: 6, floor: FLOOR, walls: 'timber', roof: 'moss', door: 'timber_door', doors: [[66, 65]],
+    front: ['timber_wall', 'timber_window'],
+    extras: [['chimney', 4, 2]],
+  });
   mark(m, 'ferry_landing', 64, 70);
   mark(m, 'ferry_hut', 68, 64);
 
   // The Weir Road: the milestone, the warden's lodge, the weir and its spillway (north edge).
   m.set(81, 30, WALL); // the milestone itself
   mark(m, 'weir_milestone', 83, 30);
-  building(m, 75, 11, 7, 6, [[81, 14]]);
+  house(m, { x: 75, y: 11, w: 7, h: 6, floor: FLOOR, walls: 'stone', roof: 'warm', door: 'stone_door', doors: [[81, 14]],
+    front: ['stone_wall', 'stone_window'],
+    extras: [['chimney', 1, 2], ['patched', 4, 3]],
+  });
   mark(m, 'warden_lodge', 78, 14);
   m.rect(82, 2, 3, 6, COBBLE);
   m.rect(86, 6, 4, 2, WALL); // the weir's stone
@@ -278,7 +305,7 @@ export default (b: MapBuilder): string => {
     [6, 34],
     [16, 24],
     [45, 26],
-    [50, 40],
+    [48, 40],
     [24, 58],
     [52, 56],
   ] as const)

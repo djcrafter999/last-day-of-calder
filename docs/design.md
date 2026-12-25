@@ -381,7 +381,8 @@ second until the way is clear.
 A townsperson standing at a stop says its idle line, which floats over
 their head for 5 real seconds and stays out of the chat. A player sees the
 line of the nearest one within 5 tiles on their floor, at most one line
-every 12 real seconds and the same line again only after 90. There are none
+every 12 real seconds and the same line again only after 90. A
+player outside sees none from under a roof. There are none
 while the player is in a conversation, from a townsperson who is walking,
 talking or sent elsewhere for the day, or during the flood and the ending.
 Idle lines are small talk: they never tell a secret, and they hold whatever
@@ -599,8 +600,15 @@ inventory module). Progression is:
 
 | Map | Floors | What it is | Instance policy | Connects to |
 |-----|--------|------------|-----------------|-------------|
-| `calder` | 3 (0 ground, 1 upper rooms and the tower's ringing chamber, 2 the belfry) | The whole town: Drowsy Heron, square and tower, High Street, Low Town, the mill and millrace, the chapel, the Old Bridge, the ferry landing, the weir road and weir, Rookery Hill. Interiors sit inside building footprints with roofs. | shared | `calder_mere` (only after an ending) |
+| `calder` | 4 (0 ground, 1 upper rooms and the tower's ringing chamber, 2 the belfry, 3 the roofs) | The whole town: Drowsy Heron, square and tower, High Street, Low Town, the mill and millrace, the chapel, the Old Bridge, the ferry landing, the weir road and weir, Rookery Hill. Interiors sit inside building footprints with roofs. | shared | `calder_mere` (only after an ending) |
 | `calder_mere` | 1 | The morning after: Rookery Hill as an island above a still lake where the town was, seven memorial stones, the hill bench. | shared | `calder` (sealed until a new Cycle) |
+
+**Roofs.** Floor 3 of `calder` holds a roof over every building
+(`map-scripts/lib/houses.ts`). It is hidden while the player stands under
+it, so a roof lifts as they step inside, and whoever is in a room is seen
+by going in. A roof never covers a door, a street, or anyone standing in
+front of a wall: the south wall, and a side door with the tile above it,
+are left clear (`tests/town-art.test.ts`).
 
 Distances matter: from the square, the inn is 12 tiles, the chapel 30,
 the mill 35, the Old Bridge 40, the ferry 55, Rookery Hill gate 45 and

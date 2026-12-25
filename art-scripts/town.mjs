@@ -16,22 +16,8 @@
  * (warm slate greys, moss greens, honey stone, river blue-green; the flood
  * darker and greener with a pale foam edge).
  */
+import { COBBLE, EARTH, FLOOD, FOAM, GRASS_FLOWER, HONEY, LEAF, MOSS, OAK, RIVER, SAND, SLATE, STUBBLE } from './lib/palette.mjs';
 import { noise, tileSheet } from './lib/pixelkit.mjs';
-
-// Palette: three tones per material (light, base, dark).
-const MOSS = ['#8fa860', '#6f8c4e', '#58733f'];
-const GRASS_FLOWER = ['#e8d77a', '#d9a0b8'];
-const EARTH = ['#a8865e', '#8f7050', '#735a40'];
-const SAND = ['#dcc898', '#cdb888', '#b9a274'];
-const OAK = ['#a8804e', '#8c6a40', '#6b5030', '#4e3a24'];
-const HONEY = ['#e0c488', '#cfae70', '#b49358', '#8a7048'];
-const SLATE = ['#7c8594', '#626b7a', '#4c5462', '#3a404c'];
-const COBBLE = ['#b2aca0', '#9a958a', '#827d74', '#5e5a54'];
-const RIVER = ['#6aa4a0', '#4f8c8c', '#3e7678', '#2f6064'];
-const FLOOD = ['#4c7a64', '#3a6652', '#2d5444', '#203f34'];
-const FOAM = '#d8e0d0';
-const LEAF = ['#5f8a4c', '#4a7240', '#365a32', '#264228'];
-const STUBBLE = ['#cbbd7a', '#b8a868', '#a19256'];
 
 const S = 16;
 const ground = (t, tones, seed, amount = 0.08) => t.speckle(tones[1], tones[0], tones[2], seed, amount);
