@@ -404,6 +404,8 @@ const lastBell = (stage: Stage, crew: Crew) => {
         await warn(w, 'bram', 'hollis_yard', '07:00');
         await warn(w, 'maren', 'low_lane', '08:06');
         await hold(w, 'hill_gate');
+        await w.go('rookery_hill', 4);
+        await stage.beat('the-last-bell', w);
       },
     },
     true,
