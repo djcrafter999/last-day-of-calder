@@ -4,6 +4,30 @@
     {
       "if": [
         {
+          "quest": "last-day-of-calder:the_last_bell",
+          "is": "active"
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "19:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "elias",
+            "place": "belfry",
+            "range": 2
+          }
+        }
+      ],
+      "to": "belfry_bell"
+    },
+    {
+      "if": [
+        {
           "check": "mended",
           "args": {
             "sorrow": "s7"
@@ -229,6 +253,9 @@
           "text": "Goodbye."
         }
       ]
+    },
+    "belfry_bell": {
+      "text": "Ring it with me."
     }
   }
 }

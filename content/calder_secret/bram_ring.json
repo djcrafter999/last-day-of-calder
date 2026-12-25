@@ -5,5 +5,11 @@
   "from": "10:00",
   "to": "10:30",
   "board": "Bram says Bess sold their mother's ring.",
-  "remember": "Bram says Bess sold their mother's ring."
+  "remember": "Bram says Bess sold their mother's ring.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:bram",
+      "text": "She sold Mother's ring. Sold it!"
+    }
+  ]
 }

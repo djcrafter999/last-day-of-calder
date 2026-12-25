@@ -13,9 +13,21 @@
     "B": {
       "place": "ferry_hut",
       "from": "10:00",
-      "to": "10:30"
+      "to": "10:30",
+      "said": [
+        {
+          "npc": "last-day-of-calder:gideon",
+          "text": "M. Tully. Water's had this one. Now, how long have you been in my box?"
+        }
+      ]
     }
   },
   "board": "A water-stained letter for M. Tully sits in a dead-letter box.",
-  "remember": "A water-stained letter for M. Tully is in a dead-letter box."
+  "remember": "A water-stained letter for M. Tully is in a dead-letter box.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:ada",
+      "text": "Tully. Water's had this one. Dead letters stay dead."
+    }
+  ]
 }

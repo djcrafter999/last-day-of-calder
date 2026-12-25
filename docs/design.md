@@ -393,7 +393,9 @@ Secrets are `calder_secret` content: the memory flag, the sorrow, the
 kind (overheard or spoken), the place and window (per variant where it
 has variants), the board text and the journal line. Overheard secrets use
 placed `calder_listen` areas that the `loop` module watches; spoken ones
-are dialogue choices with an `hour` condition and a `witness` action. The
+are dialogue choices with an `hour` condition and a `witness` action. A
+player who listens long enough to an overheard scene first reads its lines
+(`said`, per variant where they differ) in chat, then the memory. The
 board and journal are client panels of the `loop` module.
 
 ### Sorrows and moments
@@ -451,8 +453,15 @@ helper can still walk to their mark.
 
 Crowds are two `npc_spawner`s, three market folk around the square and
 three Low Town neighbours on Low Lane, wandering within 4 tiles, with
-hour-keyed small talk (`d_crowd`, `d_crowd_lowtown`) and a line about
-the county once S2 is mended.
+hour-keyed small talk (`d_crowd`, `d_crowd_lowtown`), a line about
+the county once S2 is mended (from 13:45), and one about the warden and
+the weir once S5 is (from 17:00).
+
+When a Cycle's first sorrow is mended by a quest, everyone reads Sedge
+singing: "One wheel turned. Six to go." When the flood starts, the Drowned
+Clockmaker says "Again. Once more. Again." in the belfry, and everyone
+elsewhere reads it as a voice from the tower. In the belfry on the last
+evening, Elias tells a waker on the finale: "Ring it with me."
 
 ### The finale and the ending
 

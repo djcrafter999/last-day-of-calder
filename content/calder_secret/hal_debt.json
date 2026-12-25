@@ -5,5 +5,11 @@
   "from": "07:00",
   "to": "07:30",
   "board": "Hal reads a guild debt note in the mill yard at seven.",
-  "remember": "Hal reads a debt note at seven."
+  "remember": "Hal reads a debt note at seven.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:hal",
+      "text": "Three hundred, the guild says. Three hundred."
+    }
+  ]
 }

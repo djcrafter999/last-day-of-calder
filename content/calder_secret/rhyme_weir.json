@@ -5,5 +5,11 @@
   "from": "15:00",
   "to": "16:00",
   "board": "Sedge's rhyme of the weir: \"I hold the whole river and I am made of stone; I weep at eight, I break at six, and the warden spent my own.\"",
-  "remember": "Sedge's rhyme of the weir."
+  "remember": "Sedge's rhyme of the weir.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:sedge",
+      "text": "I hold the whole river and I am made of stone; I weep at eight, I break at six, and the warden spent my own."
+    }
+  ]
 }

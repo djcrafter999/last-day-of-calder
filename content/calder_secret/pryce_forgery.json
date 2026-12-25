@@ -17,5 +17,11 @@
     }
   },
   "board": "Pryce practises Hal's signature.",
-  "remember": "Pryce practises Hal's signature."
+  "remember": "Pryce practises Hal's signature.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:pryce",
+      "text": "Corrin. Corrin. No, the C rounder."
+    }
+  ]
 }
