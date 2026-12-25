@@ -196,7 +196,11 @@ const mendFive = (stage: Stage, crew: Crew) => {
       await w.until('16:01');
       await w.talk('pryce', 'mill_yard', ['That seal was cut last month'], 's1-pryce');
       await w.until('17:00');
-      await w.talk('hal', 'sluice_wheel', ["The note's torn"], 's1-hal');
+      // Standing with Hal is enough, so the sorrow can be mended before the answer is given (#118).
+      await w.approach(NAMES['hal']!, 'sluice_wheel');
+      if (w.has("The note's torn")) await w.answer("The note's torn").catch(() => stage.log('juno: Hal opened the sluices before the answer'));
+      await stage.beat('s1-hal', w);
+      await w.close();
       await w.go('sluice_wheel');
       await w.waitFor('S1 mended', () => w.heard("The Miller's Debt: mended"), 40);
       await stage.beat('s1-mended', w);
@@ -445,7 +449,8 @@ export const nextCycle = async (stage: Stage, crew: Crew) => {
 
 export const DAYS = [discover, mendFive, warden, clockmaker, lastBell] as const;
 
-export const playCycle = async (stage: Stage, crew: Crew) => {
-  for (const d of DAYS) await d(stage, crew);
+/** `first` is the day to begin with, for a town where the days before are already played. */
+export const playCycle = async (stage: Stage, crew: Crew, first = 0) => {
+  for (const d of DAYS.slice(first)) await d(stage, crew);
   await secondMorning(stage, crew);
 };
