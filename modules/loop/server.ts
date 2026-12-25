@@ -449,10 +449,13 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     witness(s.player, str(s, 'secret'));
   });
 
-  /** The lines of an overheard scene, for the player listening. */
+  /** The lines of an overheard scene, for the player listening: other ones once its sorrow is mended. */
   const overhear = (entity: EntityId, id: string) => {
     const s = secret(id);
-    for (const { npc, text } of s?.variants?.[variant(id)]?.said ?? s?.said ?? []) chat.system(`${ctx.use('npc').npc(npc)?.name ?? ''}: "${text}"`, [entity]);
+    if (s === undefined) return;
+    const v = s.variants?.[variant(id)];
+    const mended = w.mended.includes(s.sorrow) ? (v?.said_mended ?? s.said_mended) : undefined;
+    for (const { npc, text } of mended ?? v?.said ?? s.said ?? []) chat.system(`${ctx.use('npc').npc(npc)?.name ?? ''}: "${text}"`, [entity]);
   };
 
   // Listen areas (R17): seconds inside an active area, per character; 10 witness.

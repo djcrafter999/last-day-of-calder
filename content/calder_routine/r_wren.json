@@ -1,6 +1,7 @@
 {
   "npc": "last-day-of-calder:wren",
   "leaving": "I've packing to do. Sorry.",
+  "leaving_when": [{ "say": "Father'll have let the kettle boil dry. Sorry.", "when": ["s7"] }],
   "stops": [
     {
       "at": "06:00",

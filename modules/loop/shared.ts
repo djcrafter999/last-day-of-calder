@@ -60,12 +60,13 @@ export const SecretSchema = z.strictObject({
   place: z.string().optional().describe('The place mark or speaker, for the board.'),
   ...Window,
   variants: z
-    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window, said: Said.optional() }))
+    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window, said: Said.optional(), said_mended: Said.optional() }))
     .optional()
-    .describe('Per-variant place, window and, where it differs, lines (R33); the Cycle seed picks one.'),
+    .describe('Per-variant place, window and, where they differ, lines (R33); the Cycle seed picks one.'),
   board: z.string().describe('What the board and journal say about it.'),
   remember: z.string().describe('The system line on a new memory: "You will remember this: ...".'),
   said: Said.optional().describe('Overheard only: the lines the witness hears, just before the memory.'),
+  said_mended: Said.optional().describe('The lines instead of `said` once the sorrow is mended: the same secret, looked back on.'),
   sets: z.string().optional().describe('A flag the witness also gets (e.g. today.saw_breach).'),
 });
 export type Secret = z.output<typeof SecretSchema>;

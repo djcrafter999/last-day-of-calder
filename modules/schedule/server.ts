@@ -5,7 +5,7 @@ import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { type MapInstance, Movement, Position, findPath } from '@flagstone-engine/sim';
-import { IdleLine, type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
+import { IdleLine, type Place, type ScheduleApi, type Routine, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
 
 const minutesOf = (text: string) => {
   const [h = 0, m = 0] = text.split(':').map(Number);
@@ -35,7 +35,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   const current = new Map<string, string>();
 
   const routines = () => {
-    const out = new Map<string, { npc: string; leaving: string; stops: Stop[] }>();
+    const out = new Map<string, Routine>();
     for (const r of ctx.content('calder_routine').values()) out.set(full(r.npc), { ...r, npc: full(r.npc) });
     return out;
   };
@@ -147,7 +147,8 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
     }
     if (now - since < pauseTicks()) return true;
     // Time to go: the leaving line, the dialogue closes, and it walks on.
-    const leaving = routines().get(id)?.leaving ?? '';
+    const r = routines().get(id);
+    const leaving = r?.leaving_when.find((l) => l.when.every(tagCheck))?.say ?? r?.leaving ?? '';
     const name = ctx.use('npc').npc(id)?.name ?? '';
     for (const p of with_) ctx.use('dialogue').close(p);
     if (ctx.has('chat') && leaving !== '') ctx.use('chat').system(`${name}: "${leaving}"`, with_);

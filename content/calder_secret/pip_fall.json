@@ -11,5 +11,11 @@
       "npc": "last-day-of-calder:lettice",
       "text": "You fell once, Pip Asher. Once."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:lettice",
+      "text": "You fell once, Pip Asher. Once. And who's been up every rung since?"
+    }
   ]
 }

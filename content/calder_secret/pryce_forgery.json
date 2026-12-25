@@ -23,5 +23,11 @@
       "npc": "last-day-of-calder:pryce",
       "text": "Corrin. Corrin. No, the C rounder."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:pryce",
+      "text": "Corrin. Corrin. I had the C to the life. What a waste of a good C."
+    }
   ]
 }

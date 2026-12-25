@@ -15,5 +15,15 @@
       "npc": "last-day-of-calder:wren",
       "text": "I'm seventeen, Father."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:elias",
+      "text": "And if I'd said you'll not take the evening boat?"
+    },
+    {
+      "npc": "last-day-of-calder:wren",
+      "text": "Then I'd have taken it, Father. Eat your egg."
+    }
   ]
 }

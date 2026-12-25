@@ -159,7 +159,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   mark stands in front of a door: one standing there blocks the way.
 - **R12.** While a player talks to a townsperson, its walk pauses. After
   30 real seconds of pause it says its routine's leaving line ("The mill
-  won't wait, friend.") and the dialogue closes.
+  won't wait, friend.") and the dialogue closes. A mended sorrow can
+  change that line (Wren is not packing any more).
 - **R13.** A townsperson's place at any time is reproducible: after a
   reset, a server restart or an admin `loop:skip` each one is put at the
   mark of the stop its routine says for the current time (not partway
@@ -411,7 +412,9 @@ has variants), the board text and the journal line. Overheard secrets use
 placed `calder_listen` areas that the `loop` module watches; spoken ones
 are dialogue choices with an `hour` condition and a `witness` action. A
 player who listens long enough to an overheard scene first reads its lines
-(`said`, per variant where they differ) in chat, then the memory. The
+(`said`, per variant where they differ) in chat, then the memory. Once the
+scene's sorrow is mended they are other lines (`said_mended`), which look
+back on it, so a latecomer can still learn the memory. The
 board and journal are client panels of the `loop` module.
 
 ### Sorrows and moments

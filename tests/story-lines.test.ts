@@ -29,14 +29,18 @@ const talkCrowd = async (world: TestWorld, bot: Bot, kind: string) => {
   throw new Error(`could not reach ${kind}`);
 };
 
+type Line = { npc: string; text: string };
+
 test('overheard scenes: every one with people talking has lines, spoken by townsfolk who exist', () => {
   const dir = fileURLToPath(new URL('../content/calder_secret/', import.meta.url));
   const npcs = readdirSync(new URL('../content/npcs/', import.meta.url)).map((f) => NS + f.replace('.json', ''));
   const silent = ['breach_seen', 'cat_in_loft', 'toy_boat', 'weir_crack']; // a thing seen, nobody talking
   for (const f of readdirSync(dir)) {
-    const s = JSON.parse(readFileSync(dir + f, 'utf8')) as { kind: string; said?: { npc: string; text: string }[] };
+    const s = JSON.parse(readFileSync(dir + f, 'utf8')) as { kind: string; sorrow: string; said?: Line[]; said_mended?: Line[] };
     expect(s.said !== undefined, f).toBe(s.kind === 'over' && !silent.includes(f.replace('.json', '')));
-    for (const l of s.said ?? []) expect(npcs, f).toContain(l.npc);
+    // Mended, the same scene has other lines, from the same people (#119); Sedge's rhymes stay true.
+    expect(s.said_mended !== undefined, f).toBe(s.said !== undefined && s.sorrow !== 'rhymes');
+    for (const l of [...(s.said ?? []), ...(s.said_mended ?? [])]) expect(npcs, f).toContain(l.npc);
   }
 });
 
@@ -58,6 +62,27 @@ scenario('overheard scenes: the listener reads the lines once, just before the m
   await world.advance({ seconds: 15 });
   expect(heard(alice, 'evening boat')).toBe(1);
   expect(heard(bob, 'evening boat')).toBe(0);
+});
+
+scenario('overheard scenes: once the sorrow is mended the listener hears other lines, and still gets the memory', async (t) => {
+  const world = await t.startGame(game);
+  const flags = world.server.modules.use('flags');
+  const alice = await world.bot('alice');
+  world.command(`loop:cycle new ${SEED_ALL_B}`);
+  await world.advance({ seconds: 2 });
+  for (const s of ['s3', 's7']) world.command(`loop:mend ${s}`);
+  for (const [secret, time, x, y, now, before] of [
+    ['quarrel', '06:05', 39, 33, "Then I'd have taken it, Father.", "I'm seventeen"],
+    ['hal_debt', '07:02', 16, 63, 'Three hundred, the guild says. Three hundred."', 'never owed'], // S1 is not mended
+    ['dead_letter', '10:05', 68, 64, "that's the part that floats", 'how long have you been in my box'],
+  ] as const) {
+    world.command(`loop:skip ${time}`);
+    await put(world, alice, x, y);
+    await world.advance({ seconds: 13 });
+    expect(heard(alice, now), secret).toBe(1);
+    expect(heard(alice, before), secret).toBe(0);
+    expect(flags.get(id(alice), `memory.${secret}`), secret).toBe(2);
+  }
 });
 
 scenario('overheard scenes: the dead letter is Ada\'s or Gideon\'s line, by variant', async (t) => {

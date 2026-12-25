@@ -11,5 +11,11 @@
       "npc": "last-day-of-calder:elias",
       "text": "No bell, no boat."
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:elias",
+      "text": "No bell, no boat. That's what the gear was for. Well. Let her ring."
+    }
   ]
 }

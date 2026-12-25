@@ -11,5 +11,11 @@
       "npc": "last-day-of-calder:bram",
       "text": "She sold Mother's ring. Sold it!"
     }
+  ],
+  "said_mended": [
+    {
+      "npc": "last-day-of-calder:bram",
+      "text": "She sold Mother's ring, I said. Sold it! Pawned, it was, and all for me."
+    }
   ]
 }

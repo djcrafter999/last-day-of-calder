@@ -1,6 +1,7 @@
 {
   "npc": "last-day-of-calder:osric",
   "leaving": "The weir won't watch itself. Not that I watch it.",
+  "leaving_when": [{ "say": "The weir won't watch itself. So I'd better.", "when": ["s5"] }],
   "stops": [
     {
       "at": "06:00",
