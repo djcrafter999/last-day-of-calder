@@ -9,7 +9,7 @@
     },
     {
       "at": "12:00",
-      "place": "pike_bar",
+      "place": "pike_settle",
       "say": "Thirsty work, carting."
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "at": "17:00",
-      "place": "pike_bar",
+      "place": "pike_settle",
       "say": "Not in the mood for talk.",
       "when": [
         "!s4"

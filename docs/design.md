@@ -380,7 +380,9 @@ everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a
 doorway make way for each other (the engine does this). A townsperson whose
 way is blocked, such as by a player standing in a doorway, tries again every
-second until the way is clear.
+second until the way is clear. In the Crooked Pike the regulars have a seat
+each, so nobody at the bar is boxed in, and Rookery Hill's gate is three tiles
+wide, so whoever holds its mark leaves room to pass.
 
 A townsperson standing at a stop says its idle line, which floats over
 their head for 5 real seconds and stays out of the chat. A player sees the

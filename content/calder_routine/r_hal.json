@@ -35,7 +35,7 @@
     },
     {
       "at": "12:00",
-      "place": "pike_bar",
+      "place": "pike_corner",
       "say": "Bread, cheese, and nobody asking."
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "at": "19:00",
-      "place": "pike_bar",
+      "place": "pike_corner",
       "say": "I've earned a chair, I think."
     }
   ]

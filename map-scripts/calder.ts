@@ -217,6 +217,11 @@ export default (b: MapBuilder): string => {
   mark(m, 'pike_bar', 40, 61);
   mark(m, 'pike_backroom', 45, 60);
   mark(m, 'pike_window', 42, 63);
+  // Seats of their own for the regulars, so nobody at the bar is boxed in and the way from door to back room stays clear.
+  mark(m, 'pike_corner', 38, 61);
+  mark(m, 'pike_table', 39, 61);
+  mark(m, 'pike_settle', 41, 63);
+  mark(m, 'pike_end', 41, 61);
 
   // Low Town (M2): Tully House with its window lamp, the Hollis carters' yard.
   house(m, { x: 50, y: 58, w: 7, h: 7, floor: FLOOR, walls: 'timber', roof: 'moss', door: 'timber_door', doors: [[53, 64]],
@@ -244,10 +249,11 @@ export default (b: MapBuilder): string => {
   mark(m, 'chapel_steps', 56, 43); // beside the door, not in front of it: one standing here must not block it
   mark(m, 'chapel_yard', 51, 44);
 
-  // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate.
-  m.rect(64, 22, 17, 21, FIELD).set(72, 43, DIRT);
-  fence(m, [[71, 43], [63, 43], [63, 21], [81, 21], [81, 43], [73, 43]], [[81, 30]]); // the milestone stands in the gap
-  m.set(71, 43, out('fence_end_e')).set(73, 43, out('fence_end_w')).set(81, 30, out('milestone'));
+  // Rookery Hill, the high ground north of the weir road: a fenced field reached by a path and a gate,
+  // three tiles wide: whoever stands on the gate's mark must not shut everyone else out of the hill.
+  m.rect(64, 22, 17, 21, FIELD).rect(71, 43, 3, 1, DIRT);
+  fence(m, [[70, 43], [63, 43], [63, 21], [81, 21], [81, 43], [74, 43]], [[81, 30]]); // the milestone stands in the gap
+  m.set(70, 43, out('fence_end_e')).set(74, 43, out('fence_end_w')).set(81, 30, out('milestone'));
   m.rect(72, 44, 1, 3, DIRT); // the Rookery path, up from the weir road
   mark(m, 'rookery_path', 72, 45);
   mark(m, 'hill_gate', 72, 42);

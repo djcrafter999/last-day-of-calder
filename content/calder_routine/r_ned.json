@@ -4,7 +4,7 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "pike_bar",
+      "place": "pike_table",
       "say": "Up before the birds again."
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "at": "12:15",
-      "place": "pike_bar",
+      "place": "pike_table",
       "say": "First sit-down since six."
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "at": "17:00",
-      "place": "pike_bar",
+      "place": "pike_table",
       "say": "That's me done. Boots off."
     }
   ]

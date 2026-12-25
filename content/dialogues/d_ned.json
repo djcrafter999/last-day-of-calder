@@ -148,7 +148,7 @@
           "check": "npc_at",
           "args": {
             "npc": "ned",
-            "place": "pike_bar",
+            "place": "pike_table",
             "range": 4
           }
         }
@@ -238,7 +238,7 @@
           "check": "npc_at",
           "args": {
             "npc": "ned",
-            "place": "pike_bar",
+            "place": "pike_table",
             "range": 4
           }
         }
@@ -292,7 +292,7 @@
           "check": "npc_at",
           "args": {
             "npc": "ned",
-            "place": "pike_bar",
+            "place": "pike_table",
             "range": 4
           }
         }
