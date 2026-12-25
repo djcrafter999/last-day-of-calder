@@ -39,7 +39,7 @@ export const LoopConfigSchema = z.strictObject({
   hillRange: z.number().int().min(0).default(8).describe('Tiles from the hill mark that count as on Rookery Hill (R31 stage 3).'),
   hillTorches: z.array(z.strictObject({ x: z.number().int(), y: z.number().int() })).default([]).describe('Where the ending lights the hill torches.'),
   mereMap: z.string().default('last-day-of-calder:calder_mere').describe('Where the ending sends everyone (R31).'),
-  mereSpawn: z.strictObject({ x: z.number().int(), y: z.number().int() }).default({ x: 32, y: 29 }).describe('Where players arrive in the mere.'),
+  mereSpawn: z.strictObject({ x: z.number().int(), y: z.number().int() }).default({ x: 32, y: 31 }).describe('Where players arrive in the mere: here, and on every other tile around and below it.'),
   epilogueQuest: z.string().default('second_morning').describe('The epilogue quest (short ID).'),
   rhymesQuest: z.string().default('side_sedges_rhymes').describe('Cleared by a new Cycle (R34).'),
   finaleQuest: z.string().default('the_last_bell').describe('The finale quest (short ID).'),

@@ -30,7 +30,7 @@ module store, one key per field (docs/content.md, Flags: world state).
 | `hillRange` | `8` | Tiles from the hill mark that count as on Rookery Hill (R31 stage 3). |
 | `hillTorches` | `[]` | Where the ending lights the hill torches. |
 | `mereMap` | `last-day-of-calder:calder_mere` | Where the ending sends everyone (R31). |
-| `mereSpawn` | `{ x: 32, y: 29 }` | Where players arrive in the mere. |
+| `mereSpawn` | `{ x: 32, y: 31 }` | Where players arrive in the mere: here, and on every other tile around and below it. |
 | `epilogueQuest` | `second_morning` | The epilogue quest (short ID). |
 | `rhymesQuest` | `side_sedges_rhymes` | Cleared by a new Cycle (R34). |
 | `finaleQuest` | `the_last_bell` | The finale quest (short ID). |

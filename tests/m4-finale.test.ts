@@ -361,3 +361,18 @@ test('R29: every one of the fifteen can be warned however their talk opens', () 
   }
   expect(missing).toEqual([]);
 });
+
+scenario('R31: nobody who arrives in the mere is shut in by the others standing still', async (t) => {
+  const world = await t.startGame(game);
+  const bots = (await world.bots(...Array.from({ length: 20 }, (_, i) => `waker${i}`))) as Bot[];
+  world.command('loop:ending');
+  const loop = world.server.modules.use('loop');
+  for (let i = 0; i < 120 && !loop.sealed(); i++) await world.advance({ seconds: 1 });
+  await world.advance({ seconds: 3 });
+  // Each in turn walks to the far side of the island and back; the rest never move.
+  for (const b of bots) {
+    const from = b.self();
+    expect(await b.moveTo(26, 42), `${b.name} from ${from.x},${from.y}`).toEqual({ ok: true });
+    expect(await b.moveTo(from.x, from.y), `${b.name} back to ${from.x},${from.y}`).toEqual({ ok: true });
+  }
+});

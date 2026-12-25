@@ -74,7 +74,8 @@ export default (b: MapBuilder): string => {
   m.props({ properties: { music: 'last-day-of-calder:music_mere', lighting: { ambient: '#f4efe2' } } });
 
   // Where the ending (and every login while the town is sealed) arrives: below the bench (loop config mereSpawn).
-  m.place({ id: 'start', type: 'spawn_point', x: CX, y: CY - 3 });
+  // Clear of the bench: the tile between Elias and Wren has one way out, and a crowd arriving would shut somebody in there.
+  m.place({ id: 'start', type: 'spawn_point', x: CX, y: CY - 1 });
   // The hill bench, where Elias and Wren sit.
   m.place({
     id: 'hill_bench',
