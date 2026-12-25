@@ -204,12 +204,27 @@ const play = async (browser: Browser, size: Size, who: string, row: number) => {
     await page.setViewportSize({ width: size.w, height: size.h });
     return ok ? 'ok' : `canvas ${canvas?.width}x${canvas?.height}, from ${a} to ${b}`;
   });
-  await step('14-chat', async () => {
+  const fold = page.locator('.calder-chat-button');
+  if (await fold.isVisible()) {
+    await step('14-chat-folded', async () => {
+      if (await page.locator('.tw-chat').isVisible()) return 'the chat is not folded';
+      await admin('chat:announce The river is over the mark.');
+      await page.waitForFunction(() => document.querySelector('.calder-chat-peek')?.textContent?.includes('over the mark'));
+      const text = await fold.innerText();
+      if (!/\(\d/.test(text)) return `the button says ${text}`;
+      return { peek: await measure(page, '.calder-chat-peek'), button: await measure(page, '.calder-chat-button') };
+    });
+    await tap('.calder-chat-button');
+  } else if (size.touch && Math.min(size.w, size.h) <= 480) result['14-chat-folded'] = 'no chat button';
+  await step('15-chat', async () => {
     await tap('.tw-chat-input');
     await page.keyboard.type('Bridge at noon?');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.tw-chat-log')?.textContent?.includes('Bridge at noon?'));
-    return 'ok';
+    if (!(await fold.isVisible())) return 'ok';
+    const said = await measure(page, '[data-panel="chat"]');
+    await tap('.calder-chat-button');
+    return (await page.locator('.tw-chat').isVisible()) ? 'the chat does not fold again' : said;
   });
   await context.close();
   return result;

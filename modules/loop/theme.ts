@@ -1,3 +1,4 @@
+import { FOLD_CSS } from './chat-fold.ts';
 import { ICONS } from './icons.ts';
 
 /**
@@ -111,6 +112,7 @@ export const THEME_CSS = `
   .tw-dock-center > * { grid-area: 1 / 1; }
 }
 ${TOUCH_CSS}
+${FOLD_CSS}
 ${EPILOGUE_CSS}`;
 
 /**

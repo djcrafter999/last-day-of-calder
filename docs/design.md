@@ -675,6 +675,11 @@ finale, journal and HUD) and **`schedule`** (routines). See
   568 x 320 sideways, and scrolls inside when it is too long. Two windows
   open at once lie one over the other on a screen under 900 high.
   `tools/small-screens.ts` checks this by touch at 12 sizes.
+- On a phone the chat folds into a Chat button that counts the lines that
+  came since it was last open. New lines still show over the town for a
+  while, the town's own (secrets overheard, warnings, the morning) longest,
+  and they wait while a window lies over them. The clock and the quests
+  stay on screen. Computers and tablets keep the whole chat.
 - The HUD clock is the most important UI element; it must be readable at
   a glance and show minutes in 10-minute steps.
 
