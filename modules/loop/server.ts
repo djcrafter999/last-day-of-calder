@@ -178,7 +178,8 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   /** Places that look different for part of the day (`calder_change`): the weir's crack at eight, and the breach at six. */
   const changed = new Map<string, boolean>(); // unknown until the first second after a start or a reset
   const changePlaces = (instance: MapInstance, m: number) => {
-    const now = ctx.placed('calder_change').filter((p) => p.mapId === config.map).map((p) => ({ ...p, on: m >= minutesOf(p.props.from) && (p.props.to === undefined || m < minutesOf(p.props.to)) }));
+    const here = ({ secret: id, variant: v }: { secret?: string | undefined; variant?: 'A' | 'B' | undefined }) => id === undefined || v === undefined || v === variant(id);
+    const now = ctx.placed('calder_change').filter((p) => p.mapId === config.map).map((p) => ({ ...p, on: here(p.props) && m >= minutesOf(p.props.from) && (p.props.to === undefined || m < minutesOf(p.props.to)) }));
     // What ends first, then what begins: a later change may cover the same tiles.
     for (const { entity: at, props, on } of now.filter((p) => changed.get(p.entity.id) !== p.on).sort((a, b) => Number(a.on) - Number(b.on))) {
       const floor = at.floor ?? 0;

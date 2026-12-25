@@ -3,7 +3,7 @@ import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { Blocker, Name, Position } from '@flagstone-engine/sim';
 import { type TestWorld, scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { NS, put } from './helpers.ts';
+import { NS, SEED_ALL_A, SEED_ALL_B, put } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const town = (world: TestWorld) => world.instance(`${NS}calder`)!;
@@ -64,4 +64,39 @@ scenario('#117: the weir weeps from eight to nine and is broken from six until t
   world.command('loop:reset');
   await world.advance({ seconds: 2 });
   expect(changed()).toEqual([]);
+});
+
+scenario("R33, #133: the crack weeps where this Cycle's secret is and nowhere else, and the board names that place", async (t) => {
+  const world = await t.startGame(game);
+  await world.advance({ seconds: 1 });
+  const loop = world.server.modules.use('loop');
+  const alice = await world.bot('alice');
+  const a = alice.self().id as EntityId;
+  const cases = [
+    { seed: SEED_ALL_B, place: 'bank_by_the_lodge', stand: [111, 40], weeps: ['111,38'], other: [116, 38] },
+    { seed: SEED_ALL_A, place: 'weir_bank', stand: [116, 38], weeps: ['119,38', '119,39'], other: [111, 40] },
+  ] as const;
+  for (const c of cases) {
+    world.command(`loop:cycle new ${c.seed}`);
+    await world.advance({ seconds: 1 });
+    expect(town(world).tileOverrides()).toEqual([]);
+    world.command('loop:skip 08:02');
+    await world.advance({ seconds: 2 });
+    expect(town(world).tileOverrides().map((o) => `${o.x},${o.y}`).sort(), c.place).toEqual(c.weeps);
+    // Beside the dry place nothing is learned; beside the wet one it is.
+    await put(world, alice, c.other[0], c.other[1]);
+    await world.advance({ seconds: 12 });
+    expect(loop.memory(a, 'weir_crack')).toBe(0);
+    await put(world, alice, c.stand[0], c.stand[1]);
+    await world.advance({ seconds: 12 });
+    expect(loop.memory(a, 'weir_crack')).toBe(2);
+    await put(world, alice, 45, 82);
+    expect(await alice.intent('loop:board', {})).toEqual({ ok: true });
+    await world.advance({ ticks: 2 });
+    const board = alice.events().findLast((e) => e.name === 'loop:board')?.data as { pins: { secret: string; place: string }[] };
+    expect(board.pins.find((p) => p.secret === 'weir_crack')?.place).toBe(c.place);
+    world.command('loop:skip 09:01');
+    await world.advance({ seconds: 2 });
+    expect(town(world).tileOverrides()).toEqual([]);
+  }
 });

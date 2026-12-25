@@ -149,6 +149,8 @@ export const ChangeProps = z.strictObject({
   height: z.number().int().min(1).default(1),
   tile: z.number().int().min(1).describe('Global tile ID shown meanwhile.'),
   layer: z.string().default('ground'),
+  secret: z.string().optional().describe('With `variant`: only in a Cycle where this secret has that variant (R33).'),
+  variant: z.enum(['A', 'B']).optional(),
   sound: z.string().optional().describe('A sound (short ID) as it changes, for players within `range` tiles.'),
   range: z.number().int().min(0).default(24),
 });

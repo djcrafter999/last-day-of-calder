@@ -1,7 +1,7 @@
 {
   "image": "outdoors.png",
   "columns": 16,
-  "count": 170,
+  "count": 176,
   "tiles": {
     "53": {
       "blocksMove": true,
@@ -611,6 +611,29 @@
     },
     "169": {
       "blocksMove": true
+    },
+    "172": {
+      "animation": [
+        {
+          "tile": 172,
+          "ms": 260
+        },
+        {
+          "tile": 173,
+          "ms": 260
+        },
+        {
+          "tile": 174,
+          "ms": 260
+        },
+        {
+          "tile": 175,
+          "ms": 260
+        }
+      ],
+      "tags": [
+        "water"
+      ]
     }
   }
 }
