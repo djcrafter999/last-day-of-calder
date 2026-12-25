@@ -320,7 +320,7 @@ witness name, loop), `today` (world today flags), `warned`,
 | `river` | ambient | yes, range 10 | Placed on the river and millrace | M5 |
 | `mill_wheel` | ambient | yes, range 12 | Mill | M5 |
 | `crowd_murmur` | ambient | yes | Square, 08:00-17:00 | M5 |
-| `door` | effects | yes | Door pairs | M5 |
+| `door` | effects | yes, range 10 | Anyone, player or NPC, steps into a door (a tile tagged `door`) | M5 |
 | `page_turn` | effects | no | Journal open | M5 |
 | `music_dawn`, `music_morning`, `music_afternoon`, `music_dusk`, `music_flood` | music | no | Phase music (`loop` client) | M5 |
 | `music_ending`, `music_mere` | music | no | Ending scene, `calder_mere` map music | M5 |
