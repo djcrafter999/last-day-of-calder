@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect, test } from 'vitest';
+import { onPanelOpen } from '../modules/loop/panels.ts';
 import { AMBIENT, musicFor, nearestAmbient } from '../modules/loop/shared.ts';
 import { put } from './helpers.ts';
 
@@ -66,4 +67,17 @@ scenario('sound: the hour bell is heard at the far marks of town, upstairs and d
   world.command('loop:skip 09:59');
   await world.advance({ seconds: 4 });
   for (const [i, bot] of bots.entries()) expect(sounds(bot), far[i]).toContain('bell_toll');
+});
+
+test('sound: the journal turns a page each time it opens, not at load, while open or on closing', () => {
+  const panel = { isOpen: false };
+  let turns = 0;
+  const frame = onPanelOpen(panel, () => turns++);
+  const show = (isOpen: boolean) => {
+    panel.isOpen = isOpen;
+    frame();
+    frame();
+    return turns;
+  };
+  expect([show(false), show(true), show(false), show(true), show(false)]).toEqual([0, 1, 1, 2, 2]);
 });

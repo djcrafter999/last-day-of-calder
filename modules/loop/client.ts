@@ -2,6 +2,7 @@ import { defineClient } from '@flagstone-engine/client';
 import type {} from '@flagstone-engine/audio/client';
 import type { z } from '@flagstone-engine/schema';
 import { renderGuide } from './guide.ts';
+import { onPanelOpen } from './panels.ts';
 import { applyTheme, sign } from './theme.ts';
 import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
 
@@ -281,7 +282,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     }
     journalBody.append(list);
   };
-  ctx.panel({
+  const journalPanel = ctx.panel({
     id: 'loop-journal',
     title: 'Journal',
     key: 'KeyJ',
@@ -289,13 +290,14 @@ export const loop = defineClient(loopModule, (ctx) => {
     mount: (root) => {
       journalBody = el('div', `${PAPER}padding:10px;width:440px;`);
       root.append(journalBody);
-      audio?.play('last-day-of-calder:page_turn');
       drawJournal();
       return () => {
         journalBody = null;
       };
     },
   });
+
+  const journalSound = onPanelOpen(journalPanel, () => audio?.play('last-day-of-calder:page_turn'));
 
   // The Wakers' Board (B, within 3 tiles of it).
   let boardBody: HTMLElement | null = null;
@@ -394,6 +396,7 @@ export const loop = defineClient(loopModule, (ctx) => {
   let last = -1;
   ctx.onFrame((nowMs) => {
     ambience(nowMs);
+    journalSound();
     const m = Math.floor(minutes());
     if (m === last) return;
     last = m;
