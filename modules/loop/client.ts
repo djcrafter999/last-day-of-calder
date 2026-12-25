@@ -3,7 +3,7 @@ import type {} from '@flagstone-engine/audio/client';
 import type { z } from '@flagstone-engine/schema';
 import { renderGuide } from './guide.ts';
 import { onPanelOpen } from './panels.ts';
-import { applyTheme, sign } from './theme.ts';
+import { applyTheme, fitPhone, sign } from './theme.ts';
 import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
@@ -61,9 +61,10 @@ const where = (m: MemoryLine) => `${m.place.replace(/_/g, ' ')}, ${m.from}-${m.t
 // On the login page (before any module starts): a "How to play" link that opens the guide.
 if (typeof document !== 'undefined' && document.getElementById('calder-guide-link') === null) {
   document.title = 'The Last Day of Calder'; // the login screen's heading and the tab
+  fitPhone();
   const overlay = el('div', 'position:fixed;inset:0;background:rgba(20,18,14,0.6);display:none;z-index:30;align-items:center;justify-content:center;');
-  const card = el('div', `${PAPER}padding:14px 18px;width:min(560px,90vw);max-height:80vh;overflow-y:auto;font-size:14px;line-height:1.4;position:relative;`);
-  const close = el('button', 'position:absolute;top:8px;right:10px;font-family:Georgia,serif;cursor:pointer;', 'Close');
+  const card = el('div', `${PAPER}padding:14px 18px;width:min(560px,90vw);box-sizing:border-box;max-height:calc(100dvh - 24px);overflow-y:auto;font-size:14px;line-height:1.4;position:relative;`);
+  const close = el('button', 'position:sticky;float:right;top:0;padding:8px 14px;font-family:Georgia,serif;cursor:pointer;', 'Close');
   close.addEventListener('click', () => {
     overlay.style.display = 'none';
   });
@@ -236,7 +237,7 @@ export const loop = defineClient(loopModule, (ctx) => {
       ['today', 'Today'],
       ['town', 'The Town'],
     ] as const) {
-      const b = el('button', `${PAPER}padding:2px 8px;cursor:pointer;${tab === id ? 'font-weight:bold;' : 'opacity:0.7;'}`, label);
+      const b = el('button', `${PAPER}padding:2px 8px;cursor:pointer;min-height:32px;${tab === id ? 'font-weight:bold;' : 'opacity:0.7;'}`, label);
       b.addEventListener('click', () => {
         tab = id;
         drawJournal();
@@ -244,7 +245,7 @@ export const loop = defineClient(loopModule, (ctx) => {
       tabs.append(b);
     }
     journalBody.append(tabs);
-    const list = el('div', 'max-height:340px;overflow:auto;font-size:14px;line-height:1.4;');
+    const list = el('div', 'max-height:min(340px,calc(100dvh - 130px));overflow:auto;font-size:14px;line-height:1.4;');
     if (tab === 'memories') {
       if (journal.memories.length === 0) list.append(el('p', 'font-style:italic;', 'Nothing yet. Be somewhere at the right hour, and listen.'));
       const groups = new Map<string, MemoryLine[]>();
@@ -291,7 +292,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     key: 'KeyJ',
     position: 'center',
     mount: (root) => {
-      journalBody = el('div', `${PAPER}padding:10px;width:440px;`);
+      journalBody = el('div', `${PAPER}box-sizing:border-box;padding:10px;width:min(464px,calc(100vw - 36px));`);
       root.append(journalBody);
       drawJournal();
       return () => {
@@ -310,7 +311,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     const title = el('h3', 'margin:0 0 6px;display:flex;align-items:center;font-weight:normal;letter-spacing:0.03em;');
     title.append(sign('board', '#e8e6df', '#e8d080'), document.createTextNode("The Wakers' Board"));
     boardBody.append(title);
-    const list = el('div', 'max-height:360px;overflow:auto;font-size:14px;line-height:1.4;');
+    const list = el('div', 'max-height:min(360px,calc(100dvh - 130px));overflow:auto;font-size:14px;line-height:1.4;');
     const known = new Map(journal.memories.map((m) => [m.secret, m.level]));
     const groups = new Map<string, Board['pins']>();
     for (const p of board.pins) groups.set(p.sorrow, [...(groups.get(p.sorrow) ?? []), p]);
@@ -322,7 +323,7 @@ export const loop = defineClient(loopModule, (ctx) => {
         const row = el('div', 'margin-left:8px;display:flex;gap:8px;align-items:baseline;');
         row.append(el('span', '', `${p.text} (${where(p)}; ${p.by}, loop ${p.loop})`));
         if ((known.get(p.secret) ?? 0) === 0) {
-          const take = el('button', 'cursor:pointer;font:12px Georgia,serif;background:transparent;color:#e8d080;border:1px dashed #e8d080;border-radius:3px;padding:0 5px;white-space:nowrap;', 'Take it to heart');
+          const take = el('button', 'cursor:pointer;font:12px Georgia,serif;background:transparent;color:#e8d080;border:1px dashed #e8d080;border-radius:3px;padding:5px 7px;white-space:nowrap;', 'Take it to heart');
           take.addEventListener('click', () => void ctx.send(TakeIntent, { secret: p.secret }));
           row.append(take);
         }
@@ -339,7 +340,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     title: "The Wakers' Board",
     position: 'center',
     mount: (root) => {
-      boardBody = el('div', `${SLATE}padding:10px;width:480px;`);
+      boardBody = el('div', `${SLATE}box-sizing:border-box;padding:10px;width:min(506px,calc(100vw - 36px));`);
       root.append(boardBody);
       drawBoard();
       return () => {
@@ -359,16 +360,43 @@ export const loop = defineClient(loopModule, (ctx) => {
   });
 
   // The player guide (H; #68).
-  ctx.panel({
+  const guidePanel = ctx.panel({
     id: 'loop-guide',
     title: 'Guide',
     key: 'KeyH',
     position: 'center',
     mount: (root) => {
-      const body = el('div', `${PAPER}padding:14px 18px;width:520px;max-height:70vh;overflow-y:auto;font-size:14px;line-height:1.4;`);
+      const body = el('div', `${PAPER}box-sizing:border-box;padding:14px 18px;width:min(560px,calc(100vw - 36px));max-height:calc(100dvh - 72px);overflow-y:auto;font-size:14px;line-height:1.4;`);
       body.append(renderGuide());
       root.append(body);
       return () => undefined;
+    },
+  });
+
+  // Buttons for the journal and the guide under the clock: a phone has no J or H.
+  ctx.panel({
+    id: 'loop-buttons',
+    title: 'Journal and guide',
+    hud: true,
+    position: 'top-left',
+    mount: (root) => {
+      const row = el('div', 'display:flex;gap:6px;margin:0 6px;');
+      for (const [id, label, panel] of [
+        ['loop-journal', 'Journal', journalPanel],
+        ['loop-guide', 'Guide', guidePanel],
+      ] as const) {
+        const b = el('button', `${PAPER}padding:4px 10px;min-height:32px;font-size:14px;cursor:pointer;`, label);
+        b.dataset.opens = id;
+        b.addEventListener('click', () => {
+          // One at a time: two windows do not fit on a phone.
+          for (const other of [journalPanel, guidePanel]) if (other !== panel) other.close();
+          panel.toggle();
+          b.blur(); // so Enter opens the chat, not this window again
+        });
+        row.append(b);
+      }
+      root.append(row);
+      return undefined;
     },
   });
 

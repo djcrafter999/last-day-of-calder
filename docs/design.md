@@ -666,10 +666,15 @@ finale, journal and HUD) and **`schedule`** (routines). See
 
 - Click to walk, WASD or arrows to step; E to talk; numbered answers in
   the dialogue window.
-- J opens the journal; B opens the board panel when within 3 tiles of
+- J, or the Journal button under the clock, opens the journal; H, or the
+  Guide button, the guide; B opens the board panel when within 3 tiles of
   the Wakers' Board; L the quest log; O the sound window; Enter to chat.
 - `/plan <text>`, `/hour` (prints the time and the flood hour) are
   player commands from the `loop` module.
+- Every window fits the screen it is on, down to 320 x 568 upright and
+  568 x 320 sideways, and scrolls inside when it is too long. Two windows
+  open at once lie one over the other on a screen under 900 high.
+  `tools/small-screens.ts` checks this by touch at 12 sizes.
 - The HUD clock is the most important UI element; it must be readable at
   a glance and show minutes in 10-minute steps.
 
