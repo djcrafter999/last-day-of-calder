@@ -8,5 +8,6 @@
     "wander": 4,
     "wanderChance": 0.15,
     "leash": 6
-  }
+  },
+  "onSpawn": "last-day-of-calder:crowd_colours"
 }

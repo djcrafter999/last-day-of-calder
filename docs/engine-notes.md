@@ -204,7 +204,7 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#9](https://github.com/djcrafter999/flagstone-engine/issues/9) word filters for other text: `loop` copies the chat filter for plans (#89).
 - [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
-- [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the player and crowd colour variants wait on it (#85).
+- [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
 - [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
 
