@@ -1,4 +1,7 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
+import { OUTDOORS } from './tiles/outdoors.ts';
+import { wear } from './lib/ground.ts';
+import { stand } from './lib/props.ts';
 
 /**
  * Builds Calder Mere (docs/content.md, Maps): Rookery Hill as an island
@@ -38,8 +41,11 @@ export default (b: MapBuilder): string => {
     width: 64,
     height: 64,
     floors: [0],
-    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder'],
-    layers: [{ id: 'ground', pass: 'ground' }],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:outdoors'],
+    layers: [
+      { id: 'ground', pass: 'ground' },
+      { id: 'objects', pass: 'sorted' },
+    ],
   });
   m.fill(WATER);
   const cells: { x: number; y: number }[] = [];
@@ -60,6 +66,11 @@ export default (b: MapBuilder): string => {
     [35, 37],
   ] as const)
     m.set(x, y, TREE);
+  stand(m, 'outdoors', OUTDOORS, [
+    ['oak_gold', 24, 34], ['oak', 39, 29], ['bush_berries', 25, 29], ['roses', 30, 26], ['roses', 34, 26], ['bush', 40, 38], ['tree_rust', 28, 40],
+    ['reeds', 19, 29], ['reeds', 18, 33], ['reeds', 46, 31], ['reeds', 31, 46], ['reeds', 33, 46], ['lilies', 16, 30], ['lilies', 48, 28], ['lilies', 36, 48], ['lilies', 25, 16], ['lilies', 41, 17],
+  ]);
+  wear(m, { grass: GRASS, dirt: DIRT, cobble: -1, river: WATER });
   m.props({ properties: { music: 'last-day-of-calder:music_mere', lighting: { ambient: '#f4efe2' } } });
 
   // Where the ending (and every login while the town is sealed) arrives: below the bench (loop config mereSpawn).

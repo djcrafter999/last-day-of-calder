@@ -610,6 +610,12 @@ by going in. A roof never covers a door, a street, or anyone standing in
 front of a wall: the south wall, and a side door with the tile above it,
 are left clear (`tests/town-art.test.ts`).
 
+**Things.** Furniture, stalls and trees stand on the
+map's `objects` layer and block the way. None may stand on a place mark,
+next to one, or in a doorway, and none may make a walk between two marks
+longer: routines are timed on those walks, and `tests/town-art.test.ts`
+checks every pair. In the flood they stand in the water.
+
 Distances matter: from the square, the inn is 12 tiles, the chapel 30,
 the mill 35, the Old Bridge 40, the ferry 55, Rookery Hill gate 45 and
 the weir 90 (about 22 real seconds, 11 game minutes, at a player's
