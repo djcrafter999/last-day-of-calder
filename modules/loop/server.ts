@@ -891,6 +891,10 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     quests.objectives(s.player, `${NS}:${config.epilogueQuest}`).some((o) => o.text === 'Sit with Elias and Wren' && !o.done),
   );
 
+  // Players walk through one another (R41), so nobody standing still in a doorway shuts anyone in. Set at every
+  // login: the engine makes each character a blocker as it enters. Townsfolk still block the way.
+  ctx.onPlayerEnter((instance, entity) => instance.entities.set(entity, Blocker, { movement: false, sight: false }));
+
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);

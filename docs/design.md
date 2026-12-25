@@ -317,6 +317,9 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   whoever or whatever rings it; it hangs still for a clunk.
 - **R40.** Chat: local lines reach 12 tiles; the global channel is the
   town-wide channel; whispers are on.
+- **R41.** Players walk through one another and may share a tile, and
+  townsfolk walk through players, so a player standing still in a doorway
+  shuts nobody in or out. Townsfolk still block players and each other.
 
 ## Systems
 
@@ -380,9 +383,9 @@ each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a
-doorway make way for each other (the engine does this). A townsperson whose
-way is blocked, such as by a player standing in a doorway, tries again every
-second until the way is clear. In the Crooked Pike the regulars have a seat
+doorway make way for each other (the engine does this), and players are never
+in their way (R41). A townsperson whose way is blocked by another tries again
+every second until the way is clear. In the Crooked Pike the regulars have a seat
 each, so nobody at the bar is boxed in, and Rookery Hill's gate is three tiles
 wide, so whoever holds its mark leaves room to pass.
 
@@ -615,7 +618,8 @@ inventory module). Progression is:
   S4, S5 and S6 ("Two wakers at four: Bram and Bess"), and the player
   guide lists what one waker can mend alone.
 - **Griefing:** there is nothing to steal and no fighting. Players can
-  only set world flags, never clear them (R28). Chat has the engine's
+  only set world flags, never clear them (R28), and cannot stand in
+  anyone's way (R41). Chat has the engine's
   mute and flood limits.
 - **Logging out mid-loop:** today progress stays until the reset; a
   logout during a moment simply leaves that mark empty.
