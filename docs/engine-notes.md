@@ -155,12 +155,30 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   whole-map path search), the worst minute's p99 is 11.7 ms and the
   median minute's 1.8 ms; the longest single tick is 58 ms. Before that
   fix the worst minute's p99 was 40-45 ms.
-- **Verdict.** Ticks are far inside the 50 ms budget, the reset
-  included. Memory is flat (no leak) but 8-19 MB over the 300 MB target
-  even with the heap cap, which the Dockerfile and the systemd unit now
-  set. Most of the 150 MB that 20 players add is outside the JS heap.
-  Run the game on a server with at least 1 GB of memory; #65 stays open
-  until a profile finds where the rest goes.
+- **Measured again (#65, 2026-12-25), Flagstone 1.3.0.** The same tool,
+  full run and pinning, Node 26.14.0, the 128 MB heap cap, both servers
+  running at the same time on one machine. Both passed the flood and the
+  reset, with no slow-tick reports:
+
+  | Run | Server RSS, steady | Peak |
+  | --- | --- | --- |
+  | Settings as they were | 262-266 MB | 266 MB |
+  | With `MALLOC_MMAP_THRESHOLD_=1048576` | 185-187 MB | 195 MB |
+  | The same, then 20 more logins at one moment | 188 MB | 251 MB |
+
+  Peak is the kernel's own high-water mark (`VmHWM`), not a one-minute
+  sample. The run with the old settings held about 45 MB less than the
+  308 MB of 18 December; what made that difference was not found.
+- **Where the memory went.** Each login hashes the password with scrypt,
+  which needs a 16 MB buffer, on one of four threads. glibc kept those
+  freed buffers in its thread arenas: 82 MB of a 250 MB server. With the
+  setting, blocks of 1 MB and up go back to the system when they are
+  freed. The Dockerfile and the systemd unit both set it. What is left at
+  20 players is about 110 MB of V8 heap and other mapped memory, 59 MB of
+  the node binary and 20 MB of the rest.
+- **Verdict.** Ticks are far inside the 50 ms budget, the reset included.
+  Memory is flat (no leak) and under the 300 MB target, held and at peak.
+  Run the game on a server with at least 1 GB of memory.
 - **Registration limit.** Each IP may register 10 accounts an hour
   (engine default); the live load test raised it in a scratch copy of
   the config only.
