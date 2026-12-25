@@ -8,6 +8,110 @@
           "args": {
             "sorrow": "s4"
           }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "bridge_cart",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "hollis_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "14:00",
+            "to": "15:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "hollis_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          }
         }
       ],
       "to": "mended"
@@ -23,6 +127,60 @@
         }
       ],
       "to": "yard"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:30",
+            "to": "16:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "bridge_mid",
+            "range": 4
+          }
+        }
+      ],
+      "to": "bridge"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "15:30",
+            "to": "16:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "hollis_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "bridge_g5"
     },
     {
       "if": [
@@ -47,6 +205,114 @@
         }
       ],
       "to": "pike"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "bridge_mid",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "14:00",
+            "to": "15:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "hollis_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g8"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s4"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "bram",
+            "place": "hollis_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "day_g8"
     },
     {
       "to": "day"
@@ -712,6 +978,987 @@
     },
     "helper_ok": {
       "text": "The cart'll stand on the bridge till Low Town's across. Bess'll shout them over."
+    },
+    "mended_g1": {
+      "text": "Hop up if you're tired. Bess'll say there's no room. There's room.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g2": {
+      "text": "Two hours' work, done in one. Don't tell her I said so.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g3": {
+      "text": "Bess lifts, I grumble. We've always been good at it.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g4": {
+      "text": "Just the half, and nothing on the table but my elbows. Bess counts my change now.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "bridge_g5": {
+      "text": "Back to it. Loading's easier than thinking.",
+      "choices": [
+        {
+          "text": "She pawned it to pay your debt to Moll.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s4_twins_quarrel",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "16:00",
+                "to": "16:15"
+              }
+            },
+            {
+              "flag": "memory.bess_truth",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_twins"
+              }
+            }
+          ],
+          "to": "truth"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g6": {
+      "text": "Sit down if you're buying. If you're talking, sit somewhere else.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g7": {
+      "text": "Leave me be. I come here to watch the water and not think about her.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "day_g8": {
+      "text": "Back to it. Loading's easier than thinking.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "bram"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "bram"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Will you hold the Old Bridge at half past seven?",
+          "if": [
+            {
+              "quest": "last-day-of-calder:the_last_bell",
+              "is": "active"
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s4"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "check": "helper_free",
+              "args": {
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "ask_helper",
+              "args": {
+                "npc": "bram",
+                "place": "bridge_mid"
+              }
+            }
+          ],
+          "to": "helper_ok"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

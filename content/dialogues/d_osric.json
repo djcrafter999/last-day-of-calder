@@ -8,6 +8,188 @@
           "args": {
             "sorrow": "s5"
           }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "hill_gate",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "11:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "pike_window",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:30",
+            "to": "12:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g3"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:45",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_bank",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "09:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "mended_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          }
         }
       ],
       "to": "mended"
@@ -31,6 +213,33 @@
         }
       ],
       "to": "well"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "08:45",
+            "to": "09:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "weir_g7"
     },
     {
       "if": [
@@ -59,6 +268,87 @@
     {
       "if": [
         {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "20:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "20:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g8"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:30",
+            "to": "20:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "pike_g9"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "16:30",
@@ -67,6 +357,195 @@
         }
       ],
       "to": "pike"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "pike_bar",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g10"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "16:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g11"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:30",
+            "to": "11:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "warden_lodge",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g12"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "09:30",
+            "to": "11:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g13"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "12:30",
+            "to": "16:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g13"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s5"
+          },
+          "not": true
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "20:30",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "osric",
+            "place": "weir_milestone",
+            "range": 4
+          }
+        }
+      ],
+      "to": "lodge_g13"
     },
     {
       "to": "lodge"
@@ -728,6 +1207,1167 @@
     },
     "warn_no": {
       "text": "Rookery Hill? The weir's sound. I've the paperwork to prove it."
+    },
+    "mended_g1": {
+      "text": "Keep to the left, the rut's deep. I'm not going anywhere.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g2": {
+      "text": "Same seat. I look at the river from it now, not the bridge.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g3": {
+      "text": "I'm writing it all down. What was paid, and where it went. It's a long page.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g4": {
+      "text": "I walk the road and look at the stones now. Somebody should have.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g5": {
+      "text": "Don't stand there. It isn't safe, and I'd sooner say so.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "mended_g6": {
+      "text": "Up already. I find I can't lie in, these days.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "weir_g7": {
+      "text": "It's a public road. I'm the public. What do you want?",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g8": {
+      "text": "I was resting my eyes. Whatever it is, the answer's no.",
+      "choices": [
+        {
+          "text": "What happened to the weir's repair money?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "osric_repairs"
+              }
+            }
+          ],
+          "to": "repairs"
+        },
+        {
+          "text": "I heard you say it. Say it to the town.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s5_wardens_shame",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:00",
+                "to": "18:10"
+              }
+            },
+            {
+              "flag": "memory.osric_repairs",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_breach"
+              }
+            }
+          ],
+          "to": "say"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "pike_g9": {
+      "text": "It's a public road. I'm the public. What do you want?",
+      "choices": [
+        {
+          "text": "What happened to the weir's repair money?",
+          "if": [
+            {
+              "check": "hour",
+              "args": {
+                "from": "17:00",
+                "to": "18:00"
+              }
+            },
+            {
+              "flag": "memory.weir_crack",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "osric_repairs"
+              }
+            }
+          ],
+          "to": "repairs"
+        },
+        {
+          "text": "I heard you say it. Say it to the town.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:s5_wardens_shame",
+              "is": "active"
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "18:00",
+                "to": "18:10"
+              }
+            },
+            {
+              "flag": "memory.osric_repairs",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "run": "moment_ready",
+              "args": {
+                "moment": "m_breach"
+              }
+            }
+          ],
+          "to": "say"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "lodge_g10": {
+      "text": "Drink's the only thing in this town that holds. Sit, or don't.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "lodge_g11": {
+      "text": "I was resting my eyes. Whatever it is, the answer's no.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "lodge_g12": {
+      "text": "Reports. The county likes a report. Go and bother somebody with a smaller desk.",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "lodge_g13": {
+      "text": "It's a public road. I'm the public. What do you want?",
+      "choices": [
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "osric"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "osric"
+              },
+              "not": true
+            },
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              },
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

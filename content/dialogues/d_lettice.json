@@ -16,6 +16,92 @@
     {
       "if": [
         {
+          "check": "mended",
+          "args": {
+            "sorrow": "s6"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower_g1"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower_g2"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "17:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "tower_g3"
+    },
+    {
+      "if": [
+        {
           "check": "hour",
           "args": {
             "from": "17:00",
@@ -24,6 +110,238 @@
         }
       ],
       "to": "tower"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g4"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s6"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:45",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "mended",
+          "args": {
+            "sorrow": "s6"
+          }
+        },
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g5"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "16:45",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "tower_base",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g6"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:30",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g7"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "07:30",
+            "to": "12:45"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g8"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:50",
+            "to": "12:45"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "13:30",
+            "to": "17:00"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "18:00",
+            "to": "23:59"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel_yard",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g9"
+    },
+    {
+      "if": [
+        {
+          "check": "hour",
+          "args": {
+            "from": "06:00",
+            "to": "07:30"
+          }
+        },
+        {
+          "check": "npc_at",
+          "args": {
+            "npc": "lettice",
+            "place": "chapel",
+            "range": 4
+          }
+        }
+      ],
+      "to": "chapel_g10"
     },
     {
       "to": "chapel"
@@ -125,7 +443,7 @@
       "text": "Would you? Moll will have them behind the bar, if she hasn't used them for coasters. Bring them to the chapel by half past two."
     },
     "chapel": {
-      "text": "Lettice Moor, choir mistress, for my sins. Mind the font, it leaks.",
+      "text": "Lettice Moor, choir mistress, for my sins. Be brief.",
       "choices": [
         {
           "text": "Here are your hymn sheets.",
@@ -409,6 +727,1442 @@
     },
     "warn_no": {
       "text": "I've a choir to keep. Unless you've something better than a feeling."
+    },
+    "tower_g1": {
+      "text": "I come and look at it every evening. Listen to it, now. That's a town with its ears open.",
+      "choices": [
+        {
+          "text": "What happened to the bell?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            }
+          ],
+          "to": "bell"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "tower_g2": {
+      "text": "The altos are a disgrace, and I've told them so. What is it you want?",
+      "choices": [
+        {
+          "text": "What happened to the bell?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            }
+          ],
+          "to": "bell"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "tower_g3": {
+      "text": "Mind the roses. They've been through enough.",
+      "choices": [
+        {
+          "text": "What happened to the bell?",
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "lettice_bell"
+              }
+            }
+          ],
+          "to": "bell"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g4": {
+      "text": "The choir's gone home, and it sounds better already. Come in, if you're coming.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g5": {
+      "text": "I come and look at it every evening. Listen to it, now. That's a town with its ears open.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g6": {
+      "text": "I come and look at it every evening. Silly. It won't ring for looking.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g7": {
+      "text": "The altos are a disgrace, and I've told them so. What is it you want?",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g8": {
+      "text": "Lettice Moor, choir mistress, for my sins. Mind the font, it leaks.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g9": {
+      "text": "Mind the roses. They've been through enough.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
+    },
+    "chapel_g10": {
+      "text": "You're early. So are the mice. The choir isn't.",
+      "choices": [
+        {
+          "text": "Here are your hymn sheets.",
+          "if": [
+            {
+              "quest": "last-day-of-calder:side_choir_alto",
+              "is": "active"
+            },
+            {
+              "flag": "today.has_parcel",
+              "min": 1
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "14:30"
+              }
+            }
+          ],
+          "do": [
+            {
+              "run": "progress",
+              "args": {
+                "objective": "hymns_delivered"
+              }
+            },
+            {
+              "run": "witness",
+              "args": {
+                "secret": "hymn_sheet"
+              }
+            }
+          ],
+          "to": "thanks"
+        },
+        {
+          "text": "Pip could ring it, couldn't he? If he'd climb.",
+          "if": [
+            {
+              "flag": "memory.pip_fall",
+              "min": 1
+            },
+            {
+              "check": "sorrow_open",
+              "args": {
+                "sorrow": "s6"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "08:00",
+                "to": "11:00"
+              }
+            }
+          ],
+          "do": [
+            {
+              "startQuest": "last-day-of-calder:s6_bellringers_fear"
+            }
+          ],
+          "to": "s6"
+        },
+        {
+          "text": "Tell me about Pip.",
+          "if": [
+            {
+              "flag": "today.lettice_trust",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "witness",
+              "args": {
+                "secret": "pip_fall"
+              }
+            }
+          ],
+          "to": "pip"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1
+            }
+          ],
+          "do": [
+            {
+              "run": "warn",
+              "args": {
+                "npc": "lettice"
+              }
+            }
+          ],
+          "to": "warn_ok"
+        },
+        {
+          "text": "Go up Rookery Hill at seven. Please.",
+          "if": [
+            {
+              "check": "mended",
+              "args": {
+                "sorrow": "s5"
+              }
+            },
+            {
+              "check": "hour",
+              "args": {
+                "from": "06:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "check": "warned",
+              "args": {
+                "npc": "lettice"
+              },
+              "not": true
+            },
+            {
+              "flag": "memory.hymn_sheet",
+              "min": 1,
+              "not": true
+            }
+          ],
+          "to": "warn_no"
+        },
+        {
+          "text": "Goodbye."
+        }
+      ]
     }
   }
 }

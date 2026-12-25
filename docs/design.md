@@ -388,6 +388,14 @@ talking or sent elsewhere for the day, or during the flood and the ending.
 Idle lines are small talk: they never tell a secret, and they hold whatever
 is mended.
 
+Talking to a townsperson opens on a greeting for the stop they stand at,
+and where a mended sorrow would make it untrue, on another one. Walking or
+sent elsewhere, they have a line that fits anywhere. The greeting never
+changes the answers on offer. A few openings are scenes of their own and
+win over it (Pryce in the mill yard at four, Ada looking for Biscuit,
+Elias at the last dawn). `tools/gen-greetings.py` holds the greetings and
+writes them into the dialogues.
+
 ### Memories, secrets and the board
 
 Secrets are `calder_secret` content: the memory flag, the sorrow, the

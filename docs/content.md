@@ -170,6 +170,8 @@ townsperson's dialogue has: an `hour`-keyed greeting per routine stop,
 the spoken secrets and quest choices listed in `story.md` ("Dialogue
 beats"), and the warning choice (condition `mended` S5 and the warning
 memory below; action `warn`). Helper choices use action `ask_helper`.
+Greetings are written by `tools/gen-greetings.py` as copies of a base node
+(`<base>_g<n>`): change an answer in the base node, then run it again.
 
 | Id | NPC | Purpose | Opens shop / starts quest | Milestone |
 |----|-----|---------|---------------------------|-----------|
