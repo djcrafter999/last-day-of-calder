@@ -48,7 +48,7 @@ scenario('overheard scenes: the listener reads the lines once, just before the m
   const world = await t.startGame(game);
   const [alice, bob] = (await world.bots('alice', 'bob')) as [Bot, Bot];
   world.command('loop:skip 06:05');
-  await put(world, alice, 39, 33);
+  await put(world, alice, 71, 65);
   await world.advance({ seconds: 5 });
   expect(heard(alice, 'evening boat')).toBe(0);
   await world.advance({ seconds: 8 });
@@ -58,7 +58,7 @@ scenario('overheard scenes: the listener reads the lines once, just before the m
   // The next loop, the same scene: the memory is there already.
   world.command('loop:reset');
   await world.advance({ seconds: 2 });
-  await put(world, alice, 39, 33);
+  await put(world, alice, 71, 65);
   await world.advance({ seconds: 15 });
   expect(heard(alice, 'evening boat')).toBe(1);
   expect(heard(bob, 'evening boat')).toBe(0);
@@ -72,9 +72,9 @@ scenario('overheard scenes: once the sorrow is mended the listener hears other l
   await world.advance({ seconds: 2 });
   for (const s of ['s3', 's7']) world.command(`loop:mend ${s}`);
   for (const [secret, time, x, y, now, before] of [
-    ['quarrel', '06:05', 39, 33, "Then I'd have taken it, Father.", "I'm seventeen"],
-    ['hal_debt', '07:02', 16, 63, 'Three hundred, the guild says. Three hundred."', 'never owed'], // S1 is not mended
-    ['dead_letter', '10:05', 68, 64, "that's the part that floats", 'how long have you been in my box'],
+    ['quarrel', '06:05', 71, 65, "Then I'd have taken it, Father.", "I'm seventeen"],
+    ['hal_debt', '07:02', 48, 95, 'Three hundred, the guild says. Three hundred."', 'never owed'], // S1 is not mended
+    ['dead_letter', '10:05', 100, 96, "that's the part that floats", 'how long have you been in my box'],
   ] as const) {
     world.command(`loop:skip ${time}`);
     await put(world, alice, x, y);
@@ -89,8 +89,8 @@ scenario('overheard scenes: the dead letter is Ada\'s or Gideon\'s line, by vari
   const world = await t.startGame(game);
   const alice = await world.bot('alice');
   for (const [seed, time, x, y, who, not] of [
-    [SEED_ALL_A, '15:05', 43, 53, 'Ada Kemp: "Tully.', 'Gideon Vane:'],
-    [SEED_ALL_B, '10:05', 68, 64, 'Gideon Vane: "M. Tully.', undefined],
+    [SEED_ALL_A, '15:05', 75, 85, 'Ada Kemp: "Tully.', 'Gideon Vane:'],
+    [SEED_ALL_B, '10:05', 100, 96, 'Gideon Vane: "M. Tully.', undefined],
   ] as const) {
     world.command(`loop:cycle new ${seed}`);
     await world.advance({ seconds: 2 });
@@ -123,8 +123,8 @@ scenario('The Drowned Clockmaker speaks once as the flood starts: beside him, an
   const world = await t.startGame(game);
   const [alice, bob] = (await world.bots('alice', 'bob')) as [Bot, Bot];
   world.command('loop:skip 19:58');
-  await put(world, alice, 32, 39, 2);
-  await put(world, bob, 34, 52);
+  await put(world, alice, 64, 71, 2);
+  await put(world, bob, 66, 84);
   expect(heard(bob, 'Once more')).toBe(0);
   await world.advance({ seconds: 40 });
   expect(alice.heard().filter((l) => l.text.includes('Once more')).map((l) => l.text)).toEqual(['Again. Once more. Again.']);
@@ -151,8 +151,8 @@ scenario('Elias in the belfry says "Ring it with me." to a waker on the finale, 
   for (let i = 1; i <= 7; i++) world.command(`loop:mend s${i}`);
   expect(world.server.modules.use('quests').start(id(alice), `${NS}the_last_bell`).ok).toBe(true);
   world.command('loop:skip 19:20');
-  await put(world, alice, 32, 39, 2);
-  await put(world, bob, 31, 38, 2);
+  await put(world, alice, 64, 71, 2);
+  await put(world, bob, 63, 70, 2);
   await world.advance({ seconds: 2 });
   expect((await talkTo(world, alice, 'elias'))?.text).toBe('Ring it with me.');
   expect((await talkTo(world, bob, 'elias'))?.text).not.toBe('Ring it with me.');

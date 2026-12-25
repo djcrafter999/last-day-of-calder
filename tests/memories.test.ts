@@ -49,7 +49,7 @@ scenario('R3: a listen area does not witness during the flood', async (t) => {
   const world = await t.startGame(game);
   const loop = world.server.modules.use('loop');
   const alice = await world.bot('alice');
-  expect(await alice.moveTo(40, 62)).toEqual({ ok: true });
+  expect(await alice.moveTo(72, 94)).toEqual({ ok: true });
   world.command('loop:skip 20:05');
   await world.advance({ seconds: 12 });
   expect(loop.phase()).toBe('flood');

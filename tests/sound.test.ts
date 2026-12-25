@@ -42,10 +42,10 @@ test('sound: the phase music changes at 09:00, 13:00, 17:00 and the flood', () =
 
 test('sound: ambience is heard near the river, the mill and the square, not across town', () => {
   const by = (s: string) => AMBIENT.find((a) => a.sound === s)!;
-  expect(nearestAmbient(by('river'), 48, 70).distance).toBeLessThanOrEqual(2); // the Old Bridge
-  expect(nearestAmbient(by('mill_wheel'), 5, 70).distance).toBeLessThan(12); // the millrace
-  expect(nearestAmbient(by('crowd_murmur'), 32, 46).distance).toBe(0); // the square
-  expect(nearestAmbient(by('crowd_murmur'), 84, 9).distance).toBeGreaterThan(14); // not at the weir
+  expect(nearestAmbient(by('river'), 80, 102).distance).toBeLessThanOrEqual(2); // the Old Bridge
+  expect(nearestAmbient(by('mill_wheel'), 37, 102).distance).toBeLessThan(12); // the millrace
+  expect(nearestAmbient(by('crowd_murmur'), 64, 78).distance).toBe(0); // the square
+  expect(nearestAmbient(by('crowd_murmur'), 116, 41).distance).toBeGreaterThan(14); // not at the weir
   for (const a of AMBIENT) expect(json(`sounds/${a.sound}.json`)).toMatchObject({ positional: true, channel: 'ambient' });
 });
 
@@ -86,7 +86,7 @@ test('sound: the journal turns a page each time it opens, not at load, while ope
 scenario('sound: a door sounds once each time a player or a townsperson goes through it, at the door', async (t) => {
   const world = await t.startGame(game);
   const alice = await world.bot('alice');
-  const INN = { x: 20, y: 48, floor: 0 };
+  const INN = { x: 52, y: 80, floor: 0 };
   const doors = (at: { x: number; y: number }) =>
     alice.events().filter((e) => {
       const d = e.data as { id: string; at: { x: number; y: number } | null };
@@ -94,20 +94,20 @@ scenario('sound: a door sounds once each time a player or a townsperson goes thr
     });
   // Out through the inn's door and back in: once each way. Walking about the hall: nothing.
   world.command('loop:skip 14:00');
-  await put(world, alice, 17, 48);
+  await put(world, alice, 49, 80);
   expect(doors(INN)).toHaveLength(0);
-  expect(await alice.moveTo(23, 47)).toEqual({ ok: true });
+  expect(await alice.moveTo(55, 79)).toEqual({ ok: true });
   expect(doors(INN)).toHaveLength(1);
   expect((doors(INN)[0]!.data as { at: unknown }).at).toEqual(INN);
-  expect(await alice.moveTo(17, 48)).toEqual({ ok: true });
+  expect(await alice.moveTo(49, 80)).toEqual({ ok: true });
   expect(doors(INN)).toHaveLength(2);
-  expect(await alice.moveTo(17, 50)).toEqual({ ok: true });
+  expect(await alice.moveTo(49, 82)).toEqual({ ok: true });
   expect(doors(INN)).toHaveLength(2);
   // Ada leaves the post office by its door at six and comes in at the inn's.
   const before = doors(INN).length;
   world.command('loop:skip 17:59');
   await world.advance({ seconds: 40 });
-  expect(doors({ x: 40, y: 53 }).length).toBeGreaterThanOrEqual(1);
+  expect(doors({ x: 72, y: 85 }).length).toBeGreaterThanOrEqual(1);
   expect(doors(INN).length).toBeGreaterThan(before);
 });
 
@@ -117,8 +117,8 @@ scenario('sound: every door on the map is tagged, and only doors', async (t) => 
   const { project } = world.server.world;
   const tagged: string[] = [];
   for (const floor of [0, 1, 2])
-    for (let y = 0; y < 96; y++)
-      for (let x = 0; x < 128; x++)
+    for (let y = 0; y < 144; y++)
+      for (let x = 0; x < 160; x++)
         if (tileProperties(project, town.map, town.tileAt(x, y, floor, 'ground')).tags.includes('door')) tagged.push(`${x},${y},${floor}`);
   // Inn, tower, workshop, guild hall, post office, mill, Pike (front and back room), Tully House, chapel, ferry hut, warden's lodge.
   expect(tagged).toHaveLength(12);

@@ -1,7 +1,7 @@
 {
   "image": "outdoors.png",
   "columns": 16,
-  "count": 169,
+  "count": 170,
   "tiles": {
     "53": {
       "blocksMove": true,
@@ -607,6 +607,9 @@
       "blocksMove": true
     },
     "168": {
+      "blocksMove": true
+    },
+    "169": {
       "blocksMove": true
     }
   }

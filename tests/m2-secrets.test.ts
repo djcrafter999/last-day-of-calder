@@ -33,16 +33,16 @@ scenario(
     world.command(`loop:cycle new ${SEED_ALL_A}`);
     const alice = await world.bot('alice');
     await world.advance({ seconds: 1 });
-    await overhear(world, alice, 'quarrel', '06:05', 39, 33);
-    await overhear(world, alice, 'elias_letter', '06:35', 39, 38);
-    await overhear(world, alice, 'weir_crack', '08:10', 84, 6);
-    await overhear(world, alice, 'ned_bribed', '09:05', 83, 30);
+    await overhear(world, alice, 'quarrel', '06:05', 71, 65);
+    await overhear(world, alice, 'elias_letter', '06:35', 71, 70);
+    await overhear(world, alice, 'weir_crack', '08:10', 116, 38);
+    await overhear(world, alice, 'ned_bribed', '09:05', 115, 62);
     await ask(world, alice, 'tobin_last_crossing', '09:10', 'gideon', 'Tobin Tully');
     await ask(world, alice, 'maren_waits', '09:40', 'maren', 'Who is the lamp for?');
     await ask(world, alice, 'elias_measures', '10:40', 'elias', 'What are you measuring?');
     await ask(world, alice, 'osric_watch', '11:32', 'osric', 'What are you watching');
-    await overhear(world, alice, 'cat_in_loft', '14:05', 56, 38, 1);
-    await overhear(world, alice, 'dead_letter', '15:05', 43, 53);
+    await overhear(world, alice, 'cat_in_loft', '14:05', 88, 70, 1);
+    await overhear(world, alice, 'dead_letter', '15:05', 75, 85);
     await ask(world, alice, 'wren_glass', '15:20', 'wren', 'Where are you going?');
     await ask(world, alice, 'wren_leaves', '18:40', 'wren', 'without a goodbye');
   },
@@ -55,6 +55,6 @@ scenario('M2 secrets: the B places of dead_letter and weir_crack', async (t) => 
   world.command(`loop:cycle new ${SEED_ALL_B}`);
   const alice = await world.bot('alice');
   await world.advance({ seconds: 1 });
-  await overhear(world, alice, 'weir_crack', '08:10', 79, 8);
-  await overhear(world, alice, 'dead_letter', '10:05', 68, 64);
+  await overhear(world, alice, 'weir_crack', '08:10', 111, 40);
+  await overhear(world, alice, 'dead_letter', '10:05', 100, 96);
 });

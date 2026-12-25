@@ -51,10 +51,10 @@ scenario("Pip's Boat and the Alto Line set pip_trust and lettice_trust; the rese
   const flags = world.server.modules.use('flags');
   const alice = await world.bot('alice');
   await skip(world, '08:05');
-  await put(world, alice, 6, 70);
+  await put(world, alice, 38, 102);
   await say(world, alice, null, 'pip', "I'll find your boat.");
   await skip(world, '08:31');
-  await put(world, alice, 4, 66);
+  await put(world, alice, 36, 98);
   await world.advance({ seconds: 11 });
   await say(world, alice, null, 'pip', "Here's your boat");
   await say(world, alice, '13:05', 'lettice', "I'll fetch them");
@@ -86,21 +86,21 @@ scenario("Sedge's Rhymes: seven rhymes over two loops make a Rhyme-Keeper, who s
   };
   const QUEST = 'last-day-of-calder:side_sedges_rhymes';
   // Loop one: the mill rhyme at dawn, then Sedge's quest, the letter and the lamp.
-  await listen('06:05', 32, 66);
+  await listen('06:05', 64, 98);
   expect(loop.memory(id(alice!), 'rhyme_mill')).toBe(2);
   await say(world, alice!, null, 'sedge', 'Sing me all your rhymes');
   expect(quests.state(id(alice!), QUEST)).toBe('active');
-  await listen('09:15', 48, 73);
-  await listen('11:35', 40, 61);
+  await listen('09:15', 80, 105);
+  await listen('11:35', 72, 93);
   world.command('loop:reset');
   await world.advance({ seconds: 2 });
   // The quest is not a loop quest: it survives, and so do the rhymes.
   expect(quests.state(id(alice!), QUEST)).toBe('active');
   // Loop two: the twins, the weir, the bell and the clock.
-  await listen('13:20', 64, 70);
-  await listen('15:05', 32, 66);
-  await listen('17:05', 34, 50);
-  await listen('19:05', 72, 45);
+  await listen('13:20', 96, 102);
+  await listen('15:05', 64, 98);
+  await listen('17:05', 66, 82);
+  await listen('19:05', 104, 77);
   for (const r of ['mill', 'letter', 'lamp', 'twins', 'weir', 'bell', 'clock']) expect(loop.memory(id(alice!), `rhyme_${r}`), r).toBe(2);
   await say(world, alice!, null, 'sedge', 'I have all seven');
   expect(flags.get(id(alice!), 'title.rhyme_keeper')).toBe(1);
@@ -123,7 +123,7 @@ scenario('R24 (S4): mended, the twins work the yard at half past three and wait 
   await skip(world, '18:25');
   expect(await arrives(world, 'bram', 'bridge_cart', 40)).toBe(true);
   expect(await arrives(world, 'bess', 'bridge_cart', 40)).toBe(true);
-  await put(world, alice, 51, 69);
+  await put(world, alice, 83, 101);
   await world.advance({ ticks: 2 });
   expect(alice.find('The Hollis cart')).toBeDefined();
   world.command('loop:unmend s4');

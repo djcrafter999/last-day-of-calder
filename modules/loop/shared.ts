@@ -330,11 +330,11 @@ export interface AmbientSource {
 }
 export const AMBIENT: readonly AmbientSource[] = [
   // The river down from the weir and west under the Old Bridge, and the millrace (map-scripts/calder.ts).
-  { sound: 'river', areas: [[86, 0, 4, 76], [0, 72, 90, 4], [2, 66, 2, 6]], every: 10 },
+  { sound: 'river', areas: [[118, 0, 4, 108], [0, 104, 122, 4], [34, 98, 2, 6]], every: 10 },
   // Corrin Mill's sluice wheel, by the millrace.
-  { sound: 'mill_wheel', areas: [[3, 64, 2, 2]], every: 6 },
+  { sound: 'mill_wheel', areas: [[35, 96, 2, 2]], every: 6 },
   // Market hours in the square.
-  { sound: 'crowd_murmur', areas: [[28, 44, 9, 9]], every: 12, hours: [8, 17] },
+  { sound: 'crowd_murmur', areas: [[60, 76, 9, 9]], every: 12, hours: [8, 17] },
 ];
 
 /** The point of a source's areas nearest to (x, y), and its distance in tiles. */

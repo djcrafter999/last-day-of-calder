@@ -12,12 +12,12 @@ export const m5 = capture(async (c) => {
   const helper = await c.bot('lamplighter'); // a second player, who also lets us find the townsfolk
   const square = async (time: string, name: string) => {
     await c.admin(`loop:skip ${time}`);
-    await c.admin(`teleport ${me} 32 47 0`);
+    await c.admin(`teleport ${me} 64 79 0`);
     await c.wait(3500);
     await c.shot(name, { clip: 'page' });
   };
-  await c.admin(`teleport ${helper.name} 31 47 0`);
-  await c.admin(`teleport ${me} 32 47 0`);
+  await c.admin(`teleport ${helper.name} 63 79 0`);
+  await c.admin(`teleport ${me} 64 79 0`);
   await c.wait(3000);
   await c.shot('01-square-0600', { clip: 'page' });
   await square('12:00', '02-square-1200');
@@ -33,7 +33,7 @@ export const m5 = capture(async (c) => {
     await c.waitFor(async () => (await c.player.panel('dialogue:window')) !== null, { message: 'the dialogue opens' });
     await c.wait(800);
     await c.shot('04-dialogue', { clip: 'page' });
-    await c.admin(`teleport ${me} 24 47 0`); // walking off ends the talk
+    await c.admin(`teleport ${me} 56 79 0`); // walking off ends the talk
     await c.wait(1500);
   }
 
@@ -46,7 +46,7 @@ export const m5 = capture(async (c) => {
   await c.shot('05-journal', { clip: 'page' });
   await c.player.press('KeyJ');
   await c.admin('loop:plan Warn the Kemps before the bell, then meet at the weir.');
-  await c.admin(`teleport ${me} 13 50 0`);
+  await c.admin(`teleport ${me} 45 82 0`);
   await c.wait(1500);
   await c.player.press('KeyB');
   await c.wait(1200);
@@ -54,10 +54,10 @@ export const m5 = capture(async (c) => {
   await c.player.press('KeyB');
   for (const s of ['s1', 's2', 's3']) await c.admin(`loop:unmend ${s}`);
 
-  // Dusk, and the flood over Low Town (rows 55-72, nearest the river first).
+  // Dusk, and the flood over Low Town (rows 87-104, nearest the river first).
   await square('18:30', '07-square-1830');
   await c.admin('loop:skip 20:00');
-  await c.admin(`teleport ${me} 32 58 0`);
+  await c.admin(`teleport ${me} 64 90 0`);
   c.record({ fps: 6 });
   await c.wait(44000); // three waves, 10 game minutes (20 real seconds) apart
   await c.shot('08-flood', { clip: 'page' });

@@ -9,10 +9,10 @@ scenario('map: a player climbs from the inn to the belfry by the stairs', async 
   const world = await t.startGame(game);
   const schedule = world.server.modules.use('schedule');
   const belfry = schedule.place('belfry');
-  expect(belfry).toEqual({ x: 32, y: 38, floor: 2 });
+  expect(belfry).toEqual({ x: 64, y: 70, floor: 2 });
   const alice = await world.bot('alice');
-  await alice.intent('core:moveTo', { x: 32, y: 38, floor: 2 });
-  await alice.waitFor(() => alice.self().x === 32 && alice.self().y === 38 && alice.self().floor === 2, {
+  await alice.intent('core:moveTo', { x: 64, y: 70, floor: 2 });
+  await alice.waitFor(() => alice.self().x === 64 && alice.self().y === 70 && alice.self().floor === 2, {
     what: 'the belfry',
     timeoutTicks: 2000,
   });

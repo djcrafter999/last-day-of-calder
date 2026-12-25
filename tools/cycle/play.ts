@@ -66,7 +66,7 @@ const discover = (stage: Stage, crew: Crew) =>
       await w.listen('pip_fall', 'chapel_yard', '07:00', '07:20', 'pip-fall');
       // The crack shows from one of two places by the bank.
       await w.until('08:00');
-      for (const [x, y] of [[84, 6], [79, 8]] as const) {
+      for (const [x, y] of [[116, 38], [111, 40]] as const) {
         if (w.knows('weir_crack') === 2) break;
         await w.bot.moveTo(x, y, 0);
         for (let i = 0; i < 13 && w.knows('weir_crack') < 2; i++) await stage.seconds(1);
@@ -403,7 +403,7 @@ const lastBell = (stage: Stage, crew: Crew) => {
         await warn(w, 'bram', 'hollis_yard', '07:00');
         await warn(w, 'maren', 'low_lane', '08:06');
         await hold(w, 'hill_gate');
-        await w.bot.moveTo(72, 37, 0);
+        await w.bot.moveTo(104, 69, 0);
         await stage.beat('the-last-bell', w);
       },
     },

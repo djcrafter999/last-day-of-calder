@@ -54,7 +54,7 @@ const warnTown = async (world: World, bots: Bot[], n: number) => {
   expect(loop.warned()).toHaveLength(n);
 };
 const stage = (world: World, bot: Bot) => world.server.modules.use('quests').objectives(id(bot), FINALE)[0]?.text;
-const marks = { sluice: [8, 71, 0], belfry: [31, 38, 2], bridge: [48, 74, 0], gate: [72, 43, 0] } as const;
+const marks = { sluice: [40, 103, 0], belfry: [63, 70, 2], bridge: [80, 106, 0], gate: [104, 75, 0] } as const;
 const holdAt = (world: World, bot: Bot, mark: keyof typeof marks) => put(world, bot, marks[mark][0], marks[mark][1], marks[mark][2]);
 
 /** S7 with one waker who already knows Wren leaves (from an earlier loop or the board). */
@@ -120,7 +120,7 @@ scenario('R30: three helpers and two wakers: the moment needs a waker in the bel
   expect(loop.today()).not.toContain('marks_held');
   // Alice in the belfry, Bob off every mark: three helpers count for two marks only.
   await holdAt(world, alice!, 'belfry');
-  await put(world, bob!, 34, 50);
+  await put(world, bob!, 66, 82);
   await world.advance({ seconds: 3 });
   expect(loop.today()).not.toContain('marks_held');
   // Bob at the bridge (with Bram): held.

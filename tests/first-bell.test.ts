@@ -49,7 +49,7 @@ scenario(
     await alice.intent('dialogue:close', {});
     expect(alice.heard().some((l) => l.text.includes('Something to listen for: Elias gives Ned a letter'))).toBe(true);
     // 1. The board.
-    expect(await alice.moveTo(13, 49)).toEqual({ ok: true });
+    expect(await alice.moveTo(45, 81)).toEqual({ ok: true });
     expect(await alice.intent('loop:board', {})).toEqual({ ok: true });
     // 2. Hal in the yard at seven.
     const yard = schedule.place('mill_yard')!;
@@ -59,7 +59,7 @@ scenario(
     expect(loop.memory(a, 'hal_debt')).toBe(2);
     // 3. The dusk from the square.
     world.command('loop:skip 19:00');
-    expect(await alice.moveTo(32, 47)).toEqual({ ok: true });
+    expect(await alice.moveTo(64, 79)).toEqual({ ok: true });
     await world.advance({ seconds: 2 });
     // 4. The flood and waking again.
     world.command('loop:skip 20:25');
