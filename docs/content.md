@@ -272,7 +272,7 @@ Every sorrow, the finale and the four short side quests carry the
 
 | Id | Window | Marks (who) | Helpers | Players needed | Advances | Milestone |
 |----|--------|-------------|---------|----------------|----------|-----------|
-| `m_sluice` | 17:00-17:20 | `sluice_wheel` (player at S1 stage 4, with Hal there) | no | 1 | `sluice_open` | M1 |
+| `m_sluice` | 17:00-17:20 | `sluice_wheel` (Hal there, and told that the note is torn) | no | 1 | `sluice_open` | M1 |
 | `m_twins` | 16:00-16:15 | `bridge_mid` (Bram's choice made), `chapel_steps` (Bess's choice made) | no | 2 | `twins_reached` | M3 |
 | `m_breach` | 18:00-18:10 | `spillway` (witnessing `breach_seen`), `pike_bar` (Osric's choice made) | no | 2 | `breach_and_warden` | M3 |
 | `m_bell` | 18:55-19:05 | `tower_base` (Pip's choice made), `belfry` | no | 2 | `pip_rang` | M3 |

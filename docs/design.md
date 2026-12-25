@@ -441,7 +441,7 @@ sprite) stands at the bridge from 18:30, where the twins wait by it.
 
 A moment mark with `ready` counts only a player who has picked the
 dialogue choice that runs `moment_ready` this loop (Osric's "Say it to
-the town", Pip's "Every rung"). While a two-player moment's window is
+the town", Pip's "Every rung", Hal's "The note's torn"). While a two-player moment's window is
 open, each of its marks glows (a pale blue light, radius 2), so players
 who split up can find their tile; the glow goes out when the window
 closes or the moment is done.

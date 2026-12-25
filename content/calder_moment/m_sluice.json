@@ -3,7 +3,7 @@
   "to": "17:20",
   "quest": "last-day-of-calder:s1_millers_debt",
   "advances": "sluice_open",
-  "marks": [{ "place": "sluice_wheel", "npc": "last-day-of-calder:hal" }],
+  "marks": [{ "place": "sluice_wheel", "npc": "last-day-of-calder:hal", "ready": true }],
   "helpers": 0,
   "players": 1
 }

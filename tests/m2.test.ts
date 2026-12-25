@@ -105,7 +105,7 @@ const soloRun = (seed: number, variant: 'A' | 'B') =>
       if (variant === 'A') await say('16:20', 'maren', 'I have a letter');
       await at('16:50');
       await goTo(world, alice, 'sluice_wheel', 1, 0);
-      await at('17:02');
+      await say('17:02', 'hal', "The note's torn");
       await world.advance({ seconds: 3 });
       for (const s of ['s1', 's2', 's3']) expect(loop.isMended(s), s).toBe(true);
       for (const q of ['s1_millers_debt', 's2_couriers_letter', 's3_widows_lamp']) expect(quests.state(a, `${NS}${q}`)).toBe('done');

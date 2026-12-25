@@ -99,6 +99,11 @@ scenario(
     world.command('loop:skip 16:58');
     await goTo(world, alice, 'sluice_wheel', 1, 0);
     world.command('loop:skip 17:05');
+    // Standing with Hal is not enough: he waits to be told (#118).
+    await world.advance({ seconds: 3 });
+    expect(loop.today()).not.toContain('sluice_open');
+    await talkTo(world, alice, 'hal');
+    await choose(world, alice, "The note's torn");
     await world.advance({ seconds: 3 });
     expect(loop.today()).toContain('sluice_open');
     // R23: both get the deed and the quest; S1 is mended for the Cycle.
