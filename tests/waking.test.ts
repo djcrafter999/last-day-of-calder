@@ -62,3 +62,9 @@ scenario('R4, R34: a new Cycle is announced once to each returning waker, there 
   await world.advance({ seconds: 1 });
   expect(count(third, line)).toBe(0);
 });
+
+scenario('R4: players share no tile as they wake: every bed mark is its own', async (t) => {
+  const world = await t.startGame(game);
+  const beds = [...Array(20).keys()].map((i) => world.server.modules.use('schedule').place(`bed_${i + 1}`)!);
+  expect(new Set(beds.map((b) => `${b.x},${b.y},${b.floor}`)).size).toBe(20);
+});
