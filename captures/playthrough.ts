@@ -69,8 +69,8 @@ export const playthrough = capture(async (c) => {
   await c.wait(2500);
 
   // ---------- Reel 1: dawn at the Drowsy Heron ----------
-  // The hall of the Drowsy Heron, by the Wakers' Board (13, 50).
-  const heron = { x: 13, y: 52 };
+  // The hall of the Drowsy Heron, by the Wakers' Board (45, 82).
+  const heron = { x: 45, y: 84 };
   await c.admin(`teleport ${me} ${heron.x} ${heron.y} 0`);
   for (const [i, b] of wakers.entries()) await c.admin(`teleport ${b.name} ${heron.x - 1 + i} ${heron.y + 2} 0`);
   await c.wait(2000);
@@ -96,11 +96,11 @@ export const playthrough = capture(async (c) => {
 
   // ---------- Reel 2: the clockmaker's ask (06:05, the workshop) ----------
   await skip('06:05');
-  await c.admin(`teleport ${me} 37 36 0`);
+  await c.admin(`teleport ${me} 69 68 0`);
   await Promise.all([
-    arrive(rowan, [34, 38, 0], [36, 35, 0]),
-    arrive(ivy, [35, 39, 0], [38, 37, 0]),
-    arrive(tobin, [36, 40, 0], [40, 36, 0]),
+    arrive(rowan, [66, 70, 0], [68, 67, 0]),
+    arrive(ivy, [67, 71, 0], [70, 69, 0]),
+    arrive(tobin, [68, 72, 0], [72, 68, 0]),
   ]);
   await c.wait(1500);
   c.record({ fps: 8 });
@@ -116,7 +116,7 @@ export const playthrough = capture(async (c) => {
     await c.waitFor(async () => (await c.player.panel('dialogue:window')) !== null, { message: "Elias's window opens" });
     await c.wait(800);
     await c.shot('02-the-clockmakers-ask', { clip: 'page' });
-    await c.admin(`teleport ${me} 37 40 0`);
+    await c.admin(`teleport ${me} 69 72 0`);
     await c.wait(1000);
   }
   for (const b of wakers) log(`${b.name}: ${(await c.admin(`quests:show ${b.name}`)).split('\n').find((l) => l.includes('last_bell')) ?? '(no finale)'}`);
@@ -125,7 +125,7 @@ export const playthrough = capture(async (c) => {
   await skip('07:05');
   await c.wait(4000); // Hal walks from the yard to the mill floor
   const hal = await (async () => {
-    for (const [x, y] of [[10, 62], [12, 58], [8, 66]] as const) {
+    for (const [x, y] of [[42, 94], [44, 90], [40, 98]] as const) {
       await c.admin(`teleport ${tobin.name} ${x} ${y} 0`);
       await c.wait(1500);
       if (tobin.find('Hal Corrin') !== undefined) return tobin.find('Hal Corrin');
@@ -149,8 +149,8 @@ export const playthrough = capture(async (c) => {
 
   // ---------- Reel 4: the town climbs Rookery Hill (18:45 with S6 mended) ----------
   await skip('18:44');
-  await c.admin(`teleport ${me} 72 40 0`);
-  for (const [i, b] of wakers.entries()) await c.admin(`teleport ${b.name} ${70 + i * 2} 36 0`);
+  await c.admin(`teleport ${me} 104 72 0`);
+  for (const [i, b] of wakers.entries()) await c.admin(`teleport ${b.name} ${102 + i * 2} 68 0`);
   await c.wait(2500);
   c.record({ fps: 6 });
   await c.wait(30000);
@@ -160,11 +160,11 @@ export const playthrough = capture(async (c) => {
   // ---------- Reel 5: the four marks (19:30) ----------
   await skip('19:28');
   await Promise.all([
-    arrive(tobin, [12, 70, 0], [8, 71, 0]),
-    arrive(ivy, [44, 73, 0], [48, 74, 0]),
-    arrive(rowan, [72, 38, 0], [72, 43, 0]),
+    arrive(tobin, [44, 102, 0], [40, 103, 0]),
+    arrive(ivy, [76, 105, 0], [80, 106, 0]),
+    arrive(rowan, [104, 70, 0], [104, 75, 0]),
   ]);
-  await c.admin(`teleport ${me} 31 38 2`);
+  await c.admin(`teleport ${me} 63 70 2`);
   await c.wait(2000);
   c.record({ fps: 8 });
   await skip('19:30');
@@ -183,15 +183,15 @@ export const playthrough = capture(async (c) => {
   log(`marks held: ${held}`);
   c.expect(held, 'the four marks are held at 19:30');
   await c.shot('05a-belfry', { clip: 'page' });
-  for (const [name, x, y] of [['05b-sluice-wheel', 9, 72], ['05c-old-bridge', 49, 75], ['05d-hill-gate', 73, 44]] as const) {
+  for (const [name, x, y] of [['05b-sluice-wheel', 41, 104], ['05c-old-bridge', 81, 107], ['05d-hill-gate', 105, 76]] as const) {
     await c.admin(`teleport ${me} ${x} ${y} 0`);
     await c.wait(2500);
     await c.shot(name, { clip: 'page' });
   }
 
   // ---------- Reel 6: the last bell (the ending at 20:30, seen from the hill) ----------
-  await c.admin(`teleport ${me} 72 31 0`);
-  await c.admin(`teleport ${rowan.name} 71 31 0`);
+  await c.admin(`teleport ${me} 104 63 0`);
+  await c.admin(`teleport ${rowan.name} 103 63 0`);
   await skip('20:28');
   await c.wait(2000);
   c.record({ fps: 6 });

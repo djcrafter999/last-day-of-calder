@@ -607,4 +607,7 @@ for (let f = 0; f < 4; f++) // blocks from the weir, washed down below it
     }
   });
 
+// Nothing to see: stands on the open ground outside the town, where nobody can walk (map-scripts/lib/surrounds.ts).
+sheet.add('out_of_reach', { blocks: true }, (cv) => cv.set(0, 0, '#00000001')); // one pixel nobody can see: the import drops an empty tile
+
 sheet.save();

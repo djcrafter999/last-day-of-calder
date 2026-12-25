@@ -64,19 +64,19 @@ const soloRun = (seed: number, variant: 'A' | 'B') =>
 
       // Loop 1: listen and ask, all over town.
       await at('06:30');
-      await overhear('elias_letter', '06:35', 39, 37);
-      await overhear('hal_debt', '07:00', 15, 61);
-      if (variant === 'A') await overhear('weir_crack', '08:05', 84, 6);
-      else await overhear('weir_crack', '08:05', 79, 8);
-      await overhear('ned_bribed', '09:02', 82, 30);
+      await overhear('elias_letter', '06:35', 71, 69);
+      await overhear('hal_debt', '07:00', 47, 93);
+      if (variant === 'A') await overhear('weir_crack', '08:05', 116, 38);
+      else await overhear('weir_crack', '08:05', 111, 40);
+      await overhear('ned_bribed', '09:02', 114, 62);
       await say('09:15', 'gideon', 'Tobin Tully');
-      if (variant === 'B') await overhear('dead_letter', '10:02', 68, 63);
+      if (variant === 'B') await overhear('dead_letter', '10:02', 100, 95);
       await say('10:10', 'maren', 'Who is the lamp for?');
-      if (variant === 'A') await overhear('pryce_forgery', '11:00', 25, 32, 1);
-      else await overhear('pryce_forgery', '12:00', 44, 60);
+      if (variant === 'A') await overhear('pryce_forgery', '11:00', 57, 64, 1);
+      else await overhear('pryce_forgery', '12:00', 76, 92);
       await say('13:35', 'ada', 'seal');
-      await overhear('cat_in_loft', '14:05', 55, 38, 1);
-      if (variant === 'A') await overhear('dead_letter', '15:02', 43, 52);
+      await overhear('cat_in_loft', '14:05', 87, 70, 1);
+      if (variant === 'A') await overhear('dead_letter', '15:02', 75, 84);
       await nextLoop();
 
       // Loop 2: the three sorrows in one day.
@@ -84,7 +84,7 @@ const soloRun = (seed: number, variant: 'A' | 'B') =>
       await say('09:35', 'maren', 'Who is the lamp for?', 'Let me look for word of him.');
       await say('10:00', 'ned', "warden's coin");
       if (variant === 'B') await say('10:32', 'gideon', 'lost box');
-      await walk(42, 62);
+      await walk(74, 94);
       await say('11:41', 'osric', "The weir's weeping");
       await goTo(world, alice, 'bridge_mid', 0, -1);
       await say('11:51', 'ned', 'Elias wrote that letter');

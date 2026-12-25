@@ -18,7 +18,7 @@ export default defineGame({
   version: '0.1.0',
   tileSize: 32,
   startMap: 'last-day-of-calder:calder',
-  startPosition: { x: 20, y: 20 },
+  startPosition: { x: 52, y: 52 },
   // A 1536x730 laptop window shows 48 tiles across: a smaller radius leaves black strips and people popping in at the edges.
   viewRadius: 26,
   player: { sprite: 'last-day-of-calder:character', speedMs: 250 },
@@ -56,10 +56,10 @@ export default defineGame({
         hillRange: 12,
         // The four hill torches the ending lights (content.md, Lights).
         hillTorches: [
-          { x: 66, y: 24 },
-          { x: 78, y: 24 },
-          { x: 66, y: 40 },
-          { x: 78, y: 40 },
+          { x: 98, y: 56 },
+          { x: 110, y: 56 },
+          { x: 98, y: 72 },
+          { x: 110, y: 72 },
         ],
       },
     ],

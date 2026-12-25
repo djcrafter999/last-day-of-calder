@@ -34,15 +34,15 @@ export const storyLines = capture(async (c) => {
     await ivy.intent('dialogue:choose', { choice: i });
   };
 
-  await go('06:04', 39, 33);
+  await go('06:04', 71, 65);
   await c.wait(12000);
   await c.shot('overheard', { clip: 'page' });
 
   for (const m of ['hal_debt', 'pryce_forgery', 'false_date']) await c.admin(`flags:set ivy memory.${m} 2`);
   await c.admin(`quests:start ivy ${NS}s1_millers_debt`);
-  await go('16:08', 34, 52);
+  await go('16:08', 66, 84);
   await answer('Augustin Pryce', 18, 63, 'cut last month');
-  await go('17:02', 34, 52);
+  await go('17:02', 66, 84);
   const hal = ivy.find('Hal Corrin')!;
   await answer('Hal Corrin', hal.x + 1, hal.y, "The note's torn");
   await c.waitFor(async () => (await c.admin('loop:state')).includes('s1'), { message: 'S1 is mended' });
@@ -52,7 +52,7 @@ export const storyLines = capture(async (c) => {
   await c.admin('loop:mend s2');
   await c.admin('loop:mend s5');
   await c.waitFor(() => ivy.find('Hal Corrin') !== undefined);
-  await c.admin('teleport ivy 32 47 0');
+  await c.admin('teleport ivy 64 79 0');
   await c.waitFor(() => ivy.find('Market folk') !== undefined, { message: 'the crowd' });
   const folk = ivy.find('Market folk')!;
   await c.admin(`teleport ${me} ${folk.x} ${folk.y + 1} 0`);
@@ -63,12 +63,12 @@ export const storyLines = capture(async (c) => {
 
   for (const s of ['s3', 's4', 's6', 's7']) await c.admin(`loop:mend ${s}`);
   await c.admin(`quests:start ${me} ${NS}the_last_bell`);
-  await go('19:20', 31, 37, 2);
+  await go('19:20', 63, 69, 2);
   await c.player.press('KeyE');
   await c.wait(900);
   await c.shot('elias-belfry', { clip: 'page' });
 
-  await go('20:28', 34, 52);
+  await go('20:28', 66, 84);
   await c.wait(7000);
   await c.shot('voice-from-the-tower', { clip: 'page' });
 });

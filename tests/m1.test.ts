@@ -13,9 +13,9 @@ scenario('R40: local chat reaches 12 tiles and not 13; global reaches everyone',
   const alice = await world.bot('alice');
   const bob = await world.bot('bob');
   const carol = await world.bot('carol');
-  expect(await alice.moveTo(26, 47)).toEqual({ ok: true });
-  expect(await bob.moveTo(38, 47)).toEqual({ ok: true });
-  expect(await carol.moveTo(39, 48)).toEqual({ ok: true });
+  expect(await alice.moveTo(58, 79)).toEqual({ ok: true });
+  expect(await bob.moveTo(70, 79)).toEqual({ ok: true });
+  expect(await carol.moveTo(71, 80)).toEqual({ ok: true });
   await alice.say('Twelve tiles?');
   await world.advance({ ticks: 2 });
   expect(bob.heard().some((l) => l.text === 'Twelve tiles?')).toBe(true);

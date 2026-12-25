@@ -170,4 +170,5 @@ export const OUTDOORS = {
   weir_rubble_f1: 166,
   weir_rubble_f2: 167,
   weir_rubble_f3: 168,
+  out_of_reach: 169,
 } as const;

@@ -22,14 +22,16 @@ export interface Plain {
 /**
  * Wears the ground in, once every plain tile is down: cobbles and dirt get a
  * ragged edge where they meet grass, grass gets a bank where it meets the
- * river, and a few tiles get flowers, leaves or weeds.
+ * river, and a few tiles get flowers, leaves or weeds. `only` keeps it to
+ * some of the map; what lies beside those tiles still counts.
  */
-export const wear = (m: Ed, plain: Plain): void => {
+export const wear = (m: Ed, plain: Plain, only: (x: number, y: number) => boolean = () => true): void => {
   const was = Array.from({ length: m.height }, (_, y) => Array.from({ length: m.width }, (_, x) => m.get(x, y)));
   const cells = new Map<OutdoorTile, { x: number; y: number }[]>();
   const put = (name: OutdoorTile, x: number, y: number) => cells.set(name, [...(cells.get(name) ?? []), { x, y }]);
   for (let y = 0; y < m.height; y++)
     for (let x = 0; x < m.width; x++) {
+      if (!only(x, y)) continue;
       const tile = was[y]?.[x];
       const mask = (of: number) => [[0, -1], [1, 0], [0, 1], [-1, 0]].reduce((sum, [dx, dy], i) => sum + (was[y + (dy as number)]?.[x + (dx as number)] === of ? 1 << i : 0), 0);
       const n = noise(x, y, 105);

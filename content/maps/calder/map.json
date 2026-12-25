@@ -1,6 +1,6 @@
 {
-  "width": 128,
-  "height": 96,
+  "width": 160,
+  "height": 144,
   "floors": [0, 1, 2, 3],
   "tilesets": [
     "last-day-of-calder:town",

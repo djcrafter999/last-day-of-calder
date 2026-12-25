@@ -10,7 +10,7 @@ export const bell = capture(async (c) => {
   await c.wait(2500);
   await c.admin('loop:mend s6');
   await c.admin('loop:skip 08:57');
-  await c.admin(`teleport ${me} 32 41 2`);
+  await c.admin(`teleport ${me} 64 73 2`);
   await c.wait(1500);
   c.record({ fps: 5 });
   await c.wait(14000);

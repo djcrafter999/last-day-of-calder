@@ -3,6 +3,7 @@ import { rooms } from './lib/calder-rooms.ts';
 import { streets } from './lib/calder-streets.ts';
 import { out, wear } from './lib/ground.ts';
 import { ROOF_FLOOR, b as wall, house } from './lib/houses.ts';
+import { LAND, inset, surrounds } from './lib/surrounds.ts';
 import type { BUILDINGS } from './tiles/buildings.ts';
 
 /**
@@ -15,6 +16,10 @@ import type { BUILDINGS } from './tiles/buildings.ts';
  * distances from the square are Manhattan (no diagonals), at 4 tiles a
  * real second for players: inn 12, mill yard 31, Old Bridge 41,
  * ferry 54, hill gate 45, weir 92 (design.md, Maps).
+ *
+ * These are the town's own coordinates. On the map the town lies 32 tiles in
+ * from the west and the north, with land around it that nobody can reach
+ * (lib/surrounds.ts): add 32 to both for tests, captures and commands.
  *
  * Doors are walkable door tiles in a building's wall, so townsfolk walk
  * through them like players; stairs are `stairs` entities, which NPCs use
@@ -38,6 +43,7 @@ const FIELD = 17;
 const RIVER = 18;
 
 type Ed = ReturnType<MapBuilder['newMap']>;
+const TOWN = { width: 128, height: 96 } as const;
 
 /** A two-way flight of stairs: `up` on `from` leads to `to` floor beside it, `down` there leads back. */
 const stairs = (m: Ed, id: string, from: number, up: [number, number], down: [number, number], dx = 1) => {
@@ -71,9 +77,9 @@ const light = (m: Ed, id: string, x: number, y: number, floor: number, props: Re
   m.place({ id, type: 'light', x, y, floor, props });
 
 export default (b: MapBuilder): string => {
-  const m = b.newMap('calder', {
-    width: 128,
-    height: 96,
+  const map = b.newMap('calder', {
+    width: LAND.west + TOWN.width,
+    height: LAND.north + TOWN.height + LAND.south,
     floors: [0, 1, 2, ROOF_FLOOR],
     tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings', 'last-day-of-calder:outdoors', 'last-day-of-calder:interior'],
     layers: [
@@ -81,6 +87,7 @@ export default (b: MapBuilder): string => {
       { id: 'objects', pass: 'sorted' }, // furniture, stalls, trees: lib/props.ts
     ],
   });
+  const m = inset(map, TOWN.width, TOWN.height);
   m.fill(GRASS);
 
   // The river: down from the weir on the north edge, then west to the map's edge.
@@ -338,7 +345,7 @@ export default (b: MapBuilder): string => {
     [2, 60, 6],
     [3, 55, 5],
   ] as const)
-    m.place({ id: `flood_${wave}`, type: 'calder_flood', x: 0, y, props: { wave, width: 86, height: h, tile: FLOOD_WATER } });
+    m.place({ id: `flood_${wave}`, type: 'calder_flood', x: -LAND.west, y, props: { wave, width: LAND.west + 86, height: h, tile: FLOOD_WATER } });
 
   // Trees along the edges of town.
   for (const [x, y] of [
@@ -357,6 +364,9 @@ export default (b: MapBuilder): string => {
 
   rooms(m, FLOOR);
   streets(m, { grass: GRASS, tree: TREE });
-  wear(m, { grass: GRASS, dirt: DIRT, cobble: COBBLE, river: RIVER });
+  const plain = { grass: GRASS, dirt: DIRT, cobble: COBBLE, river: RIVER };
+  wear(m, plain);
+  surrounds(map, TOWN, { grass: GRASS, tree: TREE, field: FIELD, river: RIVER });
+  wear(map, plain, (x, y) => x < LAND.west || y < LAND.north || y >= LAND.north + TOWN.height);
   return 'Built calder (M1: the western half).';
 };

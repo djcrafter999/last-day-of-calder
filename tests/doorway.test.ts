@@ -6,7 +6,7 @@ import { NS, put, whereIs } from './helpers.ts';
 const game = fileURLToPath(new URL('..', import.meta.url));
 
 /** The Drowsy Heron's front door is one tile wide: inn_hall is west of it, inn_door (the step outside) east. */
-const DOOR = { x: 20, y: 48 };
+const DOOR = { x: 52, y: 80 };
 
 const at = (world: TestWorld, npc: string, place: string) => {
   const p = whereIs(world, npc);
@@ -43,7 +43,7 @@ scenario('R11: a townsperson waits for a player standing in the inn door, and wa
   expect({ x: bot.self().x, y: bot.self().y }).toEqual(DOOR);
   await world.advance({ seconds: 20 });
   expect(whereIs(world, 'tamsin')!.x).toBeLessThan(DOOR.x);
-  await put(world, bot, 30, 44);
+  await put(world, bot, 62, 76);
   await world.advance({ seconds: 6 });
   expect(at(world, 'tamsin', 'inn_door')).toBe(true);
 });

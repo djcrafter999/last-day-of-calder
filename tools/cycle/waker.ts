@@ -195,7 +195,7 @@ export class Waker {
 
   /** Reads the Wakers' Board and takes every pinned secret to heart. */
   async board() {
-    for (const [x, y] of [[13, 50], [13, 49], [14, 50], [13, 51], [14, 49], [14, 51]] as const) if ((await this.bot.moveTo(x, y, 0)).ok) break;
+    for (const [x, y] of [[45, 82], [45, 81], [46, 82], [45, 83], [46, 81], [46, 83]] as const) if ((await this.bot.moveTo(x, y, 0)).ok) break;
     const r = await this.bot.intent('loop:board', {});
     if (!r.ok) throw new Error(`${this.name} cannot read the board: ${r.code}`);
     await this.stage.seconds(0.2);

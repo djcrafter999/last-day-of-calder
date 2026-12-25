@@ -75,7 +75,7 @@ scenario('greetings: a stop\'s line is said there, not by someone sent elsewhere
   world.server.modules.use('schedule').override(`${NS}ada`, { stops: [{ at: '09:00', place: 'hill_gate' }] });
   world.server.modules.use('schedule').placeAll();
   await world.advance({ seconds: 1 });
-  await put(world, alice, 72, 44);
+  await put(world, alice, 104, 76);
   await talkTo(world, alice, 'ada');
   expect(alice.self().get(OpenDialogue)?.text).toContain('Out and about, for once');
   expect(choices(alice)).toEqual(atWork);

@@ -17,20 +17,20 @@ export const idleLines = capture(async (c) => {
   };
   /** Waits out idleGapMs on the empty north road, where nobody speaks. */
   const nextLine = async () => {
-    await c.admin(`teleport ${me} 32 22 0`);
+    await c.admin(`teleport ${me} 64 54 0`);
     await c.wait(12500);
   };
-  await go('07:00', 17, 63);
+  await go('07:00', 49, 95);
   await c.shot('idle-yard', { clip: 'page' });
   await nextLine();
-  await go('09:10', 33, 48);
+  await go('09:10', 65, 80);
   await c.shot('idle-square', { clip: 'page' });
   await nextLine();
-  await go('15:50', 48, 75);
+  await go('15:50', 80, 107);
   await c.shot('idle-bridge', { clip: 'page' });
   await nextLine();
   c.record({ fps: 5 });
-  await go('17:30', 40, 63);
+  await go('17:30', 72, 95);
   await c.shot('idle-pike', { clip: 'page' });
   await c.wait(18000);
   await c.stop('idle-pike');

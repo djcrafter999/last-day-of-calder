@@ -638,6 +638,16 @@ longer: routines are timed on those walks, and `tests/town-art.test.ts`
 checks every pair. In a room, a crowd around a townsperson must still be
 able to get past the furniture. In the flood things stand in the water.
 
+**The land around.** The camera keeps the player in the middle of the
+window, so a map that stops at the last house shows black past it. Calder
+lies in the north-east of a larger map (160 x 144): 32 tiles of land to
+its west and north and 16 to its south, with hedges, meadows, stubble
+fields, woods and the river going on (`map-scripts/lib/surrounds.ts`).
+Nobody can walk there: a hedge runs along the old edge and every open
+tile beyond it is blocked. The flood covers the low part of it too. From
+any tile a player can reach, an ordinary window shows no black
+(`tests/surrounds.test.ts`).
+
 Distances matter: from the square, the inn is 12 tiles, the chapel 30,
 the mill 35, the Old Bridge 40, the ferry 55, Rookery Hill gate 45 and
 the weir 90 (about 22 real seconds, 11 game minutes, at a player's

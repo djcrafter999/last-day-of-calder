@@ -44,6 +44,8 @@ export const loadTown = (name: string) => {
   const stairs = new Map(entities.filter((e) => e.type === 'stairs').map((e) => [key(e.x, e.y, e.floor ?? 0), e.props?.to]));
 
   const town = {
+    width,
+    height,
     entities,
     at,
     key,

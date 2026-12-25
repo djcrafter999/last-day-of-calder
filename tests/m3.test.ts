@@ -77,7 +77,7 @@ const playS5 = async (world: World, alice: Bot, bob: Bot) => {
     flags.set(id(bob), 'memory.osric_repairs', 1);
     // Bob to the spillway, Alice stays with Osric.
     await skip(world, '17:20');
-    await put(world, bob, 84, 4);
+    await put(world, bob, 116, 36);
     await say(world, alice, '18:00', 'osric', 'Say it to the town');
     await beside(world, alice, 'pike_bar');
     await world.advance({ seconds: 11 });
@@ -103,10 +103,10 @@ const playS6 = async (world: World, alice: Bot, bob: Bot) => {
     for (const b of [alice, bob]) await say(world, b, '08:05', 'lettice', 'Pip could ring it');
     // Pip's Boat: lost at the millrace, found at the sluice grate.
     await skip(world, '08:05');
-    await put(world, alice, 6, 70);
+    await put(world, alice, 38, 102);
     await say(world, alice, null, 'pip', "I'll find your boat.");
     await skip(world, '08:31');
-    await put(world, alice, 4, 66);
+    await put(world, alice, 36, 98);
     await world.advance({ seconds: 11 });
     expect(loop.memory(id(alice), 'toy_boat')).toBe(2);
     await say(world, alice, null, 'pip', "Here's your boat");
@@ -114,28 +114,28 @@ const playS6 = async (world: World, alice: Bot, bob: Bot) => {
     flags.set(id(bob), 'today.pip_trust', 1);
     // The bell, from the belfry.
     await skip(world, '09:30');
-    await put(world, alice, 31, 38, 2);
+    await put(world, alice, 63, 70, 2);
     await use(world, alice, 'The Tide Bell', 'Look at the bell.');
     expect(loop.memory(id(alice), 'bell_jammed')).toBe(2);
     flags.set(id(bob), 'memory.bell_jammed', 1);
     // The gear key: not while Elias is at his bench.
     await skip(world, '12:30');
-    await put(world, alice, 40, 31);
+    await put(world, alice, 72, 63);
     await world.advance({ seconds: 1 });
     await use(world, alice, "Elias's gear bench");
     expect(choices(alice).some((c) => c === 'Take the gear key.')).toBe(false);
     await alice.intent('dialogue:close', {});
     await skip(world, '15:30');
-    await put(world, alice, 40, 31);
+    await put(world, alice, 72, 63);
     await use(world, alice, "Elias's gear bench", 'Take the gear key.');
     expect(flags.get(id(alice), 'today.has_gear_key')).toBe(1);
-    await put(world, alice, 31, 38, 2);
+    await put(world, alice, 63, 70, 2);
     await use(world, alice, 'The Tide Bell', 'Work the gear loose.');
     expect(loop.today()).toContain('clapper_freed');
     // Seven o'clock: Bob holds the belfry, Alice climbs with Pip.
     await skip(world, '18:45');
-    await put(world, bob, 33, 39, 2);
-    await put(world, alice, 32, 40);
+    await put(world, bob, 65, 71, 2);
+    await put(world, alice, 64, 72);
     await say(world, alice, '18:56', 'pip', "I'll be right behind you");
     await goTo(world, alice, 'tower_base', 0, 1);
     await world.advance({ seconds: 3 });
@@ -194,7 +194,7 @@ scenario('R25: one waker at the spillway, then at the Pike with Osric, never com
   await say(world, alice, '10:35', 'elias', "stone's weeping");
   await say(world, alice, '17:05', 'osric', 'repair money');
   await skip(world, '17:55');
-  await put(world, alice, 84, 4);
+  await put(world, alice, 116, 36);
   await skip(world, '18:00');
   await world.advance({ seconds: 3 });
   const bar = world.server.modules.use('schedule').place('pike_bar')!;
@@ -217,14 +217,14 @@ scenario('R25: one waker at the belfry, then at the tower door with Pip, never c
   flags.set(id(alice), 'today.pip_trust', 1);
   flags.set(id(alice), 'memory.bell_jammed', 2);
   await skip(world, '15:30');
-  await put(world, alice, 40, 31);
+  await put(world, alice, 72, 63);
   await use(world, alice, "Elias's gear bench", 'Take the gear key.');
-  await put(world, alice, 31, 38, 2);
+  await put(world, alice, 63, 70, 2);
   await use(world, alice, 'The Tide Bell', 'Work the gear loose.');
   await skip(world, '18:55');
-  await put(world, alice, 33, 39, 2);
+  await put(world, alice, 65, 71, 2);
   await world.advance({ seconds: 3 });
-  await put(world, alice, 32, 40);
+  await put(world, alice, 64, 72);
   await say(world, alice, '18:56', 'pip', "I'll be right behind you");
   await goTo(world, alice, 'tower_base', 0, 1);
   await skip(world, '19:06');
@@ -315,7 +315,7 @@ scenario('S5: the breach seen again in a later loop counts again for that day', 
   const bob = await world.bot('bob');
   const watch = async () => {
     await skip(world, '17:50');
-    await put(world, bob, 84, 4);
+    await put(world, bob, 116, 36);
     await skip(world, '18:00');
     await world.advance({ seconds: 15 });
   };

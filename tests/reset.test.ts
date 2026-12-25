@@ -77,7 +77,7 @@ scenario('R6: a character offline during a reset wakes in a bed without its toda
   const flags = world.server.modules.use('flags');
   let alice = await world.bot('alice');
   flags.set(alice.self().id as EntityId, 'today.ada_trust', 1);
-  await alice.moveTo(30, 46);
+  await alice.moveTo(62, 78);
   alice.close();
   await world.advance({ seconds: 2 });
   world.command('loop:reset');
@@ -88,7 +88,7 @@ scenario('R6: a character offline during a reset wakes in a bed without its toda
   expect(onBed(world, alice.self())).toBe(true);
   // Truly offline (saved and gone, as after a restart): the login runs her part of the reset.
   flags.set(alice.self().id as EntityId, 'today.ada_trust', 1);
-  expect(await alice.moveTo(30, 46)).toEqual({ ok: true });
+  expect(await alice.moveTo(62, 78)).toEqual({ ok: true });
   await world.restart();
   world.command('loop:reset');
   await world.advance({ seconds: 1 });
@@ -104,14 +104,14 @@ scenario('R7: a character back in the same loop keeps its place; a new one wakes
   const loop = world.server.modules.use('loop');
   let alice = await world.bot('alice');
   await world.advance({ ticks: 2 });
-  expect(await alice.moveTo(30, 46)).toEqual({ ok: true });
+  expect(await alice.moveTo(62, 78)).toEqual({ ok: true });
   flags.set(alice.self().id as EntityId, 'today.ada_trust', 1);
   alice.close();
   await world.advance({ seconds: 2 });
   alice = await world.bot('alice');
   await world.advance({ ticks: 2 });
   expect(flags.get(alice.self().id as EntityId, 'today.ada_trust')).toBe(1);
-  expect(alice.self()).toMatchObject({ x: 30, y: 46 });
+  expect(alice.self()).toMatchObject({ x: 62, y: 78 });
   world.command('loop:skip 14:00');
   const carol = await world.bot('carol');
   await world.advance({ ticks: 2 });

@@ -15,11 +15,11 @@ export const townHours = capture(async (c) => {
     await c.wait(1500);
   };
   await c.wait(2500);
-  await go('08:05', 84, 6, 0);
+  await go('08:05', 116, 38, 0);
   await c.shot('weir-0805', { clip: 'page' });
-  await go('14:05', 55, 39, 1);
+  await go('14:05', 87, 71, 1);
   await c.shot('loft-1405', { clip: 'page' });
-  await go('17:57', 84, 4, 0);
+  await go('17:57', 116, 36, 0);
   await c.shot('weir-1757', { clip: 'page' });
   c.record({ fps: 5 });
   await c.wait(9000);
@@ -28,7 +28,7 @@ export const townHours = capture(async (c) => {
   await c.admin('loop:reset');
   await c.wait(1000);
   await c.admin(`quests:start ${me} last-day-of-calder:second_morning`);
-  await go('06:30', 32, 50, 0);
+  await go('06:30', 64, 82, 0);
   await c.shot('tracker-only-second-morning', { clip: 'page' });
   await c.admin(`quests:start ${me} last-day-of-calder:first_bell`);
   await c.wait(800);

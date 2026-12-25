@@ -16,7 +16,7 @@ scenario("R18: the first witness's name is pinned on the board, and only theirs"
   loop.witness(alice.self().id as EntityId, 'hal_debt');
   loop.witness(bob.self().id as EntityId, 'hal_debt');
   expect(loop.board()).toEqual({ hal_debt: { by: 'alice', loop: 1 } });
-  expect(await bob.moveTo(13, 49)).toEqual({ ok: true });
+  expect(await bob.moveTo(45, 81)).toEqual({ ok: true });
   expect(await bob.intent('loop:board', {})).toEqual({ ok: true });
   await world.advance({ ticks: 1 });
   const sent = bob.events().filter((e) => e.name === 'loop:board').at(-1)?.data as { pins: { secret: string; by: string }[] };
@@ -33,9 +33,9 @@ scenario('R36: a waker takes a pinned secret to heart at the board, by the panel
   loop.witness(alice.self().id as EntityId, 'pryce_forgery');
   loop.witness(alice.self().id as EntityId, 'rhyme_mill');
   // Far from the board, nothing.
-  expect(await bob.moveTo(30, 46)).toEqual({ ok: true });
+  expect(await bob.moveTo(62, 78)).toEqual({ ok: true });
   expect(await bob.intent('loop:take', { secret: 'pryce_forgery' })).toEqual({ ok: false, code: 'too_far' });
-  expect(await bob.moveTo(13, 49)).toEqual({ ok: true });
+  expect(await bob.moveTo(45, 81)).toEqual({ ok: true });
   expect(await bob.intent('loop:take', { secret: 'pryce_forgery' })).toEqual({ ok: true });
   expect(loop.memory(b, 'pryce_forgery')).toBe(1);
   // The board's dialogue offers the other pinned one, and no longer the one taken.
