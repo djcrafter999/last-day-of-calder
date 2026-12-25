@@ -17,6 +17,7 @@ this repository. How each script works is in
 |------|---------------------|--------|---------|
 | Town and water tiles | `tilesets/town.png`, `tilesets/calder.png` | Original, drawn by `art-scripts/town.mjs` in this repository | the game's own |
 | Buildings: roofs, walls, windows, doors, the Tide Tower | `tilesets/buildings.png` | Original, drawn by `art-scripts/buildings.mjs` in this repository | the game's own |
+| Streets, river, trees, the market, yards | `tilesets/outdoors.png` | Original, drawn by `art-scripts/outdoors.mjs` in this repository | the game's own |
 | People: the wakers, 16 townsfolk, two crowds in three colours each, the Drowned Clockmaker, Elias and Wren sitting | `sprites/<name>.png` | Original, drawn by `art-scripts/people.mjs` in this repository | the game's own |
 | Objects: the board, benches, Tide Bell, lamp, cart, seven memorial stones | `sprites/objects.png` | Original, drawn by `art-scripts/objects.mjs` in this repository | the game's own |
 | Signs and panel icons | `modules/loop/icons.ts` (and carved on the stones) | Original, drawn as art rows in `art-scripts/signs.mjs` in this repository | the game's own |

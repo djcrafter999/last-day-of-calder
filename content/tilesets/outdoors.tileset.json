@@ -1,0 +1,444 @@
+{
+  "image": "outdoors.png",
+  "columns": 16,
+  "count": 149,
+  "tiles": {
+    "53": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 53,
+          "ms": 180
+        },
+        {
+          "tile": 54,
+          "ms": 180
+        },
+        {
+          "tile": 55,
+          "ms": 180
+        },
+        {
+          "tile": 56,
+          "ms": 180
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "54": {
+      "blocksMove": true
+    },
+    "55": {
+      "blocksMove": true
+    },
+    "56": {
+      "blocksMove": true
+    },
+    "57": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "58": {
+      "blocksMove": true
+    },
+    "59": {
+      "blocksMove": true
+    },
+    "60": {
+      "blocksMove": true
+    },
+    "61": {
+      "blocksMove": true
+    },
+    "62": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 62,
+          "ms": 220
+        },
+        {
+          "tile": 68,
+          "ms": 220
+        },
+        {
+          "tile": 74,
+          "ms": 220
+        },
+        {
+          "tile": 80,
+          "ms": 220
+        }
+      ]
+    },
+    "63": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 63,
+          "ms": 220
+        },
+        {
+          "tile": 69,
+          "ms": 220
+        },
+        {
+          "tile": 75,
+          "ms": 220
+        },
+        {
+          "tile": 81,
+          "ms": 220
+        }
+      ]
+    },
+    "64": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 64,
+          "ms": 220
+        },
+        {
+          "tile": 70,
+          "ms": 220
+        },
+        {
+          "tile": 76,
+          "ms": 220
+        },
+        {
+          "tile": 82,
+          "ms": 220
+        }
+      ]
+    },
+    "65": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 65,
+          "ms": 220
+        },
+        {
+          "tile": 71,
+          "ms": 220
+        },
+        {
+          "tile": 77,
+          "ms": 220
+        },
+        {
+          "tile": 83,
+          "ms": 220
+        }
+      ]
+    },
+    "66": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 66,
+          "ms": 220
+        },
+        {
+          "tile": 72,
+          "ms": 220
+        },
+        {
+          "tile": 78,
+          "ms": 220
+        },
+        {
+          "tile": 84,
+          "ms": 220
+        }
+      ]
+    },
+    "67": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 67,
+          "ms": 220
+        },
+        {
+          "tile": 73,
+          "ms": 220
+        },
+        {
+          "tile": 79,
+          "ms": 220
+        },
+        {
+          "tile": 85,
+          "ms": 220
+        }
+      ]
+    },
+    "68": {
+      "blocksMove": true
+    },
+    "69": {
+      "blocksMove": true
+    },
+    "70": {
+      "blocksMove": true
+    },
+    "71": {
+      "blocksMove": true
+    },
+    "72": {
+      "blocksMove": true
+    },
+    "73": {
+      "blocksMove": true
+    },
+    "74": {
+      "blocksMove": true
+    },
+    "75": {
+      "blocksMove": true
+    },
+    "76": {
+      "blocksMove": true
+    },
+    "77": {
+      "blocksMove": true
+    },
+    "78": {
+      "blocksMove": true
+    },
+    "79": {
+      "blocksMove": true
+    },
+    "80": {
+      "blocksMove": true
+    },
+    "81": {
+      "blocksMove": true
+    },
+    "82": {
+      "blocksMove": true
+    },
+    "83": {
+      "blocksMove": true
+    },
+    "84": {
+      "blocksMove": true
+    },
+    "85": {
+      "blocksMove": true
+    },
+    "86": {
+      "blocksMove": true
+    },
+    "87": {
+      "blocksMove": true
+    },
+    "88": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "89": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "90": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "91": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "92": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "93": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "94": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "95": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "96": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "97": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "98": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "99": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "100": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "101": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "102": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "103": {
+      "blocksMove": true
+    },
+    "104": {
+      "blocksMove": true
+    },
+    "105": {
+      "blocksMove": true
+    },
+    "106": {
+      "blocksMove": true
+    },
+    "107": {
+      "blocksMove": true
+    },
+    "108": {
+      "blocksMove": true
+    },
+    "109": {
+      "blocksMove": true
+    },
+    "110": {
+      "blocksMove": true
+    },
+    "111": {
+      "blocksMove": true
+    },
+    "112": {
+      "blocksMove": true
+    },
+    "113": {
+      "blocksMove": true
+    },
+    "114": {
+      "blocksMove": true
+    },
+    "115": {
+      "blocksMove": true
+    },
+    "116": {
+      "blocksMove": true
+    },
+    "117": {
+      "blocksMove": true
+    },
+    "118": {
+      "blocksMove": true
+    },
+    "119": {
+      "blocksMove": true
+    },
+    "120": {
+      "blocksMove": true
+    },
+    "121": {
+      "blocksMove": true
+    },
+    "122": {
+      "blocksMove": true
+    },
+    "123": {
+      "blocksMove": true
+    },
+    "124": {
+      "blocksMove": true
+    },
+    "125": {
+      "blocksMove": true
+    },
+    "126": {
+      "blocksMove": true
+    },
+    "127": {
+      "blocksMove": true,
+      "tags": [
+        "water"
+      ]
+    },
+    "128": {
+      "blocksMove": true
+    },
+    "129": {
+      "blocksMove": true
+    },
+    "130": {
+      "blocksMove": true
+    },
+    "131": {
+      "blocksMove": true
+    },
+    "132": {
+      "blocksMove": true
+    },
+    "133": {
+      "blocksMove": true
+    },
+    "134": {
+      "blocksMove": true
+    },
+    "135": {
+      "blocksMove": true
+    },
+    "136": {
+      "blocksMove": true
+    },
+    "137": {
+      "blocksMove": true
+    },
+    "138": {
+      "blocksMove": true
+    },
+    "139": {
+      "blocksMove": true
+    },
+    "140": {
+      "blocksMove": true
+    },
+    "141": {
+      "blocksMove": true
+    },
+    "142": {
+      "blocksMove": true
+    },
+    "143": {
+      "blocksMove": true
+    },
+    "144": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "145": {
+      "blocksMove": true
+    },
+    "146": {
+      "blocksMove": true
+    },
+    "147": {
+      "blocksMove": true
+    },
+    "148": {
+      "blocksMove": true
+    }
+  }
+}
