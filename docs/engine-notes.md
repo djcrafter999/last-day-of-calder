@@ -186,6 +186,18 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   pinning, 31 real minutes, the game before the art (commit 070a6e3) and
   after it side by side: 186-188 MB and 186-187 MB held in the last ten
   minutes, 205 and 211 MB at peak. No slow-tick reports in either.
+- **With the wider view and the land around the town (#65, 2026-12-25).**
+  The same tool, settings and pinning, a whole loop and its reset (32
+  real minutes), side by side: the game before the view radius grew to 26
+  (commit 28becc8), and with that and the larger map of #123 (dcdd3e5).
+  No slow-tick reports in either:
+
+  | Run | Server RSS, steady | Flood and reset | Peak |
+  | --- | --- | --- | --- |
+  | Before | 184-187 MB | 187 MB | 210 MB |
+  | Wider view, larger map | 186-190 MB | 196 MB | 214 MB |
+
+  The peak is `VmHWM` and comes from the 20 logins in the first minute.
 - **Where the memory went.** Each login hashes the password with scrypt,
   which needs a 16 MB buffer, on one of four threads. glibc kept those
   freed buffers in its thread arenas: 82 MB of a 250 MB server. With the
