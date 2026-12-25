@@ -208,6 +208,10 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
 - [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
 
+Known engine bug, confirmed by the engine project, with no stand-in here:
+
+- A double click on a dialogue answer or on "Continue" also answers the next question when that window has an answer under the pointer (dialogue 1.3.0). A player can lose Moll's wager for the loop this way: a double click on "I'll take that bet." also answers "The mill." The fix comes after 1.4.0 (#107).
+
 ## Engine gaps
 
 ### 1. No NPC daily schedules or "walk to" API
