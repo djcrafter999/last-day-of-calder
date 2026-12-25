@@ -542,7 +542,10 @@ watch and the quest gives `title.keeper`.
 Client panels from the `loop` module: the clock HUD (top centre), the
 journal (J) with three tabs (Memories, Today, The Town; T turns the page), and the board
 panel. The quest tracker (top right) and quest log (L) are the quests
-module's own.
+module's own. Second Morning shows in the tracker only on Calder Mere: a
+player who has not heard every stone when the next Cycle begins keeps the
+quest and what they heard, in the log, and takes it up again at the town's
+next ending.
 
 The UI theme (`modules/loop/theme.ts`, art-and-audio.md "UI feel") is a
 stylesheet the loop client adds: every window is cream paper with a
