@@ -40,7 +40,7 @@
           "check": "npc_at",
           "args": {
             "npc": "pryce",
-            "place": "pike_bar",
+            "place": "pike_end",
             "range": 4
           }
         }

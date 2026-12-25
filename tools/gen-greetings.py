@@ -47,8 +47,8 @@ GREET = {
     'bram': ([], [
         ('14:00', 'hollis_yard', '!s4', "Back to it. Loading's easier than thinking."),
         ('15:30', 'bridge_mid', '!s4', "Leave me be. I come here to watch the water and not think about her."),
-        ('17:00', 'pike_bar', '!s4', "Sit down if you're buying. If you're talking, sit somewhere else."),
-        ('12:00', 'pike_bar', 's4', "Just the half, and nothing on the table but my elbows. Bess counts my change now."),
+        ('17:00', 'pike_settle', '!s4', "Sit down if you're buying. If you're talking, sit somewhere else."),
+        ('12:00', 'pike_settle', 's4', "Just the half, and nothing on the table but my elbows. Bess counts my change now."),
         ('14:00', 'hollis_yard', 's4', "Bess lifts, I grumble. We've always been good at it."),
         ('15:30', 'hollis_yard', 's4', "Two hours' work, done in one. Don't tell her I said so."),
         ('18:30', 'bridge_cart', 's4', "Hop up if you're tired. Bess'll say there's no room. There's room."),
@@ -81,7 +81,7 @@ GREET = {
         ('16:45', 'sluice_wheel', 's1', "My father cut that wheel. He'd like to see it turning."),
         ('16:45', 'sluice_wheel', None, "My father cut that wheel. I keep it greased, and I keep it shut."),
         ('18:00', 'mill_yard', None, "Another day swept into a corner. What can I do for you?"),
-        ('19:00', 'pike_bar', None, "That's the mill shut. Whatever it is, ask me slowly."),
+        ('19:00', 'pike_corner', None, "That's the mill shut. Whatever it is, ask me slowly."),
     ]),
     'lettice': (['post'], [
         ('06:00', 'chapel', None, "You're early. So are the mice. The choir isn't."),
@@ -105,10 +105,10 @@ GREET = {
     'ned': (['mended_bridge','ferry','door','post','road','lane', 'bridge'], [
         ('06:15', 'workshop_door', None, "I'm early for Mr Marrow. He's never late, so I can't be."),
         ('14:00', 'post_office', 's2', "Second post. Funny how light the bag feels, some days."),
-        ('17:00', 'pike_bar', 's2', "I'm writing to Mother's doctor myself. He can have his money Friday week."),
-        ('12:15', 'pike_bar', '!s2', "I'm sitting down. You'll notice I'm not getting up."),
+        ('17:00', 'pike_table', 's2', "I'm writing to Mother's doctor myself. He can have his money Friday week."),
+        ('12:15', 'pike_table', '!s2', "I'm sitting down. You'll notice I'm not getting up."),
         ('14:00', 'post_office', '!s2', "Second post's thin. All bills, and one birthday."),
-        ('17:00', 'pike_bar', '!s2', "That's the round done. Nine miles, and only the one dog."),
+        ('17:00', 'pike_table', '!s2', "That's the round done. Nine miles, and only the one dog."),
     ]),
     'osric': (['well', 'window'], [
         ('08:45', 'weir_milestone', '!s5', "It's a public road. I'm the public. What do you want?"),
@@ -141,11 +141,11 @@ GREET = {
         ('14:00', 'guild_hall', None, "If it's dues, the tray. If it's a grievance, also the tray."),
         ('16:00', 'mill_yard', None, "I was just leaving."),
         ('17:00', 'guild_hall', None, "I'm closing the books. They close very neatly."),
-        ('19:00', 'pike_bar', None, "The sherry is not sherry. I've made a note of it."),
+        ('19:00', 'pike_end', None, "The sherry is not sherry. I've made a note of it."),
     ]),
     'sedge': ([], [
         ('09:00', 'bridge_mid', None, "Sedge isn't fishing. Sedge is letting the fish think about it."),
-        ('11:00', 'pike_bar', None, "Buy Sedge a pint and he'll sing it twice. Don't, and he'll sing it once."),
+        ('11:00', 'pike_end', None, "Buy Sedge a pint and he'll sing it twice. Don't, and he'll sing it once."),
         ('13:00', 'ferry_landing', None, "Gideon says there's no room for a man who won't pay. So Sedge sits on the rope."),
         ('14:45', 'low_lane', None, "Back on the lane. The stone's warm by now, and so's Sedge."),
         ('16:45', 'square_well', None, "Down the well there's a sky, same as up. Sedge has looked. It's darker."),

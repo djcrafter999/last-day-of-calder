@@ -354,7 +354,9 @@ actions every dialogue uses:
 | `rhymes_catchup` | action | On starting Sedge's Rhymes, counts the rhymes already witnessed. |
 
 A secret may name a flag it `sets` on its witness: seeing the breach at
-the spillway sets `today.saw_breach`, which Osric's confession needs. Witnessing a `rhymes`
+the spillway sets `today.saw_breach`, which Osric's confession needs. The
+flag is set each time the secret is witnessed, so a waker who saw the breach
+in an earlier loop can see it again today and use it. Witnessing a `rhymes`
 secret counts one `rhyme` objective of Sedge's Rhymes, which is an
 ordinary quest and survives the reset.
 
@@ -378,7 +380,9 @@ everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a
 doorway make way for each other (the engine does this). A townsperson whose
 way is blocked, such as by a player standing in a doorway, tries again every
-second until the way is clear.
+second until the way is clear. In the Crooked Pike the regulars have a seat
+each, so nobody at the bar is boxed in, and Rookery Hill's gate is three tiles
+wide, so whoever holds its mark leaves room to pass.
 
 A townsperson standing at a stop says its idle line, which floats over
 their head for 5 real seconds and stays out of the chat. A player sees the
@@ -453,7 +457,7 @@ gate at 18:30 instead of drinking; Pip climbs to the belfry at 18:50 and
 is at the tower door after seven, and the bell tolls every hour (R39).
 Warnings (R29): each of the fifteen warnable townsfolk has the choice
 "Go up Rookery Hill at seven. Please." from 06:00 to 19:00 once S5 is
-mended (written by `tools/gen-warnings.py`). The eight with a sorrow need
+mended, at whatever stop they are met (written by `tools/gen-warnings.py`). The eight with a sorrow need
 it mended; the seven without one need their warning memory. Without it
 they refuse with a line of their own. The `warn` action adds them to the
 world's warned set, gives a today override to `rookery_hill` at 19:00
@@ -532,7 +536,8 @@ module's own.
 The UI theme (`modules/loop/theme.ts`, art-and-audio.md "UI feel") is a
 stylesheet the loop client adds: every window is cream paper with a
 brass border and serif type, the dialogue window is wide with large type
-and the speaker's name in red capitals, and the chat is paper tabs over a
+and the speaker's name in red capitals (it scrolls when the board offers
+more notes than fit), and the chat is paper tabs over a
 dark ink wash. The board stays chalk on slate. Sorrow headings carry
 their sign (`icons.ts`), memories show whether they were heard or
 witnessed, and the clock is a brass face with hour marks and the red

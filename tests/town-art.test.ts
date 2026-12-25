@@ -117,6 +117,21 @@ test('props: in a room, people standing still never shut another in', () => {
   expect(shut).toEqual([]);
 });
 
+test('marks: whoever stands on one leaves the way open to every other', () => {
+  const square = { x: 32, y: 47, floor: 0 };
+  const all = town.reach(square);
+  const shut: string[] = [];
+  for (const m of town.marks) {
+    const rest = town.reach(square, (x, y) => !(x === m.x && y === m.y));
+    for (const q of town.marks) {
+      const k = town.key(q.x, q.y, q.floor);
+      if (q.x === m.x && q.y === m.y) continue;
+      if (all.has(k) && !rest.has(k)) shut.push(`${m.place} shuts off ${q.place}`);
+    }
+  }
+  expect(shut).toEqual([]);
+});
+
 scenario('idle lines: a player outside sees none from under a roof, and those outdoors are drawn above the roofs', async (t) => {
   const world = await t.startGame(game);
   const alice = await world.bot('alice');

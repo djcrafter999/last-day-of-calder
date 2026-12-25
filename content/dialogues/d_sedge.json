@@ -114,7 +114,7 @@
           "check": "npc_at",
           "args": {
             "npc": "sedge",
-            "place": "pike_bar",
+            "place": "pike_end",
             "range": 4
           }
         }

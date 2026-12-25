@@ -252,7 +252,7 @@
           "check": "npc_at",
           "args": {
             "npc": "hal",
-            "place": "pike_bar",
+            "place": "pike_corner",
             "range": 4
           }
         }

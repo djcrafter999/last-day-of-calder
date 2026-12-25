@@ -24,7 +24,7 @@
       ]
     },
     {
-      "text": "Stand firm at eight, on Rookery Hill or at your place.",
+      "text": "Stand firm when the water comes, on Rookery Hill or at your place.",
       "objectives": [
         {
           "custom": "stood_firm",

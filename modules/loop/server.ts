@@ -306,6 +306,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const witness = (entity: EntityId, id: string) => {
     if (phaseAt(minutes()) === 'flood') return false;
     const changed = remember(entity, id, 2);
+    // What a secret sets holds for the day (the breach, for Osric at the well): seen again in a later loop, it counts again.
+    const sets = secret(id)?.sets;
+    if (sets !== undefined) flags.set(entity, sets, 1);
     if (w.board[short(id)] === undefined && secret(id) !== undefined) {
       w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
       save('board');
@@ -314,7 +317,6 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (changed) {
       quests.progress(entity, 'custom', 'first_memory');
       const s = secret(id);
-      if (s?.sets !== undefined) flags.set(entity, s.sets, 1);
       if (s?.sorrow === 'rhymes') quests.progress(entity, 'custom', 'rhyme');
       sendJournal(entity);
     }
@@ -838,6 +840,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   /** While sealed: the fade lifts, and after `newCycleAfterMs` the next Cycle starts (R34). */
   const sealedSecond = () => {
     if (afterFade > 0 && --afterFade === 0) ctx.notify(Fade, { to: 'clear' }, 'all');
+    syncJournals(); // the Keeper's title is earned here
     w.ended_at = (w.ended_at ?? 0) + 1;
     if (w.ended_at % 60 === 0) save('ended_at');
     if (config.newCycleAfterMs > 0 && w.ended_at * 1000 >= config.newCycleAfterMs) newCycle();

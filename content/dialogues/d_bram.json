@@ -98,7 +98,7 @@
           "check": "npc_at",
           "args": {
             "npc": "bram",
-            "place": "pike_bar",
+            "place": "pike_settle",
             "range": 4
           }
         }
@@ -226,7 +226,7 @@
           "check": "npc_at",
           "args": {
             "npc": "bram",
-            "place": "pike_bar",
+            "place": "pike_settle",
             "range": 4
           }
         }
