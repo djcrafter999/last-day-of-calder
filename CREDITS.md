@@ -20,7 +20,7 @@ this repository. How each script works is in
 | Streets, river, trees, the market, yards | `tilesets/outdoors.png` | Original, drawn by `art-scripts/outdoors.mjs` in this repository | the game's own |
 | Rooms: floors, rugs, beds and furniture | `tilesets/interior.png` | Original, drawn by `art-scripts/interior.mjs` in this repository | the game's own |
 | People: the wakers, 16 townsfolk, two crowds in three colours each, the Drowned Clockmaker, Elias and Wren sitting | `sprites/<name>.png` | Original, drawn by `art-scripts/people.mjs` in this repository | the game's own |
-| Objects: the board, benches, Tide Bell, lamp, cart, seven memorial stones | `sprites/objects.png` | Original, drawn by `art-scripts/objects.mjs` in this repository | the game's own |
+| Objects: the board, benches, Tide Bell, lamp, cart, seven memorial stones, Biscuit the cat | `sprites/objects.png` | Original, drawn by `art-scripts/objects.mjs` in this repository | the game's own |
 | Signs and panel icons | `modules/loop/icons.ts` (and carved on the stones) | Original, drawn as art rows in `art-scripts/signs.mjs` in this repository | the game's own |
 | `pixelkit` (the drawing toolkit, not art) | `art-scripts/lib/pixelkit.mjs` | Copied from the flagstone-studio plugin's `pixel-art` skill (djcrafter999/flagstone-studio) | that repository's terms |
 

@@ -553,4 +553,58 @@ sheet.add('nets', SOLID, (cv) => { // the ferryman's nets on a rack
   for (const x of [4, 8, 12]) cv.rect(x, 12, 1, 2, RED[1]);
 });
 
+// ---- The weir through the day (#117) -------------------------------------
+
+const block = (cv, x, y) => {
+  const bx = (x + (y >> 3) * 5) % 10;
+  cv.set(x, y, bx === 9 || y % 8 === 7 ? COBBLE[3] : y % 8 === 0 ? COBBLE[0] : noise(x, y, 78) < 0.12 ? MOSS[2] : noise(x, y, 78) > 0.85 ? COBBLE[2] : COBBLE[1]);
+};
+/** White water falling: bright streaks that run down as the frames turn. */
+const falls = (cv, x, y, f) => {
+  const streak = noise(x, 3, 80);
+  const n = noise(x, ((y - f * 4 + 32) % S) >> 1, 81);
+  cv.set(x, y, n < streak * 0.7 ? '#f0f4ec' : n < 0.55 ? FOAM : n < 0.8 ? RIVER[0] : RIVER[1]);
+};
+/** How far the broken edge juts out, row by row. */
+const EDGE = [3, 4, 4, 2, 1, 1, 2, 4, 5, 5, 3, 2, 0, 0, 1, 2];
+const CRACK = [[8, 0], [8, 1], [7, 2], [7, 3], [8, 4], [9, 5], [9, 6], [8, 7], [7, 8], [6, 9], [6, 10], [7, 11], [7, 12], [8, 13], [8, 14], [8, 15]];
+const turning = (name, f, ms) => (f === 0 ? { frames: [name, `${name}_f1`, `${name}_f2`, `${name}_f3`], ms, tags: ['water'] } : {});
+for (let f = 0; f < 4; f++) // eight o'clock: a crack, and the stone weeps
+  sheet.add(`weir_wet${f ? `_f${f}` : ''}`, { blocks: true, opaque: true, ...turning('weir_wet', f, 260) }, (cv) => {
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) block(cv, x, y);
+    for (const [x, y] of CRACK) {
+      for (const dx of [-2, -1, 2, 3]) if (noise(x + dx, y, 82) < 0.75) cv.set(x + dx, y, COBBLE[2]); // damp stone
+      cv.set(x, y, INK);
+      cv.set(x + 1, y, (y + 16 - f * 4) % 16 < 6 ? '#f0f4ec' : RIVER[0]);
+    }
+    for (const [x, at] of [[4, 5], [11, 11], [12, 2]]) { // drops running down
+      cv.set(x, (at + f * 4) % S, '#f0f4ec');
+      cv.set(x, (at + f * 4 + 1) % S, RIVER[0]);
+    }
+  });
+for (let f = 0; f < 4; f++) // six o'clock: the breach
+  sheet.add(`weir_gap${f ? `_f${f}` : ''}`, { blocks: true, ...turning('weir_gap', f, 120) }, (cv) => {
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) falls(cv, x, y, f);
+  });
+for (const [side, stoneAt] of [['l', (x, y) => x < 7 + EDGE[y]], ['r', (x, y) => x > 8 - EDGE[(y + 5) % S]]])
+  for (let f = 0; f < 4; f++) // what still stands beside it, broken off
+    sheet.add(`weir_broken_${side}${f ? `_f${f}` : ''}`, { blocks: true, ...turning(`weir_broken_${side}`, f, 120) }, (cv) => {
+      for (let y = 0; y < S; y++)
+        for (let x = 0; x < S; x++) {
+          if (!stoneAt(x, y)) falls(cv, x, y, f);
+          else if (!stoneAt(x + (side === 'l' ? 1 : -1), y)) cv.set(x, y, INK);
+          else block(cv, x, y);
+        }
+    });
+for (let f = 0; f < 4; f++) // blocks from the weir, washed down below it
+  sheet.add(`weir_rubble${f ? `_f${f}` : ''}`, { blocks: true, ...turning('weir_rubble', f, 180) }, (cv) => {
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) falls(cv, x, y, f);
+    for (const [x, y, w, h] of [[2, 3, 6, 4], [9, 8, 5, 5], [3, 11, 4, 3]]) {
+      cv.rect(x, y, w, h, INK);
+      cv.rect(x, y, w - 1, h - 1, COBBLE[1]);
+      cv.rect(x, y, w - 1, 1, COBBLE[0]);
+      cv.rect(x + ((f + x) % 3), y + h, 3, 1, '#f0f4ec');
+    }
+  });
+
 sheet.save();

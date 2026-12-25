@@ -279,6 +279,23 @@ export default (b: MapBuilder): string => {
   mark(m, 'warden_lodge', 78, 14);
   m.rect(82, 2, 3, 6, COBBLE);
   m.rect(86, 6, 4, 2, out('weir_stone')).rect(86, 8, 4, 2, out('weir_foam'));
+  // The weir through the day: the stone weeps at eight, and the spillway breaks at six (secrets weir_crack and breach_seen).
+  const change = (id: string, tile: Parameters<typeof out>[0], x: number, y: number, width: number, height: number, props: Record<string, unknown>) => {
+    const was = m.get(x, y);
+    m.set(x, y, out(tile));
+    const gid = m.get(x, y); // the map knows the tile's global ID
+    m.set(x, y, was);
+    m.place({ id: `weir_${id}`, type: 'calder_change', x, y, props: { tile: gid, width, height, ...props } });
+  };
+  change('weeps', 'weir_wet', 87, 6, 1, 2, { from: '08:00', to: '09:00' });
+  change('breach', 'weir_gap', 87, 6, 2, 4, { from: '18:00', sound: 'water_rise' });
+  change('breach_w', 'weir_broken_l', 86, 6, 1, 2, { from: '18:00' });
+  change('breach_e', 'weir_broken_r', 89, 6, 1, 2, { from: '18:00' });
+  change('rubble_1', 'weir_rubble', 86, 9, 1, 1, { from: '18:00' });
+  change('rubble_2', 'weir_rubble', 88, 10, 1, 1, { from: '18:00' });
+  change('foam', 'weir_foam', 86, 10, 2, 3, { from: '18:00' });
+  change('foam_e', 'weir_foam', 89, 10, 1, 3, { from: '18:00' });
+  change('foam_m', 'weir_foam', 88, 11, 1, 2, { from: '18:00' });
   mark(m, 'weir_bank', 84, 9);
   mark(m, 'spillway', 84, 3);
 

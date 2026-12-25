@@ -141,6 +141,18 @@ export const FloodProps = z.strictObject({
   layer: z.string().default('ground'),
 });
 
+/** Placed `calder_change`: a rectangle of the map that looks different for part of the day (the weir). It changes nobody's way. */
+export const ChangeProps = z.strictObject({
+  from: Clock,
+  to: Clock.optional().describe('When the map looks as before again; without it, at the reset.'),
+  width: z.number().int().min(1).default(1),
+  height: z.number().int().min(1).default(1),
+  tile: z.number().int().min(1).describe('Global tile ID shown meanwhile.'),
+  layer: z.string().default('ground'),
+  sound: z.string().optional().describe('A sound (short ID) as it changes, for players within `range` tiles.'),
+  range: z.number().int().min(0).default(24),
+});
+
 /** Placed `calder_object`: a talkable thing (the Wakers' Board, the gear bench, the belfry bell). */
 export const ObjectProps = z.strictObject({
   object: z.string(),
@@ -239,7 +251,7 @@ export const loopModule = defineModule({
   },
   // Secrets and sorrows stay on the server: the journal and board events carry what a player knows.
   serverOnlyContent: ['calder_secret', 'calder_sorrow', 'calder_loop_quest', 'calder_moment', 'calder_ending'],
-  entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_object: ObjectProps },
+  entityTypes: { calder_listen: ListenProps, calder_flood: FloodProps, calder_change: ChangeProps, calder_object: ObjectProps },
   intents: { BoardIntent, TakeIntent },
   events: { StateChanged, HourStruck, MemoryGained, JournalSent, BoardSent, Fade },
 });

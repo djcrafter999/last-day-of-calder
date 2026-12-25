@@ -1,7 +1,7 @@
 {
   "image": "outdoors.png",
   "columns": 16,
-  "count": 149,
+  "count": 169,
   "tiles": {
     "53": {
       "blocksMove": true,
@@ -438,6 +438,175 @@
       "blocksMove": true
     },
     "148": {
+      "blocksMove": true
+    },
+    "149": {
+      "blocksMove": true,
+      "blocksSight": true,
+      "animation": [
+        {
+          "tile": 149,
+          "ms": 260
+        },
+        {
+          "tile": 150,
+          "ms": 260
+        },
+        {
+          "tile": 151,
+          "ms": 260
+        },
+        {
+          "tile": 152,
+          "ms": 260
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "150": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "151": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "152": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "153": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 153,
+          "ms": 120
+        },
+        {
+          "tile": 154,
+          "ms": 120
+        },
+        {
+          "tile": 155,
+          "ms": 120
+        },
+        {
+          "tile": 156,
+          "ms": 120
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "154": {
+      "blocksMove": true
+    },
+    "155": {
+      "blocksMove": true
+    },
+    "156": {
+      "blocksMove": true
+    },
+    "157": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 157,
+          "ms": 120
+        },
+        {
+          "tile": 158,
+          "ms": 120
+        },
+        {
+          "tile": 159,
+          "ms": 120
+        },
+        {
+          "tile": 160,
+          "ms": 120
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "158": {
+      "blocksMove": true
+    },
+    "159": {
+      "blocksMove": true
+    },
+    "160": {
+      "blocksMove": true
+    },
+    "161": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 161,
+          "ms": 120
+        },
+        {
+          "tile": 162,
+          "ms": 120
+        },
+        {
+          "tile": 163,
+          "ms": 120
+        },
+        {
+          "tile": 164,
+          "ms": 120
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "162": {
+      "blocksMove": true
+    },
+    "163": {
+      "blocksMove": true
+    },
+    "164": {
+      "blocksMove": true
+    },
+    "165": {
+      "blocksMove": true,
+      "animation": [
+        {
+          "tile": 165,
+          "ms": 180
+        },
+        {
+          "tile": 166,
+          "ms": 180
+        },
+        {
+          "tile": 167,
+          "ms": 180
+        },
+        {
+          "tile": 168,
+          "ms": 180
+        }
+      ],
+      "tags": [
+        "water"
+      ]
+    },
+    "166": {
+      "blocksMove": true
+    },
+    "167": {
+      "blocksMove": true
+    },
+    "168": {
       "blocksMove": true
     }
   }

@@ -47,7 +47,8 @@ the server.
 
 ## Placed entity types
 
-`calder_listen`, `calder_flood`, `calder_object`.
+`calder_listen`, `calder_flood`, `calder_change` (tiles that differ for part
+of the day), `calder_object`.
 
 A `calder_object` placed with the animation `bell` is the tower bell: each
 toll plays its `bell_swing` for nine seconds, the length of the sound.

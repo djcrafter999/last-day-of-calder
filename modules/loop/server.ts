@@ -175,6 +175,25 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     }
     play('water_rise');
   };
+  /** Places that look different for part of the day (`calder_change`): the weir's crack at eight, and the breach at six. */
+  const changed = new Map<string, boolean>(); // unknown until the first second after a start or a reset
+  const changePlaces = (instance: MapInstance, m: number) => {
+    const now = ctx.placed('calder_change').filter((p) => p.mapId === config.map).map((p) => ({ ...p, on: m >= minutesOf(p.props.from) && (p.props.to === undefined || m < minutesOf(p.props.to)) }));
+    // What ends first, then what begins: a later change may cover the same tiles.
+    for (const { entity: at, props, on } of now.filter((p) => changed.get(p.entity.id) !== p.on).sort((a, b) => Number(a.on) - Number(b.on))) {
+      const floor = at.floor ?? 0;
+      for (let y = at.y; y < at.y + props.height; y++)
+        for (let x = at.x; x < at.x + props.width; x++) {
+          if (on) instance.setTile(x, y, floor, props.layer, props.tile);
+          else instance.clearTile(x, y, floor, props.layer);
+        }
+      if (on && changed.get(at.id) === false && props.sound !== undefined && ctx.has('audio')) {
+        const near = instance.index.inArea(floor, at.x - props.range, at.y - props.range, at.x + props.range, at.y + props.range).filter((e) => instance.entities.has(e, PlayerControlled));
+        if (near.length > 0) ctx.use('audio').play(`${NS}:${props.sound}`, null, near);
+      }
+      changed.set(at.id, on);
+    }
+  };
   /** The Drowned Clockmaker's line: said to whoever is up in the belfry (floor 2 is nothing else), and a voice from the tower for the rest. */
   const windBack = (instance: MapInstance, speaker: EntityId) => {
     const line = 'Again. Once more. Again.';
@@ -202,6 +221,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const drain = (instance: MapInstance) => {
     for (const t of instance.tileOverrides()) instance.clearTile(t.x, t.y, t.floor, t.layer);
     laid.clear();
+    changed.clear();
     if (clockmaker !== null && ctx.has('npc') && instance.entities.exists(clockmaker)) ctx.use('npc').despawn(clockmaker);
     clockmaker = null;
   };
@@ -566,7 +586,22 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     return at !== undefined && pos !== undefined && pos.floor === at.floor && Math.max(Math.abs(pos.x - at.x), Math.abs(pos.y - at.y)) <= range;
   };
   let lamp: EntityId | null = null;
-  let cart: EntityId | null = null;
+  /** Things that stand somewhere for part of the day and block nobody: the Hollis cart, Biscuit asleep. */
+  const things = new Map<string, EntityId>();
+  const stand = (instance: MapInstance, animation: string, name: string, at: { x: number; y: number; floor: number } | undefined, wanted: boolean) => {
+    const known = things.get(animation);
+    const there = known !== undefined && instance.entities.exists(known);
+    if (there === wanted) return;
+    if (there) instance.entities.destroy(known);
+    things.delete(animation);
+    if (!wanted || at === undefined) return;
+    const e = instance.entities.create();
+    instance.entities.set(e, Unsaved, {});
+    instance.entities.set(e, Position, { x: at.x, y: at.y, floor: at.floor, facing: 'south' });
+    instance.entities.set(e, Sprite, { spriteId: `${NS}:objects`, animation });
+    instance.entities.set(e, Name, { name });
+    things.set(animation, e);
+  };
   const beats = (instance: MapInstance, m: number) => {
     const s2Open = !w.mended.includes('s2');
     // 11:45: Moll calls the warden to the cellar if any waker holds her favour.
@@ -620,20 +655,11 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     // S6: Pip rings the bell.
     once('pip_rings', w.today.includes('pip_rang'), () => toll());
     // S4 mended: the Hollis cart waits at the bridge from half past six.
-    const cartWanted = w.mended.includes('s4') && m >= minutesOf('18:30');
-    if (!cartWanted) {
-      if (cart !== null && instance.entities.exists(cart)) instance.entities.destroy(cart);
-      cart = null;
-    } else if (cart === null || !instance.entities.exists(cart)) {
-      const at = schedule.place('bridge_cart');
-      if (at !== undefined) {
-        cart = instance.entities.create();
-        instance.entities.set(cart, Unsaved, {});
-        instance.entities.set(cart, Position, { x: at.x, y: at.y, floor: at.floor, facing: 'south' });
-        instance.entities.set(cart, Sprite, { spriteId: `${NS}:objects`, animation: 'cart' });
-        instance.entities.set(cart, Name, { name: "The Hollis cart" });
-      }
-    }
+    stand(instance, 'cart', 'The Hollis cart', schedule.place('bridge_cart'), w.mended.includes('s4') && m >= minutesOf('18:30'));
+    // Biscuit sleeps in the chapel loft from two to three (side_lost_cat), in the corner beside the mark.
+    const loft = schedule.place('chapel_loft');
+    const nap = secret('cat_in_loft');
+    stand(instance, 'cat', 'Biscuit', loft && { ...loft, x: loft.x + 1, y: loft.y - 1 }, nap !== undefined && m >= minutesOf(nap.from) && m < minutesOf(nap.to));
     // Maren's lamp: lit at six in her window, or at the hill gate once S3 is mended.
     const lit = m >= minutesOf('18:00');
     const where = schedule.place(w.mended.includes('s3') ? 'hill_gate' : 'tully_window');
@@ -921,6 +947,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         if (hour === 19) play('warning_chime');
         for (const fn of hourListeners) fn(hour);
       }
+      changePlaces(instance, m);
       const phase = phaseAt(m);
       if (phase === 'flood') flood(instance, m);
       listen(instance, m);

@@ -441,6 +441,13 @@ S4 waker within 6 sets `twins_reconciled`; once `osric_confessed` is set
 the market crowd walks to the well and one of them speaks; once
 `pip_rang` is set the bell tolls; and with S4 mended the Hollis cart (a
 sprite) stands at the bridge from 18:30, where the twins wait by it.
+Biscuit (a sprite) sleeps in a corner of the chapel loft from 14:00 to 15:00,
+and blocks nobody.
+
+The weir shows the day too: from 08:00 to 09:00 a crack in its stone weeps,
+and at 18:00 the spillway breaks, heard by whoever is within 24 tiles, and
+stays broken until the reset. Each is a placed `calder_change`: other tiles
+for part of the day, on tiles nobody can walk on either way.
 
 A moment mark with `ready` counts only a player who has picked the
 dialogue choice that runs `moment_ready` this loop (Osric's "Say it to

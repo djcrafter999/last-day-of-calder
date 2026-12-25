@@ -66,6 +66,10 @@
     "stone_clock": {
       "frames": [13],
       "ms": 1000
+    },
+    "cat": {
+      "frames": [14, 15],
+      "ms": 1100
     }
   }
 }
