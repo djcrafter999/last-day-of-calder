@@ -1,4 +1,5 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
+import { rooms } from './lib/calder-rooms.ts';
 import { streets } from './lib/calder-streets.ts';
 import { out, wear } from './lib/ground.ts';
 import { ROOF_FLOOR, b as wall, house } from './lib/houses.ts';
@@ -74,7 +75,7 @@ export default (b: MapBuilder): string => {
     width: 128,
     height: 96,
     floors: [0, 1, 2, ROOF_FLOOR],
-    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings', 'last-day-of-calder:outdoors'],
+    tilesets: ['last-day-of-calder:town', 'last-day-of-calder:calder', 'last-day-of-calder:buildings', 'last-day-of-calder:outdoors', 'last-day-of-calder:interior'],
     layers: [
       { id: 'ground', pass: 'ground' },
       { id: 'objects', pass: 'sorted' }, // furniture, stalls, trees: lib/props.ts
@@ -331,6 +332,7 @@ export default (b: MapBuilder): string => {
   // The Old Bridge over the river, south from Low Lane (Low Town is painted in M2).
   m.rect(47, 69, 3, 3, COBBLE).rect(48, 72, 1, 4, PLANKS).rect(47, 72, 1, 4, out('planks_rail_w')).rect(49, 72, 1, 4, out('planks_rail_e'));
 
+  rooms(m, FLOOR);
   streets(m, { grass: GRASS, tree: TREE });
   wear(m, { grass: GRASS, dirt: DIRT, cobble: COBBLE, river: RIVER });
   return 'Built calder (M1: the western half).';
