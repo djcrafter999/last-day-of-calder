@@ -17,6 +17,7 @@ is 2 x 2 screen pixels. Each script names its palette at the top.
 | Script | Draws | Import |
 |--------|-------|--------|
 | `town.mjs` | `town` (12 tiles: grass, dirt, sand, floor, wall, still water, tree, door, stairs up and down, portal, slate roof) and `calder` (cobbles, flood water, planks, fence, field, river; then the river's and the flood's other animation frames). The tile order is the maps' order, so map scripts keep their tile numbers. | `npx flagstone art tileset data/art-out/town.png --name town --blocking 5,11 --opaque 4,6 --force` and `npx flagstone art tileset data/art-out/calder.png --name calder --blocking 3,5 --animate '5,6,7,8@450;1,9,10,11@300' --force`, then put back by hand: town 5 `tags: ["water"]`, town 6 `tall`, town 7 `tags: ["door"]`, calder 1 `moveCost: 3` and `tags: ["water", "flood"]`, calder 5 `tags: ["water"]`. |
+| `buildings.mjs` | `buildings`: roofs in three tints (far edge, north slope, ridge, south slope and eave, each with its two gable ends, and a patched slope, skylight and chimney), stone and timber walls with windows, flower boxes and doors, and the Tide Tower's top with its tide dial. | `node art-scripts/import-tiles.mjs buildings` (see below) |
 | `people.mjs` | One 16 x 24 body dressed per person (`PEOPLE`: skin, hair style, top, legs or skirt, hat, apron, beard, cape...), four rows (south, west, east, north) of three frames; the crowds' other colours are `crowd_market_b`, `_c`, `crowd_lowtown_b` and `_c`, handed out by `scripts/crowd.ts`; the Drowned Clockmaker is Elias recoloured; Elias and Wren sitting are one row of two frames. | For each walker: `npx flagstone art sprite data/art-out/people/<name>.png --name <name> --frame 32x48 --force --anims 'idle=0;walk=1,0,2,0@140;idle_south=0;walk_south=1,0,2,0@140;idle_west=3;walk_west=4,3,5,3@140;idle_east=6;walk_east=7,6,8,6@140;idle_north=9;walk_north=10,9,11,9@140'`. Sitting: `--anims 'idle=0,1@1400;walk=0'`. |
 | `objects.mjs` | `objects` (64 x 64 frames: board, bench, bell, bell swung, lamp, cart, a plain stone and the seven carved stones) and `modules/loop/icons.ts` from `signs.mjs`. | `npx flagstone art sprite data/art-out/objects.png --name objects --frame 64x64 --force --anims 'idle=0;walk=0;board=0;bench=1;bell=2;bell_swing=2,3@700;lamp=4;cart=5;stone=6;stone_wheel=7;stone_letter=8;stone_lamp=9;stone_hands=10;stone_weir=11;stone_bell=12;stone_clock=13'` |
 | `signs.mjs` | The 14 signs as 11 x 11 art rows: the seven sorrows' (wheel, letter, lamp, hands, weir, bell, clock) and heard, witnessed, plan, warned, title, journal, board. | Used by `objects.mjs`. |
@@ -24,6 +25,14 @@ is 2 x 2 screen pixels. Each script names its palette at the top.
 Run each with `node art-scripts/<script>.mjs` from the game folder; they
 write to `data/art-out/` (git ignores `data/`). Look at the PNG (or `npx
 flagstone art inspect`) before importing.
+
+Tilesets drawn with `lib/named-sheet.mjs` name their tiles. The script
+writes `map-scripts/tiles/<sheet>.ts` (name to index) for the map scripts,
+and `node art-scripts/import-tiles.mjs <sheet>` runs `npx flagstone art
+tileset` with the blocking, opaque and animated tiles and adds the tags,
+so nothing is put back by hand. A new tile goes at the end of its sheet,
+or the map is built again (`map-scripts/calder.ts`). The colours all the
+tile scripts share are in `lib/palette.mjs`.
 
 ## Sound and music: `sound-scripts/`
 
