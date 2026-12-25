@@ -536,7 +536,8 @@ module's own.
 The UI theme (`modules/loop/theme.ts`, art-and-audio.md "UI feel") is a
 stylesheet the loop client adds: every window is cream paper with a
 brass border and serif type, the dialogue window is wide with large type
-and the speaker's name in red capitals, and the chat is paper tabs over a
+and the speaker's name in red capitals (it scrolls when the board offers
+more notes than fit), and the chat is paper tabs over a
 dark ink wash. The board stays chalk on slate. Sorrow headings carry
 their sign (`icons.ts`), memories show whether they were heard or
 witnessed, and the clock is a brass face with hour marks and the red
