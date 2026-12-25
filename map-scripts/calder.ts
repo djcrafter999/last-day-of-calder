@@ -294,7 +294,10 @@ export default (b: MapBuilder): string => {
     m.set(x, y, was);
     m.place({ id: `weir_${id}`, type: 'calder_change', x, y, props: { tile: gid, width, height, ...props } });
   };
-  change('weeps', 'weir_wet', 87, 6, 1, 2, { from: '08:00', to: '09:00' });
+  // Where the stone weeps follows the secret (R33): in the weir, or in its old footing in the bank by the lodge.
+  m.set(78, 6, out('footing_1')).set(79, 6, out('footing_1')).set(80, 6, out('footing_2'));
+  change('weeps', 'weir_wet', 87, 6, 1, 2, { from: '08:00', to: '09:00', secret: 'weir_crack', variant: 'A' });
+  change('weeps_b', 'footing_wet', 79, 6, 1, 1, { from: '08:00', to: '09:00', secret: 'weir_crack', variant: 'B' });
   change('breach', 'weir_gap', 87, 6, 2, 4, { from: '18:00', sound: 'water_rise' });
   change('breach_w', 'weir_broken_l', 86, 6, 1, 2, { from: '18:00' });
   change('breach_e', 'weir_broken_r', 89, 6, 1, 2, { from: '18:00' });
@@ -304,6 +307,7 @@ export default (b: MapBuilder): string => {
   change('foam_e', 'weir_foam', 89, 10, 1, 3, { from: '18:00' });
   change('foam_m', 'weir_foam', 88, 11, 1, 2, { from: '18:00' });
   mark(m, 'weir_bank', 84, 9);
+  mark(m, 'bank_by_the_lodge', 79, 8); // the crack's other place
   mark(m, 'spillway', 84, 3);
 
   // Low Lane, west end.
@@ -322,7 +326,7 @@ export default (b: MapBuilder): string => {
   listen('listen_elias_letter', 'elias_letter', 39, 38, 3);
   listen('listen_ned_bribed', 'ned_bribed', 83, 30, 5);
   listen('listen_weir_crack_a', 'weir_crack', 84, 6, 3, 0, 'A'); // the east end of the bank, by the weir stone
-  listen('listen_weir_crack_b', 'weir_crack', 79, 8, 3, 0, 'B'); // the west end, by the lodge
+  listen('listen_weir_crack_b', 'weir_crack', 79, 8, 3, 0, 'B'); // the west end, at the old footing by the lodge
   listen('listen_dead_letter_a', 'dead_letter', 43, 53, 3, 0, 'A');
   listen('listen_dead_letter_b', 'dead_letter', 68, 64, 3, 0, 'B');
   listen('listen_cat_in_loft', 'cat_in_loft', 56, 38, 3, 1);

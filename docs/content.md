@@ -113,7 +113,7 @@ placed `calder_listen` area for overheard secrets around it.
 | `tully_house`, `tully_window`, `hollis_yard` | 0 | Low Town | M2 |
 | `bridge_mid` | 0 | The Old Bridge | M2 |
 | `ferry_landing`, `ferry_hut` | 0 | The Ferry | M2 |
-| `weir_milestone`, `warden_lodge`, `weir_bank`, `spillway` | 0 | The Weir Road and weir | M2 |
+| `weir_milestone`, `warden_lodge`, `weir_bank`, `bank_by_the_lodge`, `spillway` | 0 | The Weir Road and weir | M2 |
 | `chapel`, `chapel_yard`, `chapel_steps`, `chapel_loft` | 0, 0, 0, 1 | The Chapel of Still Water | M3 |
 | `rookery_path`, `hill_gate`, `rookery_hill` | 0 | Rookery Hill (`rookery_hill` is an 8-tile-radius area) | M3 |
 
@@ -232,7 +232,7 @@ and journal say.
 | `bram_ring` | S4 | over | `hollis_yard` | 10:00-10:30 | - | Bram says Bess sold their mother's ring. | M3 |
 | `bess_truth` | S4 | over | `chapel` | 11:00-11:30 | - | Bess pawned the ring to pay Bram's debt. | M3 |
 | `ring_found` | S4 | spoken | Moll at the Pike (A) / Pryce at `guild_hall` (B) | 14:00-14:30 (A) / 14:00-15:00 (B) | `memory.bram_ring` | The ring was pawned, not sold. | M3 |
-| `weir_crack` | S5 | over | `weir_bank` east (A) / west (B) | 08:00-09:00 | - | The weir's stone weeps at eight. | M2 |
+| `weir_crack` | S5 | over | `weir_bank` (A), the stone of the weir / `bank_by_the_lodge` (B), the weir's old footing | 08:00-09:00 | - | The weir's stone weeps at eight. | M2 |
 | `elias_measures` | S5 | spoken | Elias at `weir_bank` | 10:30-11:30 | - | The river stands two fingers over the mark. | M2 |
 | `osric_repairs` | S5 | spoken | Osric at the Pike | 17:00-18:00 | `memory.weir_crack` | Osric spent the repair money. | M3 |
 | `breach_seen` | S5 | over | `spillway` | 18:00-18:10 | - | The spillway breaches at six. | M3 |
@@ -286,7 +286,7 @@ Every sorrow, the finale and the four short side quests carry the
 | `calder_door` (none placed) | `pair` | `schedule` | M1 |
 | `calder_listen` | `secret`, `variant` (optional), width, height | `loop` | M1 |
 | `calder_flood` | `wave` (1-3) and a rectangle; the water tile to lay | `loop` | M1 |
-| `calder_change` | a rectangle, the tile it shows `from` one hour (`to` another, or until the reset), and a sound for players near it: the weir's crack and its breach | `loop` | M3 |
+| `calder_change` | a rectangle, the tile it shows `from` one hour (`to` another, or until the reset), a sound for players near it, and the secret and variant it goes with, if any: the weir's crack (in either place) and its breach | `loop` | M3 |
 | `calder_object` | `object` (`wakers_board`, `gear_bench`, `belfry_bell`), sprite | `loop` (talkable through `dialogue.attach`) | M1 (`wakers_board`), M3 |
 
 ### Flags

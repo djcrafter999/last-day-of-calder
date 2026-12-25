@@ -610,4 +610,28 @@ for (let f = 0; f < 4; f++) // blocks from the weir, washed down below it
 // Nothing to see: stands on the open ground outside the town, where nobody can walk (map-scripts/lib/surrounds.ts).
 sheet.add('out_of_reach', { blocks: true }, (cv) => cv.set(0, 0, '#00000001')); // one pixel nobody can see: the import drops an empty tile
 
+// ---- The weir's old footing, in the bank by the lodge (#133) --------------
+
+/** Weathered blocks sunk in the grass, which grows over their edges. */
+const footing = (cv, seed) => {
+  grass(cv);
+  for (let y = 3; y < 14; y++)
+    for (let x = 0; x < S; x++) if (noise(x, y, seed) > (y === 3 || y === 13 ? 0.45 : 0.04)) block(cv, x, y);
+  tuft(cv, 2 + (seed % 9), 12);
+};
+sheet.add('footing_1', {}, (cv) => footing(cv, 84));
+sheet.add('footing_2', {}, (cv) => footing(cv, 89));
+for (let f = 0; f < 4; f++) // the same crack as the weir's, and water welling out of it over the grass
+  sheet.add(`footing_wet${f ? `_f${f}` : ''}`, turning('footing_wet', f, 260), (cv) => {
+    footing(cv, 84);
+    for (const [x, y] of CRACK) {
+      if (y < 3) continue;
+      for (const dx of [-3, -2, -1, 2, 3, 4]) if (noise(x + dx, y, 82) < 0.75) cv.set(x + dx, y, COBBLE[2]);
+      cv.set(x, y, INK);
+      cv.set(x + 1, y, (y + 16 - f * 4) % 16 < 6 ? '#f0f4ec' : RIVER[0]);
+    }
+    for (let y = 12; y < S; y++)
+      for (let x = 3; x < 14; x++) if (Math.hypot((x - 8) / 5.5, (y - 14) / 2.4) < 1) cv.set(x, y, (x + y * 3 + f * 4) % 16 < 3 ? '#f0f4ec' : RIVER[(x + y) % 5 === 0 ? 1 : 0]);
+  });
+
 sheet.save();
