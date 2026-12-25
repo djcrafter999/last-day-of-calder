@@ -116,10 +116,10 @@ placed `calder_listen` area for overheard secrets around it.
 | `chapel`, `chapel_yard`, `chapel_steps`, `chapel_loft` | 0, 0, 0, 1 | The Chapel of Still Water | M3 |
 | `rookery_path`, `hill_gate`, `rookery_hill` | 0 | Rookery Hill (`rookery_hill` is an 8-tile-radius area) | M3 |
 
-Door pairs (`calder_door`, prop `pair`): inn front, inn stairs, tower
-door, tower stairs (two flights), workshop, guild hall and its stairs,
-post office, mill, Pike front and back room, Tully House, chapel and loft
-stairs. NPCs use them as players use portals and stairs (R14).
+Doors are walkable door tiles in a building's wall, and `stairs`
+entities join the floors: the inn, the tower (two flights), the Guild
+Hall and the chapel loft. Townsfolk use both as players do (R14). The town
+places no `calder_door` pairs: nowhere needs a portal.
 
 ## Items
 
@@ -279,7 +279,7 @@ Every sorrow, the finale and the four short side quests carry the
 | Type | Props | Module | Milestone |
 |------|-------|--------|-----------|
 | `calder_mark` | `place` | `schedule` | M1 |
-| `calder_door` | `pair` | `schedule` | M1 |
+| `calder_door` (none placed) | `pair` | `schedule` | M1 |
 | `calder_listen` | `secret`, `variant` (optional), width, height | `loop` | M1 |
 | `calder_flood` | `wave` (1-3) and a rectangle; the water tile to lay | `loop` | M1 |
 | `calder_object` | `object` (`wakers_board`, `gear_bench`, `belfry_bell`), sprite | `loop` (talkable through `dialogue.attach`) | M1 (`wakers_board`), M3 |
@@ -354,7 +354,7 @@ witness name, loop), `today` (world today flags), `warned`,
 | `loop`: commands | `/plan`, `/hour`, admin `loop:*` | As named | R10, R35 |
 | `loop` client: HUD, journal, board panel, music | client | Clock, journal tabs, board panel, phase music, 19:50 edge darkening | R36, R38 |
 | `loop`: hour bell | each game hour | `bell_toll` at 06:00 always, then clunk or toll by S6 | R39 |
-| `schedule` module | every real second, and on reset or boot | Positions townsfolk, queues walks, door pairs, talk pauses, overrides | R11-R15 |
+| `schedule` module | every real second, and on reset or boot | Positions townsfolk, queues walks, talk pauses, overrides | R11-R15 |
 | `first_bell` scripts | quest stages | `board_read`, `first_memory`, `dusk_watched`, `woke_again` progress | R37 |
 | Dialogue conditions and actions | dialogues | `hour`, `mended`, `today`, `warned`, `pinned`, `variant`; `witness`, `set_today`, `warn`, `ask_helper`, `moment_ready` | R17, R19, R21, R29 |
 | `chat` filter | each chat line | Adds the speaker's best title as a suffix | (titles, Progression) |

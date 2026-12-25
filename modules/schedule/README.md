@@ -25,7 +25,9 @@ when they are on (talk pauses and the leaving line).
 
 `calder_routine`, one per townsperson: `npc`, the `leaving` line and the
 `stops`. A stop has `at` (HH:MM), `place` (a mark, or null to leave town)
-and `when` (tags that must all hold). See `shared.ts` and docs/content.md.
+and `when` (tags that must all hold). It can also have `say`, an idle line
+that docs/design.md plans; nothing shows it yet, and no routine sets it.
+See `shared.ts` and docs/content.md.
 
 ## Placed entity types
 
