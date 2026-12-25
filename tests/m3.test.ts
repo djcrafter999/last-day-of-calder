@@ -314,8 +314,9 @@ scenario('S5: the breach seen again in a later loop counts again for that day', 
   const flags = world.server.modules.use('flags');
   const bob = await world.bot('bob');
   const watch = async () => {
+    await skip(world, '17:50');
+    await put(world, bob, 84, 4);
     await skip(world, '18:00');
-    await goTo(world, bob, 'spillway', 0, 1);
     await world.advance({ seconds: 15 });
   };
   await watch();
