@@ -538,7 +538,9 @@ Ambience is placed in `AMBIENT` (`shared.ts`): the river along its
 course and the millrace, the mill wheel, and the market crowd in the
 square from 08:00 to 17:00. The client plays each clip again as it ends,
 positioned at the source's tile nearest the player, while the player is
-within 14 tiles on floor 0. Opening the journal turns a page. All sounds
+within 14 tiles on floor 0. Opening the journal turns a page. A door
+sounds when a player or a townsperson steps into it (any tile tagged
+`door`), heard up to 10 tiles away; stairs are silent. All sounds
 and music are synthesized (`sound-scripts/`).
 
 ## Progression and economy

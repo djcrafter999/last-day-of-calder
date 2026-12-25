@@ -130,7 +130,7 @@ Lighting only (no particles or weather modules).
 | `river` | River and millrace ambience | Placed along the water | M5 |
 | `mill_wheel` | The mill | Mill | M5 |
 | `crowd_murmur` | Market hours | Square | M5 |
-| `door` | Doors | Door pairs | M5 |
+| `door` | Anyone goes through a door | Door tiles, positional | M5 |
 | `page_turn` | Journal open | The player | M5 |
 | `music_dawn` | 06:00-09:00: a lone piano, hopeful | `calder` | M5 |
 | `music_morning` | 09:00-13:00: light strings and pipe | `calder` | M5 |

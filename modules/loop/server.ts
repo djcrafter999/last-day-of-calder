@@ -5,8 +5,8 @@ import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/lighting/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import { QuestCompleted } from '@flagstone-engine/quests/shared';
-import type { EntityId, MapId } from '@flagstone-engine/schema';
-import { Blocker, type MapInstance, Name, OK, PlayerControlled, Position, Rng, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
+import { type EntityId, type MapId, tileProperties } from '@flagstone-engine/schema';
+import { Blocker, type MapInstance, MovedEvent, Name, OK, PlayerControlled, Position, Rng, Sprite, Unsaved, reject } from '@flagstone-engine/sim';
 import type {} from '../schedule/shared.ts';
 import { defineServer, followPlaced } from '@flagstone-engine/server';
 import {
@@ -129,6 +129,16 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const play = (sound: string) => {
     if (ctx.has('audio')) ctx.use('audio').play(`${NS}:${sound}`, null);
   };
+
+  // A door sounds when anyone steps into it (a tile tagged `door`), heard from there.
+  ctx.on(MovedEvent, (instance, { entity, x, y }) => {
+    const floor = instance.entities.get(entity as EntityId, Position)?.floor;
+    if (floor === undefined || instance.mapId !== config.map || !ctx.has('audio')) return;
+    const { project } = ctx.world;
+    const { map } = instance;
+    if (map.meta.layers.some((l) => tileProperties(project, map, instance.tileAt(x, y, floor, l.id)).tags.includes('door')))
+      ctx.use('audio').play(`${NS}:door`, { x, y, floor, map: config.map });
+  });
 
   // The flood (R3): waves of walkable water over Low Town, and the Drowned Clockmaker in the belfry.
   const laid = new Set<number>();

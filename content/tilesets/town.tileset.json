@@ -18,6 +18,11 @@
       "blocksSight": true,
       "tall": true
     },
+    "7": {
+      "tags": [
+        "door"
+      ]
+    },
     "11": {
       "blocksMove": true
     }
