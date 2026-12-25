@@ -163,6 +163,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   ctx.onPlayerLeave((_instance, entity) => {
     idleSeen.delete(entity);
   });
+  /** True under a roof or an upper room: some floor above has a tile there. */
+  const covered = (instance: MapInstance, p: Place) =>
+    instance.map.meta.floors.some((f) => f > p.floor && instance.map.meta.layers.some((l) => instance.tileAt(p.x, p.y, f, l.id) > 0));
   /** Each player near someone standing at their stop sees that stop's line: the nearest first, one at a time. */
   const idleLines = (instance: MapInstance, standing: readonly { e: EntityId; key: string; say: string; pos: Place }[], talking: Map<EntityId, EntityId[]>) => {
     if (config.idleRange === 0 || quiet()) return;
@@ -172,12 +175,13 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       const at = busy.has(entity) || ctx.world.instanceOf(entity) !== instance ? undefined : instance.entities.get(entity, Position);
       const seen = idleSeen.get(entity) ?? { next: 0, again: new Map<string, number>() };
       if (at === undefined || seen.next > now) continue;
+      const indoors = covered(instance, at);
       const far = (p: Place) => Math.max(Math.abs(p.x - at.x), Math.abs(p.y - at.y));
       const [line] = standing
-        .filter((s) => s.pos.floor === at.floor && far(s.pos) <= config.idleRange && (seen.again.get(s.key) ?? 0) <= now)
+        .filter((s) => s.pos.floor === at.floor && far(s.pos) <= config.idleRange && (indoors || !covered(instance, s.pos)) && (seen.again.get(s.key) ?? 0) <= now)
         .sort((a, b) => far(a.pos) - far(b.pos));
       if (line === undefined) continue;
-      ctx.notify(IdleLine, { entity: line.e, text: line.say }, [entity]);
+      ctx.notify(IdleLine, { entity: line.e, text: line.say, floor: indoors ? at.floor : Math.max(at.floor, ...instance.map.meta.floors) }, [entity]);
       seen.next = now + ctx.world.ticksFor(config.idleGapMs);
       seen.again.set(line.key, now + ctx.world.ticksFor(config.idleRepeatMs));
       idleSeen.set(entity, seen);

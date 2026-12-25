@@ -38,10 +38,13 @@ export const MarkProps = z.strictObject({ place: z.string() });
 /** Placed `calder_door`: a door mark that moves an arriving townsperson to its pair (R14). */
 export const DoorProps = z.strictObject({ pair: z.string().describe('The id of the paired calder_door entity.') });
 
-/** A townsperson says its stop's idle line, sent to one player at a time: shown over the head, not in chat. */
+/**
+ * A townsperson says its stop's idle line, sent to one player at a time: shown over the head, not in chat.
+ * `floor` is the floor to draw it on: the top one outdoors, so that no roof behind the speaker covers it.
+ */
 export const IdleLine = defineEvent({
   name: 'schedule:idle',
-  schema: z.strictObject({ entity: z.number(), text: z.string() }),
+  schema: z.strictObject({ entity: z.number(), text: z.string(), floor: z.number().int() }),
   broadcast: false,
 });
 

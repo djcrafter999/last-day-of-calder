@@ -207,6 +207,7 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
 - [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
+- Reported to flagstone-engine, no public issue yet: a lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
 
 ## Engine gaps
 

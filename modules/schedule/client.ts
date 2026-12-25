@@ -5,10 +5,10 @@ import { IdleLine, scheduleModule } from './shared.ts';
 const IDLE_MS = 5000;
 
 export const schedule = defineClient(scheduleModule, (ctx) => {
-  ctx.on(IdleLine, ({ entity, text }) => {
+  ctx.on(IdleLine, ({ entity, text, floor }) => {
     const at = ctx.entity(entity)?.position;
     // A tile up, so the line starts above the name tag.
-    if (at !== undefined) ctx.floatText({ ...at, y: at.y - 1 }, text, '#f3ead6', IDLE_MS);
+    if (at !== undefined) ctx.floatText({ x: at.x, y: at.y - 1, floor }, text, '#f3ead6', IDLE_MS);
   });
   return {};
 });

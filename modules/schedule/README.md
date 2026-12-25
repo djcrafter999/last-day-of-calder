@@ -54,6 +54,7 @@ See `shared.ts` and docs/content.md.
 
 ## Events
 
-`schedule:idle` `{ entity, text }`: an idle line, sent to one player. The
-browser part floats it over the townsperson for 5 seconds; it is not a chat
-line.
+`schedule:idle` `{ entity, text, floor }`: an idle line, sent to one player.
+The browser part floats it over the townsperson for 5 seconds; it is not a
+chat line. `floor` is where it is drawn: the map's top floor outdoors, above
+the roofs. A player outside gets no lines from under a roof.

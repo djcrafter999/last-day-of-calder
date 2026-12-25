@@ -1,10 +1,11 @@
 {
   "width": 128,
   "height": 96,
-  "floors": [0, 1, 2],
+  "floors": [0, 1, 2, 3],
   "tilesets": [
     "last-day-of-calder:town",
-    "last-day-of-calder:calder"
+    "last-day-of-calder:calder",
+    "last-day-of-calder:buildings"
   ],
   "layers": [
     {
