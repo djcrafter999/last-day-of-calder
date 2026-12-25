@@ -840,6 +840,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   /** While sealed: the fade lifts, and after `newCycleAfterMs` the next Cycle starts (R34). */
   const sealedSecond = () => {
     if (afterFade > 0 && --afterFade === 0) ctx.notify(Fade, { to: 'clear' }, 'all');
+    syncJournals(); // the Keeper's title is earned here
     w.ended_at = (w.ended_at ?? 0) + 1;
     if (w.ended_at % 60 === 0) save('ended_at');
     if (config.newCycleAfterMs > 0 && w.ended_at * 1000 >= config.newCycleAfterMs) newCycle();
