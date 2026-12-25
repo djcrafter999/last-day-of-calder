@@ -16,6 +16,7 @@ import {
   BoardIntent,
   BoardSent,
   Fade,
+  MARK_LIGHT,
   HourStruck,
   JournalSent,
   MemoryGained,
@@ -713,7 +714,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       const e = instance.entities.create();
       instance.entities.set(e, Unsaved, {});
       instance.entities.set(e, Position, { x: at.x, y: at.y, floor: at.floor, facing: 'south' });
-      lighting.setLight(e, { radius: 2, color: '#9fd8ff', intensity: 0.8, flicker: 0.15 });
+      lighting.setLight(e, { radius: 2, color: MARK_LIGHT, intensity: 0.8, flicker: 0.15 });
       markLights.set(place, e);
     }
   };

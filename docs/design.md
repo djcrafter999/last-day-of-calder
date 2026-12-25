@@ -309,7 +309,8 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   overheard secret still ahead today.)
 - **R38.** The HUD shows the game time as a clock face with the hour,
   the loop number and the flood hour. At 19:00 the warning chime plays;
-  from 19:50 the screen edges darken.
+  from 19:50 the edges of the town darken; the clock, the chat and the
+  windows stay bright.
 - **R39.** The tower bell tolls the hour at 06:00. Elias jams it at
   07:00, so until S6 is mended every later hour gives only a dull
   clunk from the tower. With S6 mended the bell tolls every hour.
@@ -452,9 +453,9 @@ for part of the day, on tiles nobody can walk on either way.
 A moment mark with `ready` counts only a player who has picked the
 dialogue choice that runs `moment_ready` this loop (Osric's "Say it to
 the town", Pip's "Every rung", Hal's "The note's torn"). While a two-player moment's window is
-open, each of its marks glows (a pale blue light, radius 2), so players
-who split up can find their tile; the glow goes out when the window
-closes or the moment is done.
+open, each of its marks glows (a pale blue light, radius 2) inside a pale
+ring on the ground, which shows by day too, so players who split up can
+find their tile; both go when the window closes or the moment is done.
 
 S7 runs through dialogue alone: Tamsin starts it at breakfast, gives
 Wren's note after half past five to a waker who knows Wren leaves, Wren
@@ -558,7 +559,13 @@ more notes than fit), and the chat is paper tabs over a
 dark ink wash. The board stays chalk on slate. Sorrow headings carry
 their sign (`icons.ts`), memories show whether they were heard or
 witnessed, and the clock is a brass face with hour marks and the red
-flood mark. A test checks the text contrast (WCAG AA) of each panel.
+flood mark. A test checks the text contrast (WCAG AA) of each panel, and
+`tools/readability.ts` measures every text on the page as it is drawn, by
+day, at dusk, at night and in the flood: at least 12 px and 4.5 to 1.
+Nothing is told by colour alone: a mark, a word or a shape says it too.
+
+Nothing shakes or flashes. The morning's light comes up over 2.5 seconds
+after a reset, and the ending's white takes 3.
 
 The player guide is `docs/player-guide.md`. The client bundles it (a
 Vite `?raw` import) and draws it as plain elements, never as HTML: H

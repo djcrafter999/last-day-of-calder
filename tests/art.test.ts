@@ -46,8 +46,36 @@ test('ui: text on the paper, slate and chat panels passes a contrast check', asy
   expect(contrast(RED, PAPER_BG)).toBeGreaterThan(4.5); // the speaker's name
   expect(contrast(INK, '#ebdfc2')).toBeGreaterThan(7); // dialogue choices
   expect(contrast('#e8e6df', '#2c3438')).toBeGreaterThan(7); // the board's chalk on slate
-  // The chat's ink wash (rgba(38,30,22,0.72)) over the brightest ground (paper-white light): still dark enough for cream text.
-  const wash = (c: number, under: number) => Math.round(c * 0.72 + under * 0.28);
+  // The chat's ink wash (rgba(38,30,22,0.88)) over the brightest ground (paper-white light): still dark enough for each channel's colour (chat 1.3.0) and its errors.
+  const wash = (c: number, under: number) => Math.round(c * 0.88 + under * 0.12);
   const over = `#${[38, 30, 22].map((c) => wash(c, 255).toString(16).padStart(2, '0')).join('')}`;
-  expect(contrast('#f3ead6', over)).toBeGreaterThan(4.5);
+  for (const line of ['#f3ead6', '#f2f2f2', '#ffd78a', '#e39bff', '#8ad4ff', '#ff8a80']) expect(contrast(line, over), line).toBeGreaterThan(4.5);
+});
+
+test('ui: the login buttons pass the same check under their white letters', async () => {
+  const { LOGIN_BUTTON, LOGIN_DANGER } = await import('../modules/loop/theme.ts');
+  expect(contrast('#ffffff', LOGIN_BUTTON)).toBeGreaterThan(4.5);
+  expect(contrast('#ffffff', LOGIN_DANGER)).toBeGreaterThan(4.5);
+});
+
+test('ui: the quest log is ink on paper, whatever colours the engine gives its lines', async () => {
+  const { THEME_CSS, INK } = await import('../modules/loop/theme.ts');
+  expect(THEME_CSS).toContain(`[data-panel="quests:log"] .tw-window-body div { color: ${INK} !important; }`);
+});
+
+test('ui: the open chat tab is told by more than its colour', async () => {
+  const { THEME_CSS } = await import('../modules/loop/theme.ts');
+  expect(/\.tw-chat-tabs button\.active \{[^}]*underline/.test(THEME_CSS)).toBe(true);
+});
+
+test("a moment's mark has a ring with a light and a dark line, in reach of its tile", async () => {
+  const { markRing } = await import('../modules/loop/mark-ring.ts');
+  const ring = markRing(10, 20, 2);
+  const colours = [...new Set(ring.map((l) => `#${l.color.toString(16).padStart(6, '0')}`))];
+  expect(contrast(colours[0] ?? '', colours[1] ?? '')).toBeGreaterThan(7);
+  for (const l of ring) {
+    expect(l.floor).toBe(2);
+    expect(Math.abs(l.x1 - 10.5)).toBeLessThan(1);
+    expect(Math.abs(l.y1 - 20.75)).toBeLessThan(1);
+  }
 });
