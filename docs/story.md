@@ -551,12 +551,12 @@ matter.
 | Rhyme | Where and when | Text (hint) |
 |-------|----------------|-------------|
 | `rhyme_mill` | Low Lane 06:00-08:00 | "The miller reads at seven what the guild has writ; the hand that wrote it practised it." |
-| `rhyme_letter` | Old Bridge 09:00-10:00 | "A letter off a bridge at noon, a watcher at the Pike; pull the watcher from his glass, and Ned will do what's right." |
+| `rhyme_letter` | Old Bridge 09:00-10:00 | "A letter on the bridge at noon, a warden at the glass; call the watcher to his cellar, and the post will pass." |
 | `rhyme_lamp` | Pike 11:30-12:00 | "A lamp for a man who's gone downriver; the river kept his letter, and a cat keeps the keeper." |
-| `rhyme_twins` | Ferry landing 13:00-14:00 | "Two at four, one at the bridge, one at the chapel door; reach them both at once, they'll quarrel nevermore." |
-| `rhyme_weir` | Low Lane 15:00-16:00 | "The stone weeps at eight, the warden drinks at five; at six the spillway breaks, keep the truth alive." |
-| `rhyme_bell` | Square well 17:00-18:00 | "The bell forgot its tongue, the boy forgot his feet; a gear in the clapper, a boat at the millrace grate." |
-| `rhyme_clock` | Rookery path 19:00-20:00 | "The clockmaker's girl takes the evening boat; no bell, no boat, he thinks. Bring her home with a note." |
+| `rhyme_twins` | Ferry landing 13:00-14:00 | "A ring was pawned and never sold, a sister kept it dark; at four the bridge, at four the steps: two hearts, and two marks." |
+| `rhyme_weir` | Low Lane 15:00-16:00 | "I hold the whole river and I am made of stone; I weep at eight, I break at six, and the warden spent my own." |
+| `rhyme_bell` | Square well 17:00-18:00 | "A gear in the bell's mouth, a boy who will not climb; find his boat, free the tongue, and he'll ring it on time." |
+| `rhyme_clock` | Rookery path 19:00-20:00 | "The clockmaker's girl is packed for the boat; the baker holds her goodbye in a folded note." |
 
 ## Endings and endgame
 

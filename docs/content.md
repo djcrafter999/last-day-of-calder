@@ -44,7 +44,7 @@ placed by time; crowd NPCs use ordinary npc spawners.
 | `bess` | Bess Hollis | townsfolk | Routine `r_bess` | none | none | Hollis yard, chapel, steps | M3 |
 | `pip` | Pip Asher | townsfolk | Routine `r_pip` | none | none | Chapel yard, millrace, square, tower | M3 |
 | `lettice` | Lettice Moor | townsfolk | Routine `r_lettice` | none | none | Chapel, post office, tower base | M3 |
-| `drowned_clockmaker` | The Drowned Clockmaker | townsfolk | Spawned by `loop` on the belfry at the flood hour, despawned at the reset; not talkable; a placed light (cold blue) moves with it | none | none | Belfry, flood only | M1 |
+| `drowned_clockmaker` | The Drowned Clockmaker | townsfolk | Spawned by `loop` on the belfry at the flood hour, despawned at the reset; not talkable; says "Again. Once more. Again." as he appears; a placed light (cold blue) moves with it | none | none | Belfry, flood only | M1 |
 | `crowd_market` | Market folk | townsfolk | Spawner in the square, 3, wander 4, respawn 30 s; greeting lines by hour; gather at the well when `osric_confessed`; one in each of three colours (`crowd_colours`) | none | none | Square | M2 |
 | `crowd_lowtown` | Low Town neighbour | townsfolk | Spawner on Low Lane, 3, wander 4; one in each of three colours (`crowd_colours`) | none | none | Low Lane | M2 |
 | `elias_mere` | Elias, the morning after | townsfolk | Stands at the hill bench | none | none | `calder_mere` | M4 |
@@ -192,7 +192,7 @@ memory below; action `warn`). Helper choices use action `ask_helper`.
 | `d_board` | object `wakers_board` | Opens the board panel; per pinned secret a "Take it to heart" choice (condition `pinned`, action sets heard) | none | M1 |
 | `d_gear_bench` | object `gear_bench` | "Take the gear key" while Elias is out (condition `hour`), sets `today.has_gear_key` | none | M3 |
 | `d_belfry_bell` | object `belfry_bell` | "Look at the bell" (witness `bell_jammed`); "Work the gear loose" (needs `today.has_gear_key`, sets `clapper_freed`) | none | M3 |
-| `d_crowd` | `crowd_market`, `crowd_lowtown` | Hour-keyed small talk; echoes of the loop; reactions after S2, S5 | none | M2 |
+| `d_crowd` | `crowd_market`, `crowd_lowtown` | Hour-keyed small talk; echoes of the loop; reactions after S2 (13:45-17:00 once S5 is mended too) and S5 (from 17:00) | none | M2 |
 | `d_stones` (7) | each `stone_*` | The farewell of that sorrow's people, with lines that change on `deed.*` | none | M4 |
 | `d_elias_mere`, `d_wren_mere` | `elias_mere`, `wren_mere` | Epilogue; Wren starts `second_morning` for late arrivals; Elias's last line | starts `second_morning` | M4 |
 | `ending_lines` | opened by script | Not a conversation: the list of last lines each townsperson says over their head in the ending scene (one per townsperson, 15 lines) | none | M4 |
@@ -206,7 +206,8 @@ None. The shops module is off.
 ### Secrets (`calder_secret`, game-local, `loop` module)
 
 37 secrets. Kind: **over** (overheard: stand in the listen area for 10
-real seconds in the window, R17) or **spoken** (a dialogue choice in the
+real seconds in the window, R17; its `said` lines are what the listener
+hears) or **spoken** (a dialogue choice in the
 window). The memory flag is `memory.<id>`. Board text is what the board
 and journal say.
 

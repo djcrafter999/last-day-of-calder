@@ -5,5 +5,11 @@
   "from": "06:00",
   "to": "08:00",
   "board": "Sedge's rhyme of the mill: \"The miller reads at seven what the guild has writ; the hand that wrote it practised it.\"",
-  "remember": "Sedge's rhyme of the mill."
+  "remember": "Sedge's rhyme of the mill.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:sedge",
+      "text": "The miller reads at seven what the guild has writ; the hand that wrote it practised it."
+    }
+  ]
 }

@@ -15,7 +15,7 @@
   ],
   "nodes": {
     "stone": {
-      "text": "Hal Brennan, miller. He kept the sluices open to the last turn of the wheel.",
+      "text": "Hal Corrin, miller. He kept the sluices open to the last turn of the wheel.",
       "do": [
         {
           "run": "progress",
@@ -26,7 +26,7 @@
       ]
     },
     "thanks": {
-      "text": "Hal Brennan, miller. He kept the sluices open to the last turn of the wheel. And beneath, fresh-cut: \"{player} tore up the lie. The wheel turned for us.\"",
+      "text": "Hal Corrin, miller. He kept the sluices open to the last turn of the wheel. And beneath, fresh-cut: \"{player} tore up the lie. The wheel turned for us.\"",
       "do": [
         {
           "run": "progress",

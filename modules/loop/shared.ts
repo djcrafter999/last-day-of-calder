@@ -50,6 +50,9 @@ export type LoopConfig = z.output<typeof LoopConfigSchema>;
 /** A time window, `from` inclusive, `to` exclusive. */
 const Window = { from: Clock, to: Clock };
 
+/** What an overheard scene's people say, in order, to the player who listens. */
+const Said = z.array(z.strictObject({ npc: z.string().describe('The NPC content ID.'), text: z.string().min(1) }));
+
 /** `calder_secret`: something that happens at a place and an hour (content.md, Secrets). */
 export const SecretSchema = z.strictObject({
   sorrow: z.string().describe('The sorrow it belongs to (s1-s7), or first, side, rhymes.'),
@@ -57,11 +60,12 @@ export const SecretSchema = z.strictObject({
   place: z.string().optional().describe('The place mark or speaker, for the board.'),
   ...Window,
   variants: z
-    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window }))
+    .record(z.enum(['A', 'B']), z.strictObject({ place: z.string().optional(), ...Window, said: Said.optional() }))
     .optional()
-    .describe('Per-variant place and window (R33); the Cycle seed picks one.'),
+    .describe('Per-variant place, window and, where it differs, lines (R33); the Cycle seed picks one.'),
   board: z.string().describe('What the board and journal say about it.'),
   remember: z.string().describe('The system line on a new memory: "You will remember this: ...".'),
+  said: Said.optional().describe('Overheard only: the lines the witness hears, just before the memory.'),
   sets: z.string().optional().describe('A flag the witness also gets (e.g. today.saw_breach).'),
 });
 export type Secret = z.output<typeof SecretSchema>;
