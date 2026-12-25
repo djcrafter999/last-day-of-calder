@@ -32,18 +32,39 @@ scenario('R11: two townsfolk who meet head-on in the inn door both get through',
   expect(at(world, 'pip', 'inn_hall')).toBe(true);
 });
 
-scenario('R11: a townsperson waits for a player standing in the inn door, and walks on within 6 seconds of the way clearing', async (t) => {
+scenario('R41: a player standing in the inn door holds up neither a townsperson nor another player', async (t) => {
   const world = await t.startGame(game);
-  const bot = await world.bot('dora');
+  const [bot, other] = await world.bots('dora', 'emil');
   await world.advance({ seconds: 2 });
   send(world, 'tamsin', 'inn_hall', 'inn_door');
   world.command('loop:skip 07:04');
-  await put(world, bot, DOOR.x, DOOR.y);
-  await bot.moveTo(DOOR.x, DOOR.y);
-  expect({ x: bot.self().x, y: bot.self().y }).toEqual(DOOR);
-  await world.advance({ seconds: 20 });
-  expect(whereIs(world, 'tamsin')!.x).toBeLessThan(DOOR.x);
-  await put(world, bot, 62, 76);
-  await world.advance({ seconds: 6 });
+  await put(world, bot!, DOOR.x, DOOR.y);
+  await bot!.moveTo(DOOR.x, DOOR.y);
+  await put(world, other!, DOOR.x - 3, DOOR.y);
+  expect(await other!.moveTo(DOOR.x + 2, DOOR.y + 1)).toEqual({ ok: true });
+  await world.advance({ seconds: 14 });
   expect(at(world, 'tamsin', 'inn_door')).toBe(true);
+  expect({ x: bot!.self().x, y: bot!.self().y }).toEqual(DOOR);
+});
+
+scenario('R41: players share a tile and walk off it, also after a new login and on the mere; a townsperson still blocks a player', async (t) => {
+  const world = await t.startGame(game);
+  const dora = await world.bot('dora');
+  dora.close();
+  await world.advance({ seconds: 2 });
+  const [back, other] = await world.bots('dora', 'emil');
+  await world.advance({ seconds: 1 });
+  for (const [map, x, y] of [['calder_mere', 32, 34], ['calder', 64, 82]] as const) {
+    for (const b of [back!, other!]) world.command(`teleport ${b.name} ${x} ${y} 0 ${NS}${map}`);
+    await world.advance({ seconds: 1 });
+    for (const b of [back!, other!]) {
+      await b.moveTo(x, y);
+      expect({ map: b.mapId(), x: b.self().x, y: b.self().y }).toEqual({ map: `${NS}${map}`, x, y });
+    }
+    expect(await other!.moveTo(x + 1, y)).toEqual({ ok: true });
+  }
+  await put(world, other!, 48, 82);
+  const tamsin = whereIs(world, 'tamsin')!;
+  expect(await other!.moveTo(tamsin.x, tamsin.y + 1)).toEqual({ ok: true });
+  expect(await other!.intent('core:step', { dir: 'north' })).toEqual({ ok: false, code: 'occupied' });
 });

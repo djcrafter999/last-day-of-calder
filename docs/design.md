@@ -48,7 +48,8 @@ corners of town.
   find on the Wakers' Board, post plans with `/plan`, and split up to be
   in two places at once.
 - **First 10 minutes:** a new character wakes in a bed at the Drowsy
-  Heron at whatever hour the loop is at (R7). Tamsin the innkeeper looks
+  Heron at whatever hour the loop is at, and a line in the chat sends them
+  to Tamsin (R7). Tamsin the innkeeper looks
   at them strangely ("Have we met? You have the look of someone who's
   already had breakfast."), starts `first_bell` and shows the Wakers'
   Board, where earlier players' discoveries are already pinned. The HUD
@@ -121,7 +122,10 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   6. Sets the lighting time to 06:00.
   7. Adds 1 to the world's loop number.
   8. Plays the wake sound to everyone and sends one system chat line:
-     "Morning. The same morning. Loop <n>."
+     "Morning. The same morning. Loop <n>." In the first loop of a new
+     Cycle the line is "Morning. Cycle <c> has begun. The town has
+     forgotten its mended sorrows, and you your memories. Some secrets may
+     not be where you left them."
 - **R5. What survives the reset:** flags starting `memory.`, `deed.`,
   `title.`, `cycle.`, `loop.` and `seen.`; non-loop quests
   (`first_bell`, `side_sedges_rhymes`, `second_morning`); and the
@@ -132,8 +136,11 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   `loop.last` differs from the world's loop number.
 - **R7. Joining mid-loop.** A character that logs out and back in during
   the same loop keeps its today state and its position. A new character
-  appears at the Drowsy Heron's bed marks at the current hour. Nothing
-  about the world waits for a player.
+  appears at the Drowsy Heron's bed marks at the current hour and reads one
+  chat line: "You wake in a bed at the Drowsy Heron. Tamsin, the
+  innkeeper, may know what day it is." One who joins after an ending reads
+  it at their first morning in town. Nothing about the world waits for a
+  player.
 - **R8.** Every sorrow quest, the finale and the four short side quests
   are **loop quests**: repeatable, and abandoned by the reset. The list
   is kept as content (a `loop_quest` tag on the quest's entry in the
@@ -279,7 +286,9 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   board and the seal, sets the loop number to 1, rolls a new seed and
   runs a reset. Each character, on its next login, clears its `memory.*`
   flags and its `side_sedges_rhymes` progress and gets `cycle.seen` set
-  to the new Cycle; `deed.*`, `title.*` and `cycle.endings` are kept.
+  to the new Cycle; `deed.*`, `title.*` and `cycle.endings` are kept. A
+  returning character who was offline as it began reads step 8's line,
+  without its "Morning", at that login.
 
 ### Players together
 
@@ -317,6 +326,9 @@ Each rule has a scenario test named `R<n>: <short rule>` (see
   whoever or whatever rings it; it hangs still for a clunk.
 - **R40.** Chat: local lines reach 12 tiles; the global channel is the
   town-wide channel; whispers are on.
+- **R41.** Players walk through one another and may share a tile, and
+  townsfolk walk through players, so a player standing still in a doorway
+  shuts nobody in or out. Townsfolk still block players and each other.
 
 ## Systems
 
@@ -380,9 +392,9 @@ each NPC should be from the clock, queues walks, handles door pairs,
 pauses during talks, applies today and Cycle overrides, and places
 everyone correctly after a reset or a restart. Routines are data, so
 writers can move a stop without code. Two townsfolk who meet head-on in a
-doorway make way for each other (the engine does this). A townsperson whose
-way is blocked, such as by a player standing in a doorway, tries again every
-second until the way is clear. In the Crooked Pike the regulars have a seat
+doorway make way for each other (the engine does this), and players are never
+in their way (R41). A townsperson whose way is blocked by another tries again
+every second until the way is clear. In the Crooked Pike the regulars have a seat
 each, so nobody at the bar is boxed in, and Rookery Hill's gate is three tiles
 wide, so whoever holds its mark leaves room to pass.
 
@@ -615,7 +627,8 @@ inventory module). Progression is:
   S4, S5 and S6 ("Two wakers at four: Bram and Bess"), and the player
   guide lists what one waker can mend alone.
 - **Griefing:** there is nothing to steal and no fighting. Players can
-  only set world flags, never clear them (R28). Chat has the engine's
+  only set world flags, never clear them (R28), and cannot stand in
+  anyone's way (R41). Chat has the engine's
   mute and flood limits.
 - **Logging out mid-loop:** today progress stays until the reset; a
   logout during a moment simply leaves that mark empty.
