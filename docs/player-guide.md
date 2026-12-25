@@ -80,7 +80,7 @@ comes. What happens next is for you to find out.
 | J | Journal (T turns the page) |
 | B | The Wakers' Board, near it |
 | H, or the Guide button | This guide |
-| Enter | Chat |
+| Enter, or the Chat button on a phone | Chat |
 | / | A command (`/help` lists them) |
 
 Chat: `/l` local, `/g` global, `/w name` whisper, `/r` reply.

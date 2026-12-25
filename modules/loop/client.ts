@@ -1,6 +1,7 @@
 import { defineClient } from '@flagstone-engine/client';
 import type {} from '@flagstone-engine/audio/client';
 import type { z } from '@flagstone-engine/schema';
+import { foldChat } from './chat-fold.ts';
 import { renderGuide } from './guide.ts';
 import { onPanelOpen } from './panels.ts';
 import { applyTheme, fitPhone, sign } from './theme.ts';
@@ -399,6 +400,8 @@ export const loop = defineClient(loopModule, (ctx) => {
       return undefined;
     },
   });
+
+  foldChat(ctx, `${PAPER}padding:4px 12px;font-size:14px;cursor:pointer;`);
 
   // The ending's white fade (R31).
   const white = el('div', 'position:fixed;inset:0;pointer-events:none;background:#fffdf6;opacity:0;transition:opacity 3s;z-index:20;');
