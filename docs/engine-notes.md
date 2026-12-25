@@ -216,6 +216,7 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 Known engine bug, confirmed by the engine project, with no stand-in here:
 
 - A double click on a dialogue answer or on "Continue" also answers the next question when that window has an answer under the pointer (dialogue 1.3.0). A player can lose Moll's wager for the loop this way: a double click on "I'll take that bet." also answers "The mill." The fix comes after 1.4.0 (#107).
+- Local chat floats only the first 40 characters of a line over the speaker (chat 1.3.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
 
 ## Engine gaps
 
