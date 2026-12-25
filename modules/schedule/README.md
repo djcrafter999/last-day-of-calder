@@ -20,13 +20,17 @@ when they are on (talk pauses and the leaving line).
 |-------|---------|---------|
 | `map` | `last-day-of-calder:calder` | The map the townsfolk live on. |
 | `pauseMs` | `30000` | Real ms a talk pauses a walk before the leaving line (R12). |
+| `idleRange` | `5` | Tiles from which a player sees an idle line, on the same floor; 0 turns them off. |
+| `idleGapMs` | `12000` | Real ms between two idle lines for one player. |
+| `idleRepeatMs` | `90000` | Real ms before a player sees the same line again. |
 
 ## Content types
 
 `calder_routine`, one per townsperson: `npc`, the `leaving` line and the
 `stops`. A stop has `at` (HH:MM), `place` (a mark, or null to leave town)
 and `when` (tags that must all hold). It can also have `say`, an idle line
-that docs/design.md plans; nothing shows it yet, and no routine sets it.
+of at most 44 characters, shown over the head of a townsperson who stands
+there. A today override's stops have none.
 See `shared.ts` and docs/content.md.
 
 ## Placed entity types
@@ -40,8 +44,16 @@ See `shared.ts` and docs/content.md.
 - `stopAt(npc, minutes)`: the stop a routine gives for a time, overrides
   included.
 - `setTagCheck(check)`: decides `when` tags; the `loop` module sets it.
+- `setQuiet(check)`: holds idle lines back; the `loop` module sets it for
+  the flood and the ending.
 - `override(npc, { stops })`: sends someone elsewhere today (R15). It is
   saved, and takes over from its first stop.
 - `resetAll()`: clears the overrides and puts everyone at their stop.
 - `placeAll()`: the same, keeping the overrides.
 - `walkTo(entity, place)`: walks any NPC on the town map to beside a mark.
+
+## Events
+
+`schedule:idle` `{ entity, text }`: an idle line, sent to one player. The
+browser part floats it over the townsperson for 5 seconds; it is not a chat
+line.

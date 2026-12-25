@@ -4,31 +4,38 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "chapel_yard"
+      "place": "chapel_yard",
+      "say": "I'm not late. The clock's early."
     },
     {
       "at": "07:50",
-      "place": "millrace"
+      "place": "millrace",
+      "say": "Look how fast it goes!"
     },
     {
       "at": "09:00",
-      "place": "square"
+      "place": "square",
+      "say": "I can see six hats from here."
     },
     {
       "at": "12:00",
-      "place": "tower_base"
+      "place": "tower_base",
+      "say": "I'm only here for the shade."
     },
     {
       "at": "15:00",
-      "place": "square"
+      "place": "square",
+      "say": "Race you to the well and back!"
     },
     {
       "at": "18:00",
-      "place": "tower_base"
+      "place": "tower_base",
+      "say": "It's ever so tall from down here."
     },
     {
       "at": "18:50",
       "place": "belfry",
+      "say": "I can see our roof from here!",
       "when": [
         "s6"
       ]
@@ -36,6 +43,7 @@
     {
       "at": "19:15",
       "place": "chapel",
+      "say": "Do I have to sing the high bit?",
       "when": [
         "!s6"
       ]
@@ -43,6 +51,7 @@
     {
       "at": "19:15",
       "place": "tower_base",
+      "say": "Did you see me? I was right up there!",
       "when": [
         "s6"
       ]

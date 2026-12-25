@@ -4,38 +4,46 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "That axle wants grease."
     },
     {
       "at": "08:00",
-      "place": "market_stalls"
+      "place": "market_stalls",
+      "say": "Rope, oats, and a new bucket."
     },
     {
       "at": "10:45",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "Just sitting. No law against sitting."
     },
     {
       "at": "13:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "Who stacked these upside down?"
     },
     {
       "at": "15:30",
       "place": "chapel_steps",
+      "say": "These steps are cold, even in the sun.",
       "when": [
         "!s4"
       ]
     },
     {
       "at": "17:00",
-      "place": "tully_house"
+      "place": "tully_house",
+      "say": "I'll dry, you put away."
     },
     {
       "at": "18:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "That'll do. That'll have to do."
     },
     {
       "at": "18:30",
       "place": "bridge_cart",
+      "say": "Budge up, Bram. Make some room.",
       "when": [
         "s4"
       ]

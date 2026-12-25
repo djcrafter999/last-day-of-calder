@@ -378,6 +378,15 @@ doorway make way for each other (the engine does this). A townsperson whose
 way is blocked, such as by a player standing in a doorway, tries again every
 second until the way is clear.
 
+A townsperson standing at a stop says its idle line, which floats over
+their head for 5 real seconds and stays out of the chat. A player sees the
+line of the nearest one within 5 tiles on their floor, at most one line
+every 12 real seconds and the same line again only after 90. There are none
+while the player is in a conversation, from a townsperson who is walking,
+talking or sent elsewhere for the day, or during the flood and the ending.
+Idle lines are small talk: they never tell a secret, and they hold whatever
+is mended.
+
 ### Memories, secrets and the board
 
 Secrets are `calder_secret` content: the memory flag, the sorrow, the

@@ -58,6 +58,7 @@ Each stop is a time and a place mark (see Places); the NPC leaves for a
 stop at its time. A stop with a variant tag is used only in Cycles whose
 seed picked that variant (R33). Cycle overrides apply once a sorrow is
 mended (R15, R24); today overrides come from sorrow stages and warnings.
+Every stop in town also has an idle line, `say` (design.md, Routines).
 
 | Routine | Stops | Cycle overrides | Milestone |
 |---------|-------|-----------------|-----------|

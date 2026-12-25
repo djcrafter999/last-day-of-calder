@@ -4,35 +4,43 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "workshop"
+      "place": "workshop",
+      "say": "The kettle's on."
     },
     {
       "at": "06:30",
-      "place": "inn_hall"
+      "place": "inn_hall",
+      "say": "Smells better in here than at home."
     },
     {
       "at": "08:00",
-      "place": "market_stalls"
+      "place": "market_stalls",
+      "say": "Look at the light in that one."
     },
     {
       "at": "10:45",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "Nobody ever looks for me here."
     },
     {
       "at": "13:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "Where do they all go, all these carts?"
     },
     {
       "at": "14:30",
-      "place": "inn_rooms"
+      "place": "inn_rooms",
+      "say": "Where did all this come from?"
     },
     {
       "at": "17:00",
-      "place": "inn_hall"
+      "place": "inn_hall",
+      "say": "One more slice. Then I'm done."
     },
     {
       "at": "18:00",
       "place": "ferry_landing",
+      "say": "It's quieter down here, by the water.",
       "when": [
         "!s7"
       ]
@@ -40,6 +48,7 @@
     {
       "at": "18:30",
       "place": "workshop",
+      "say": "Budge up, Father. My turn at the bench.",
       "when": [
         "s7"
       ]

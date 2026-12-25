@@ -4,31 +4,38 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "Backs straight. Even with nobody here."
     },
     {
       "at": "06:50",
-      "place": "chapel_yard"
+      "place": "chapel_yard",
+      "say": "Someone's been at my roses."
     },
     {
       "at": "07:30",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "La, la... no. Flat again."
     },
     {
       "at": "12:45",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "There should be a parcel. There should."
     },
     {
       "at": "13:15",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "Hymn nine. Everyone hates hymn nine."
     },
     {
       "at": "16:45",
-      "place": "tower_base"
+      "place": "tower_base",
+      "say": "Swifts are gone already. Autumn, then."
     },
     {
       "at": "18:00",
-      "place": "chapel"
+      "place": "chapel",
+      "say": "From the top. And this time, breathe."
     }
   ]
 }

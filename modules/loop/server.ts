@@ -807,6 +807,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
   });
 
+  // Nobody makes small talk in the flood or the ending.
+  schedule.setQuiet(() => w.sealed || endingAt !== null || phaseAt(minutes()) !== 'day');
+
   // The clock watcher: once a real second, on the town's shared instance (R1, R9).
   let lastHour = Math.floor(minutes() / 60);
   let lastPhase: Phase = phaseAt(minutes());

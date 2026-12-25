@@ -5,7 +5,7 @@ import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { type MapInstance, Movement, Position, findPath } from '@flagstone-engine/sim';
-import { type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
+import { IdleLine, type Place, type ScheduleApi, type Stop, type TodayOverride, scheduleModule } from './shared.ts';
 
 const minutesOf = (text: string) => {
   const [h = 0, m = 0] = text.split(':').map(Number);
@@ -105,6 +105,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
   const resetAll = () => {
     today.clear();
     saveToday();
+    idleSeen.clear();
     placeAll();
   };
   const placeAll = () => {
@@ -156,6 +157,33 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
     return false;
   };
 
+  /** Idle lines: what each player saw last, and when each line may come round again (ticks). */
+  let quiet: () => boolean = () => false;
+  const idleSeen = new Map<EntityId, { next: number; again: Map<string, number> }>();
+  ctx.onPlayerLeave((_instance, entity) => {
+    idleSeen.delete(entity);
+  });
+  /** Each player near someone standing at their stop sees that stop's line: the nearest first, one at a time. */
+  const idleLines = (instance: MapInstance, standing: readonly { e: EntityId; key: string; say: string; pos: Place }[], talking: Map<EntityId, EntityId[]>) => {
+    if (config.idleRange === 0 || quiet()) return;
+    const now = ctx.world.tick;
+    const busy = new Set([...talking.values()].flat());
+    for (const { entity } of ctx.players()) {
+      const at = busy.has(entity) || ctx.world.instanceOf(entity) !== instance ? undefined : instance.entities.get(entity, Position);
+      const seen = idleSeen.get(entity) ?? { next: 0, again: new Map<string, number>() };
+      if (at === undefined || seen.next > now) continue;
+      const far = (p: Place) => Math.max(Math.abs(p.x - at.x), Math.abs(p.y - at.y));
+      const [line] = standing
+        .filter((s) => s.pos.floor === at.floor && far(s.pos) <= config.idleRange && (seen.again.get(s.key) ?? 0) <= now)
+        .sort((a, b) => far(a.pos) - far(b.pos));
+      if (line === undefined) continue;
+      ctx.notify(IdleLine, { entity: line.e, text: line.say }, [entity]);
+      seen.next = now + ctx.world.ticksFor(config.idleGapMs);
+      seen.again.set(line.key, now + ctx.world.ticksFor(config.idleRepeatMs));
+      idleSeen.set(entity, seen);
+    }
+  };
+
   /** Walks townsfolk to their stops (R11), pausing while someone talks to them (R12). */
   let booted = false;
   ctx.system({
@@ -172,6 +200,7 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
       const marks = places();
       const m = minutes();
       const talking = talkers();
+      const standing: { e: EntityId; key: string; say: string; pos: Place }[] = [];
       for (const id of routines().keys()) {
         const stop = stopAt(id, m);
         const key = stop === undefined ? '' : `${stop.at} ${stop.place}`;
@@ -195,8 +224,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
           current.set(id, key);
           // Several townsfolk can share a place (the Pike's bar): stand beside whoever is on the mark.
           walk(instance, e, instance.isOccupied(to.x, to.y, to.floor, e) ? (instance.findFreeTile(to) ?? to) : to);
-        }
+        } else if (stop?.say !== undefined && pos !== undefined && near(pos, to) && idle(instance, e)) standing.push({ e, key: `${id} ${key}`, say: stop.say, pos });
       }
+      idleLines(instance, standing, talking);
     },
   });
 
@@ -211,6 +241,9 @@ export const schedule = defineServer(scheduleModule, (ctx): ScheduleApi => {
     stopAt,
     setTagCheck: (check) => {
       tagCheck = check;
+    },
+    setQuiet: (check) => {
+      quiet = check;
     },
     override: (id, o) => {
       // A later override takes over from its first stop; an earlier one's stops before that still hold.

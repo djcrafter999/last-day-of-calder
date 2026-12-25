@@ -4,31 +4,38 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "Stamps, string, scissors. Good."
     },
     {
       "at": "13:00",
-      "place": "square_well"
+      "place": "square_well",
+      "say": "Five minutes' air, and not one more."
     },
     {
       "at": "13:30",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "Who writes an address like that?"
     },
     {
       "at": "14:00",
-      "place": "square"
+      "place": "square",
+      "say": "Biscuit? Biscuit! Here, puss."
     },
     {
       "at": "14:45",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "Left pile, right pile. Don't muddle me."
     },
     {
       "at": "18:00",
-      "place": "inn_hall"
+      "place": "inn_hall",
+      "say": "Feet up at last. Don't tell the post."
     },
     {
       "at": "19:00",
-      "place": "post_office"
+      "place": "post_office",
+      "say": "Locked up. Did I lock up? I locked up."
     }
   ]
 }

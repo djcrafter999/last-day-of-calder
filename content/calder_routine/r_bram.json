@@ -4,19 +4,23 @@
   "stops": [
     {
       "at": "06:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "Hup. Mind your toes."
     },
     {
       "at": "12:00",
-      "place": "pike_bar"
+      "place": "pike_bar",
+      "say": "Thirsty work, carting."
     },
     {
       "at": "14:00",
-      "place": "hollis_yard"
+      "place": "hollis_yard",
+      "say": "Who tied this? I tied this."
     },
     {
       "at": "15:30",
       "place": "bridge_mid",
+      "say": "Seen one duck, seen them all.",
       "when": [
         "!s4"
       ]
@@ -24,6 +28,7 @@
     {
       "at": "15:30",
       "place": "hollis_yard",
+      "say": "Two pairs of hands. Twice as quick.",
       "when": [
         "s4"
       ]
@@ -31,6 +36,7 @@
     {
       "at": "17:00",
       "place": "pike_bar",
+      "say": "Not in the mood for talk.",
       "when": [
         "!s4"
       ]
@@ -38,6 +44,7 @@
     {
       "at": "18:30",
       "place": "bridge_cart",
+      "say": "Room for one more on the back.",
       "when": [
         "s4"
       ]
