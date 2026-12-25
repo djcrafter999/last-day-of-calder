@@ -230,6 +230,7 @@ Known engine bug, confirmed by the engine project, with no stand-in here:
 
 - A double click on a dialogue answer or on "Continue" also answers the next question when that window has an answer under the pointer (dialogue 1.3.0). A player can lose Moll's wager for the loop this way: a double click on "I'll take that bet." also answers "The mill." The fix comes after 1.4.0 (#107).
 - Local chat floats only the first 40 characters of a line over the speaker (chat 1.3.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
+- Not reported yet: the quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
 
 ## Engine gaps
 
@@ -309,3 +310,10 @@ Known engine bug, confirmed by the engine project, with no stand-in here:
 - **Engine issue draft:** only if the check fails: "dialogue: allow
   several players to talk to one NPC at once."
 
+### 8. No viewport tag on the page
+
+- **Needed for:** playing on a phone. Without the tag a phone lays the
+  page out 980 px wide and shrinks it, so 14 px text looks 5.6 px high.
+- **Stand-in in the game:** `fitPhone` in `modules/loop/theme.ts` adds the
+  tag as the client loads, with sizes for fingers on the login page.
+- **Game issue:** #127. Checked up to 1.4.0: no fix there.

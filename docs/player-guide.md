@@ -46,7 +46,8 @@ secrets and doing the right thing at the right time.
 
 ## The journal
 
-Press **J** for your journal and **T** to turn its page:
+Press **J**, or the **Journal** button under the clock, for your journal.
+**T** turns its page:
 
 - **Memories:** the secrets you know, with where and when they happen.
 - **Today:** what you have done this loop (lost at the reset).
@@ -75,11 +76,11 @@ comes. What happens next is for you to find out.
 | Key | Does |
 | --- | --- |
 | Arrows or WASD, or click | Walk |
-| E | Talk to the nearest person |
+| E, or click someone | Talk |
 | J | Journal (T turns the page) |
 | B | The Wakers' Board, near it |
-| H | This guide |
-| Enter | Chat |
+| H, or the Guide button | This guide |
+| Enter, or the Chat button on a phone | Chat |
 | / | A command (`/help` lists them) |
 
 Chat: `/l` local, `/g` global, `/w name` whisper, `/r` reply.
