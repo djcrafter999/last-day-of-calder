@@ -118,8 +118,8 @@ export class Waker {
   }
 
   open(): { text: string; choices: string[] } | undefined {
-    const o = this.bot.self().components['dialogue:open'] as { text: string; choices?: string[] } | undefined;
-    return o === undefined ? undefined : { text: o.text, choices: [...(o.choices ?? [])] };
+    const o = this.bot.self().components['dialogue:open'] as { text: string; choices?: string[] } | null | undefined;
+    return o == null ? undefined : { text: o.text, choices: [...(o.choices ?? [])] };
   }
   async close() {
     await this.bot.intent('dialogue:close', {});
