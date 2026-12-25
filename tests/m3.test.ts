@@ -308,3 +308,22 @@ for (const seed of [SEED_ALL_A, SEED_ALL_B])
     },
     120_000,
   );
+
+scenario('S5: the breach seen again in a later loop counts again for that day', async (t) => {
+  const world = await t.startGame(game);
+  const flags = world.server.modules.use('flags');
+  const bob = await world.bot('bob');
+  const watch = async () => {
+    await skip(world, '18:00');
+    await goTo(world, bob, 'spillway', 0, 1);
+    await world.advance({ seconds: 15 });
+  };
+  await watch();
+  expect(flags.get(id(bob), 'memory.breach_seen')).toBe(2);
+  expect(flags.get(id(bob), 'today.saw_breach')).toBe(1);
+  world.command('loop:reset');
+  await world.advance({ seconds: 3 });
+  expect(flags.get(id(bob), 'today.saw_breach')).toBe(0);
+  await watch();
+  expect(flags.get(id(bob), 'today.saw_breach')).toBe(1);
+});

@@ -354,7 +354,9 @@ actions every dialogue uses:
 | `rhymes_catchup` | action | On starting Sedge's Rhymes, counts the rhymes already witnessed. |
 
 A secret may name a flag it `sets` on its witness: seeing the breach at
-the spillway sets `today.saw_breach`, which Osric's confession needs. Witnessing a `rhymes`
+the spillway sets `today.saw_breach`, which Osric's confession needs. The
+flag is set each time the secret is witnessed, so a waker who saw the breach
+in an earlier loop can see it again today and use it. Witnessing a `rhymes`
 secret counts one `rhyme` objective of Sedge's Rhymes, which is an
 ordinary quest and survives the reset.
 

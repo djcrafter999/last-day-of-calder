@@ -306,6 +306,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const witness = (entity: EntityId, id: string) => {
     if (phaseAt(minutes()) === 'flood') return false;
     const changed = remember(entity, id, 2);
+    // What a secret sets holds for the day (the breach, for Osric at the well): seen again in a later loop, it counts again.
+    const sets = secret(id)?.sets;
+    if (sets !== undefined) flags.set(entity, sets, 1);
     if (w.board[short(id)] === undefined && secret(id) !== undefined) {
       w.board = { ...w.board, [short(id)]: { by: nameOf(entity), loop: w.loop } };
       save('board');
@@ -314,7 +317,6 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (changed) {
       quests.progress(entity, 'custom', 'first_memory');
       const s = secret(id);
-      if (s?.sets !== undefined) flags.set(entity, s.sets, 1);
       if (s?.sorrow === 'rhymes') quests.progress(entity, 'custom', 'rhyme');
       sendJournal(entity);
     }
