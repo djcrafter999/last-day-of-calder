@@ -5,5 +5,15 @@
   "from": "06:30",
   "to": "06:50",
   "board": "Elias gives Ned a letter for the county at dawn.",
-  "remember": "Elias gives Ned a letter for the county."
+  "remember": "Elias gives Ned a letter for the county.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:elias",
+      "text": "For the county, Ned. Into their hands, mind, and nobody else's."
+    },
+    {
+      "npc": "last-day-of-calder:ned",
+      "text": "Into their hands. Right you are, Mr Marrow."
+    }
+  ]
 }

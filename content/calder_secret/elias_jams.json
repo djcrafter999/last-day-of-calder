@@ -5,5 +5,11 @@
   "from": "07:00",
   "to": "07:20",
   "board": "Elias wedges something in the bell at seven.",
-  "remember": "Elias wedges something in the bell."
+  "remember": "Elias wedges something in the bell.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:elias",
+      "text": "No bell, no boat."
+    }
+  ]
 }

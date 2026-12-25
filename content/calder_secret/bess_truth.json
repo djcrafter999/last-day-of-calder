@@ -5,5 +5,15 @@
   "from": "11:00",
   "to": "11:30",
   "board": "Bess pawned the ring to pay Bram's debt.",
-  "remember": "Bess pawned the ring for Bram's debt."
+  "remember": "Bess pawned the ring for Bram's debt.",
+  "said": [
+    {
+      "npc": "last-day-of-calder:bess",
+      "text": "I pawned it to Moll for his debt. Don't tell him."
+    },
+    {
+      "npc": "last-day-of-calder:lettice",
+      "text": "I'll not say a word. But you ought to, Bess."
+    }
+  ]
 }

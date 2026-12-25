@@ -154,6 +154,14 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     }
     play('water_rise');
   };
+  /** The Drowned Clockmaker's line: said to whoever is up in the belfry (floor 2 is nothing else), and a voice from the tower for the rest. */
+  const windBack = (instance: MapInstance, speaker: EntityId) => {
+    const line = 'Again. Once more. Again.';
+    const beside = new Set(instance.index.inArea(2, 0, 0, instance.grid.width - 1, instance.grid.height - 1));
+    chat.say(instance, speaker, 'local', line);
+    const others = ctx.players().map((p) => p.entity).filter((e) => !beside.has(e));
+    if (others.length > 0) chat.system(`A voice from the tower: "${line}"`, others);
+  };
   const flood = (instance: MapInstance, m: number) => {
     const elapsed = m - floodStart();
     if (laid.size === 0) {
@@ -162,6 +170,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (belfry !== undefined && ctx.has('npc')) {
         clockmaker = ctx.use('npc').spawn(instance, `${NS}:drowned_clockmaker`, belfry);
         if (clockmaker !== null) lighting.setLight(clockmaker, { radius: 3, color: '#80c0ff', intensity: 1, flicker: 0.1 });
+        if (clockmaker !== null) windBack(instance, clockmaker);
       }
     }
     config.waveMinutes.forEach((at, i) => {
@@ -416,6 +425,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     witness(s.player, str(s, 'secret'));
   });
 
+  /** The lines of an overheard scene, for the player listening. */
+  const overhear = (entity: EntityId, id: string) => {
+    const s = secret(id);
+    for (const { npc, text } of s?.variants?.[variant(id)]?.said ?? s?.said ?? []) chat.system(`${ctx.use('npc').npc(npc)?.name ?? ''}: "${text}"`, [entity]);
+  };
+
   // Listen areas (R17): seconds inside an active area, per character; 10 witness.
   const listening = new Map<string, number>();
   const listen = (instance: MapInstance, m: number) => {
@@ -441,7 +456,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         seen.add(key);
         const n = (listening.get(key) ?? 0) + 1;
         listening.set(key, n);
-        if (n === config.listenSeconds) witness(e, id);
+        if (n !== config.listenSeconds) continue;
+        if (flags.get(e, `memory.${short(id)}`) < 2) overhear(e, id);
+        witness(e, id);
       }
     }
     for (const key of [...listening.keys()]) if (!seen.has(key)) listening.delete(key);
@@ -481,6 +498,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (!mend(sorrow.id)) return;
     play('mended_sting');
     chat.system(`${sorrow.name}: mended. The town feels it, though it could not say how.`, 'all');
+    if (w.mended.length === 1) chat.system('Old Sedge is singing, somewhere in town: "One wheel turned. Six to go."', 'all');
   });
 
   /** A per-character custom objective, from a dialogue choice (S3, side quests). */
