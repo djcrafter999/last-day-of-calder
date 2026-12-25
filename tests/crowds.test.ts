@@ -1,7 +1,7 @@
 import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import { fileURLToPath } from 'node:url';
 import type { EntityId } from '@flagstone-engine/schema';
-import { Position } from '@flagstone-engine/sim';
+import { Position, Sprite } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { NS } from './helpers.ts';
@@ -37,4 +37,22 @@ scenario('Crowds: three market folk and three Low Town neighbours wander, after 
   }
   await world.advance({ ticks: 1 });
   expect(alice.self().get(OpenDialogue)?.text).toContain('Apples, onions');
+});
+
+scenario('Crowds: the three of each kind wear three different colours, after boot and after a reset', async (t) => {
+  const world = await t.startGame(game);
+  const npc = world.server.modules.use('npc');
+  const town = () => world.instance(`${NS}calder`)!;
+  const colours = (id: string) =>
+    npc
+      .list(town())
+      .filter((e) => npc.npcOf(e) === `${NS}${id}`)
+      .map((e) => town().entities.get(e, Sprite)?.spriteId)
+      .sort();
+  const all = (id: string) => ['', '_b', '_c'].map((s) => `${NS}${id}${s}`);
+  await world.advance({ seconds: 3 });
+  for (const id of ['crowd_market', 'crowd_lowtown']) expect(colours(id)).toEqual(all(id));
+  world.command('loop:reset');
+  await world.advance({ seconds: 3 });
+  for (const id of ['crowd_market', 'crowd_lowtown']) expect(colours(id)).toEqual(all(id));
 });

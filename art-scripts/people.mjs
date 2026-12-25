@@ -39,6 +39,8 @@ const C = {
   maroon: ['#7c3434', '#5a2424'], leather: ['#946a44', '#6c4a2c'], cloak: ['#6e7c74', '#525e58'],
   cloak2: ['#7a6e62', '#5a5046'], slate: ['#64707c', '#4a545e'], rose: ['#b87888', '#905a68'],
   brass: ['#d8b45a', '#a8863a'], cream: ['#e8dcc0', '#c8b898'],
+  // muted, for the crowds: the strong colours belong to the townsfolk
+  sage: ['#8a9a80', '#68775f'], ochre: ['#b49660', '#8c7244'], rust: ['#9a6450', '#74483a'], moor: ['#66786a', '#4c5a50'],
 };
 const HAIR = {
   auburn: ['#b4502e', '#86381e'], grey: ['#c4c2bc', '#96948e'], dark: ['#4a3426', '#30221a'],
@@ -302,6 +304,11 @@ export const PEOPLE = {
   sedge: { skin: 'olive', hair: 'grey', style: 'long', top: 'tan', legs: 'brown', hat: 'brown', hatStyle: 'tricorne', apron: 'leather' },
   crowd_market: { skin: 'warm', hair: 'brown', style: 'bun', top: 'rose', skirt: 'cloak2', apron: 'cream' },
   crowd_lowtown: { skin: 'olive', hair: 'black', top: 'slate', legs: 'brown', hat: 'charcoal' },
+  // The crowds' other colours: the same clothes and shapes, so each kind still reads as one group (scripts/crowd.ts picks).
+  crowd_market_b: { skin: 'fair', hair: 'sandy', style: 'bun', top: 'sage', skirt: 'charcoal', apron: 'cream' },
+  crowd_market_c: { skin: 'brown', hair: 'black', style: 'bun', top: 'ochre', skirt: 'brown', apron: 'cream' },
+  crowd_lowtown_b: { skin: 'fair', hair: 'chestnut', top: 'rust', legs: 'charcoal', hat: 'brown' },
+  crowd_lowtown_c: { skin: 'brown', hair: 'dark', top: 'moor', legs: 'cloak2', hat: 'tan' },
 };
 // The Drowned Clockmaker: Elias, blue-white, translucent, dripping.
 const drowned = (cv) => {
