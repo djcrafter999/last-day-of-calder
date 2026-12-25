@@ -535,7 +535,10 @@ stones (talkable `calder_object`s with the `stone` sprite). Each stone's
 dialogue counts its Second Morning objective and adds a thank-you by name
 for a player with that sorrow's deed. Wren starts Second Morning for a
 player who has not got it; Elias, once the stones are heard, stops his
-watch and the quest gives `title.keeper`.
+watch and the quest gives `title.keeper`. A Keeper, then or at a later
+ending, is not sent round the stones again. The ending counts only for
+those on the finale in this Cycle, whatever they finished in an earlier
+one.
 
 ### Journal and HUD
 
@@ -608,7 +611,9 @@ inventory module). Progression is:
   shares intentions; shared progress (R22) means anyone on a sorrow
   benefits when anyone else completes a stage.
 - **Needing each other:** S4, S5 and S6 and the finale need people in
-  two or four places at once (R25, R30).
+  two or four places at once (R25, R30). The quest tracker says so for
+  S4, S5 and S6 ("Two wakers at four: Bram and Bess"), and the player
+  guide lists what one waker can mend alone.
 - **Griefing:** there is nothing to steal and no fighting. Players can
   only set world flags, never clear them (R28). Chat has the engine's
   mute and flood limits.
