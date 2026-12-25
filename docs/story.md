@@ -387,7 +387,7 @@ lines.
      moment `m_last_bell` (19:30-19:40), marks sluice wheel, belfry,
      Old Bridge, hill gate; belfry by a player; up to 2 helpers asked
      before 18:00 (R30).
-  3. "Stand firm at eight." Custom `stood_firm`: at the flood hour, the
+  3. "Stand firm when the water comes." Custom `stood_firm`: at the flood hour, the
      character is on Rookery Hill or at a finale mark.
 - **Rewards:** `deed.last_bell`, `title.last_bell`, the ending (R31).
 - **Flags set:** `deed.last_bell`, `title.last_bell`, `cycle.endings`
