@@ -182,6 +182,10 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
   Peak is the kernel's own high-water mark (`VmHWM`), not a one-minute
   sample. The run with the old settings held about 45 MB less than the
   308 MB of 18 December; what made that difference was not found.
+- **With the town art (#105, 2026-12-25).** The same tool, settings and
+  pinning, 31 real minutes, the game before the art (commit 070a6e3) and
+  after it side by side: 186-188 MB and 186-187 MB held in the last ten
+  minutes, 205 and 211 MB at peak. No slow-tick reports in either.
 - **Where the memory went.** Each login hashes the password with scrypt,
   which needs a 16 MB buffer, on one of four threads. glibc kept those
   freed buffers in its thread arenas: 82 MB of a 250 MB server. With the

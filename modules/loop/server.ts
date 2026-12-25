@@ -130,6 +130,25 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     if (ctx.has('audio')) ctx.use('audio').play(`${NS}:${sound}`, null);
   };
 
+  // The tower bell (R39): each toll is heard everywhere and swings the bell in the belfry. A clunk moves nothing.
+  const TOLL_SECONDS = 9; // as long as bell_toll.ogg
+  const bells = new Set<EntityId>();
+  let swinging = 0;
+  const swing = (instance: MapInstance, animation: 'bell' | 'bell_swing') => {
+    for (const e of bells) {
+      const sprite = instance.entities.exists(e) ? instance.entities.get(e, Sprite) : undefined;
+      if (sprite === undefined) bells.delete(e);
+      else if (sprite.animation !== animation) instance.entities.set(e, Sprite, { ...sprite, animation });
+    }
+  };
+  const toll = () => {
+    play('bell_toll');
+    const instance = town();
+    if (instance === undefined) return;
+    swinging = TOLL_SECONDS;
+    swing(instance, 'bell_swing');
+  };
+
   // A door sounds when anyone steps into it (a tile tagged `door`), heard from there.
   ctx.on(MovedEvent, (instance, { entity, x, y }) => {
     const floor = instance.entities.get(entity as EntityId, Position)?.floor;
@@ -421,6 +440,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     instance.entities.set(e, Name, { name: p.props.name });
     instance.entities.set(e, Blocker, { movement: true, sight: false });
     dialogue.attach(e, p.props.dialogue);
+    if (p.props.animation === 'bell') bells.add(e);
     return e;
   });
   dialogue.action('witness', (s) => {
@@ -593,7 +613,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (first !== undefined && ctx.has('chat')) chat.say(instance, first, 'local', 'The warden spent the weir money? And it weeps tonight?');
     });
     // S6: Pip rings the bell.
-    once('pip_rings', w.today.includes('pip_rang'), () => play('bell_toll'));
+    once('pip_rings', w.today.includes('pip_rang'), () => toll());
     // S4 mended: the Hollis cart waits at the bridge from half past six.
     const cartWanted = w.mended.includes('s4') && m >= minutesOf('18:30');
     if (!cartWanted) {
@@ -767,14 +787,14 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         lighting.setLight(e, { radius: 4, color: '#ffb060', intensity: 1, flicker: 0.15 });
         torches.push(e);
       }
-      play('bell_toll');
+      toll();
       play('music_ending');
       chat.system('The bell rings out over Calder. In the belfry, Elias rings, and rings.', 'all');
     }
     if (t === 3 || t === 6 || t === 9) {
       if (t === 3) play('flood_roar');
       layWave(instance, t / 3);
-      play('bell_toll');
+      toll();
     }
     const i = (t - linesFrom) / 3;
     if (t >= linesFrom && Number.isInteger(i) && i < lines.length) {
@@ -855,6 +875,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         return;
       }
       if (instance.mapId !== config.map) return;
+      if (swinging > 0 && --swinging === 0) swing(instance, 'bell');
       const m = minutes();
       if (endingAt !== null) {
         endingSecond(instance);
@@ -879,7 +900,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         ctx.notify(HourStruck, { hour }, 'all');
         // The hour bell (R39): a toll at six; then a clunk from the jammed bell until S6 is mended.
         const tower = schedule.place('belfry');
-        if (hour === minutesOf(config.dayStart) / 60 || w.mended.includes('s6')) play('bell_toll');
+        if (hour === minutesOf(config.dayStart) / 60 || w.mended.includes('s6')) toll();
         else if (tower !== undefined && ctx.has('audio')) ctx.use('audio').play(`${NS}:bell_clunk`, { ...tower, floor: 0, map: config.map });
         // The warning chime at seven (R38).
         if (hour === 19) play('warning_chime');

@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { Name, Sprite } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import type {} from '../modules/loop/shared.ts';
@@ -33,4 +34,29 @@ scenario('R38: the warning chime plays at seven in the evening', async (t) => {
   world.command('loop:skip 18:59');
   await world.advance({ seconds: 4 });
   expect(sounds(alice)).toContain('warning_chime');
+});
+
+scenario('R39: the Tide Bell swings while it tolls, then hangs still; a clunk does not move it', async (t) => {
+  const world = await t.startGame(game);
+  const alice = await world.bot('alice');
+  const bell = () => {
+    const { entities } = world.instance('last-day-of-calder:calder')!;
+    const tideBell = entities.with(Name, Sprite).find((e) => entities.get(e, Name)?.name === 'The Tide Bell')!;
+    return entities.get(tideBell, Sprite)?.animation;
+  };
+  world.command('loop:reset');
+  await world.advance({ seconds: 3 });
+  expect(sounds(alice)).toContain('bell_toll');
+  expect(bell()).toBe('bell_swing');
+  await world.advance({ seconds: 9 });
+  expect(bell()).toBe('bell');
+  world.command('loop:skip 06:59');
+  await world.advance({ seconds: 4 });
+  expect(sounds(alice)).toContain('bell_clunk');
+  expect(bell()).toBe('bell');
+  // Mended: the next hour tolls, and it swings again.
+  world.command('loop:mend s6');
+  world.command('loop:skip 07:59');
+  await world.advance({ seconds: 4 });
+  expect(bell()).toBe('bell_swing');
 });

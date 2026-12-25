@@ -49,6 +49,9 @@ the server.
 
 `calder_listen`, `calder_flood`, `calder_object`.
 
+A `calder_object` placed with the animation `bell` is the tower bell: each
+toll plays its `bell_swing` for nine seconds, the length of the sound.
+
 ## Dialogue hooks
 
 Conditions:
