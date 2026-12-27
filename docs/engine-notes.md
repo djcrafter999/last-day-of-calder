@@ -66,7 +66,7 @@ Other changes since the packet:
 - Saves write only the tiles and entities that changed. The database
   format is unchanged.
 - Packages are pinned to the exact version, with no `^` range.
-- **The seven open gaps were rechecked on 2026-12-25** against the
+- **The seven gaps open then were rechecked on 2026-12-25** against the
   installed 1.3.0 packages, the CHANGELOG and the engine's docs. 1.3.0
   closes none of them, so every stand-in stays:
 
@@ -79,6 +79,41 @@ Other changes since the packet:
   | #15 | `core:sprite` holds a sprite and an animation, no tint (only client effects have one) | #85 |
   | #16 | Windows and the chat have class names; the inside of the dialogue and quest panels has inline styles only | #86 |
   | #17 | The module guide (`05-modules.md`) names neither `setTile` nor `requestTransfer`; only the API listing does | #87 |
+
+### v1.4.0 (upgraded 2026-12-27)
+
+- **Double clicks** (#107): the second click of a double click no longer
+  answers the next question. Checked in the running game, by mouse and by
+  touch: on 1.3.0 a double click on "I'll take that bet." lost Moll's wager,
+  on 1.4.0 it stops at the riddle. `tests/engine.test.ts` covers the
+  server's part, a late answer refused with `not_shown`.
+- **Short commands** (#88): player commands take `aliases`, so players type
+  `/plan`, `/hour` and `/guide`. The long names work too.
+- **The module guide** (#87) has a chapter on `setTile`, `clearTile` and
+  `requestTransfer`, as `loop` uses them.
+- **Crowds:** a walker that waits behind others looks for another way after
+  10 seconds, or stops. `schedule` still sends anyone who stands idle away
+  from their mark on again, which it needs for other reasons (a talk that
+  ended, a changed stop).
+- **Memory:** new games now get `MALLOC_MMAP_THRESHOLD_=1048576`. This
+  game's `Dockerfile` and systemd unit have it since #65; it stays.
+- The database format is unchanged, and a save made on 1.3.0 loads with
+  nothing lost or changed.
+- Looked at, nothing to do here: containers, plots, `slots` and `replace`,
+  skill refusals, NPC levels and corpses, `respawn.resources`, typed guards
+  and `ctx.character`. Sounds at a point reach every copy of a map unless
+  they name one; `calder` has only one copy.
+- **Six of the engine's gaps are still open**, checked against the installed
+  1.4.0 packages. Each has a stand-in, or waits, as below:
+
+  | Engine issue | What 1.4.0 still does | Game issue |
+  | --- | --- | --- |
+  | #9 | `ChatApi.filter` adds a filter; nothing runs the filters on other text | #89 |
+  | #13 | `NpcApi` has no walk-to and no arrival event. The guide now names a way to send an entity walking (`queueIntent` with `core:moveTo`), but past `leash` an NPC still walks home | #81 |
+  | #14 | Dialogue text fills only `{player}` and `{speaker}` | #84 |
+  | #15 | No tint on an entity's sprite | #85 |
+  | #16 | The inside of the dialogue and quest panels has inline styles only | #86 |
+  | none yet | The quest tracker shows every active quest | #124 |
 
 ## Modules
 
@@ -216,20 +251,17 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
 
 One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
 
-- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short command names: players type `/loop:plan`, `/loop:hour`, `/loop:guide` (#88).
 - [#9](https://github.com/djcrafter999/flagstone-engine/issues/9) word filters for other text: `loop` copies the chat filter for plans (#89).
 - [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
-- [#17](https://github.com/djcrafter999/flagstone-engine/issues/17) the module guide doesn't cover `setTile` and `requestTransfer`: docs only (#87).
 - Not reported to flagstone-engine yet: the quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
 - Reported to flagstone-engine, no public issue yet: a lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
 
-Known engine bug, confirmed by the engine project, with no stand-in here:
+Known engine problems with no stand-in here, checked on 1.4.0:
 
-- A double click on a dialogue answer or on "Continue" also answers the next question when that window has an answer under the pointer (dialogue 1.3.0). A player can lose Moll's wager for the loop this way: a double click on "I'll take that bet." also answers "The mill." The fix comes after 1.4.0 (#107).
-- Local chat floats only the first 40 characters of a line over the speaker (chat 1.3.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
+- Local chat floats only the first 40 characters of a line over the speaker (chat 1.4.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
 - Not reported yet: the quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
 
 ## Engine gaps
@@ -249,6 +281,8 @@ Known engine bug, confirmed by the engine project, with no stand-in here:
 
 ### 2. No documented public API for tile overrides from a module
 
+**Closed.** The engine's module guide documents it since v1.4.0 (#87).
+
 - **Needed for:** the flood waves (R3) and clearing them (R4 step 4),
   M1.
 - **Workaround in the game:** the building module sets tiles on an
@@ -266,6 +300,8 @@ Known engine bug, confirmed by the engine project, with no stand-in here:
   that safe.
 
 ### 3. Moving a player from a module
+
+**Closed.** The engine's module guide documents it since v1.4.0 (#87).
 
 - **Needed for:** the reset (R4 step 2: to bed marks) and the ending
   (R31: to `calder_mere`), M1 and M4.
