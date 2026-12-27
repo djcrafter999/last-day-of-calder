@@ -115,14 +115,14 @@ scenario('moderation: blocked words are starred in chat and plans, flooding is r
 });
 
 // ---------- #68 ----------
-scenario('help: /help lists the player commands with a line each, and /loop:guide sums up the game', async (t) => {
+scenario('help: /help lists the player commands with a line each, and /guide sums up the game', async (t) => {
   const world = await t.startGame(game);
   const alice = await world.bot('alice');
   const help = await alice.command('/help');
   expect(help.ok).toBe(true);
   for (const c of ['loop:plan', 'loop:hour', 'loop:guide']) expect(help.output).toMatch(new RegExp(`^${c} .* - .+`, 'm'));
   expect(help.output).not.toContain('loop:skip'); // admin only
-  const guide = await alice.command('/loop:guide');
+  const guide = await alice.command('/guide');
   expect(guide.output).toContain('J journal');
-  expect(guide.output).toContain('/loop:plan');
+  expect(guide.output).toContain('/plan <text>');
 });
