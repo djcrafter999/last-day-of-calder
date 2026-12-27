@@ -113,7 +113,7 @@ Other changes since the packet:
   | #14 | Dialogue text fills only `{player}` and `{speaker}` | #84 |
   | #15 | No tint on an entity's sprite | #85 |
   | #16 | The inside of the dialogue and quest panels has inline styles only | #86 |
-  | none yet | The quest tracker shows every active quest | #124 |
+  | none yet, sent to the director | The quest tracker shows every active quest | #124 |
 
 ## Modules
 
@@ -249,6 +249,10 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
 
 ## Open engine issues
 
+Sent to the Flagstone Director on 2026-12-27, to be passed on to
+flagstone-engine, with no public issue yet: #108, #120, #124, #127, #128,
+#139, #140 and #141.
+
 One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
 
 - [#9](https://github.com/djcrafter999/flagstone-engine/issues/9) word filters for other text: `loop` copies the chat filter for plans (#89).
@@ -256,13 +260,13 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
-- Not reported to flagstone-engine yet: the quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
-- Reported to flagstone-engine, no public issue yet: a lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
+- The quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
+- A lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
 
 Known engine problems with no stand-in here, checked on 1.4.0:
 
 - Local chat floats only the first 40 characters of a line over the speaker (chat 1.4.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
-- Not reported yet: the quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
+- The quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
 
 ## Engine gaps
 
