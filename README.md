@@ -44,8 +44,19 @@ The game ships the engine's deploy files (see the engine's
   loop number, mended sorrows, the board) lives in the same database, so
   one backup holds everything. `tools/check-backup.sh` checks that a
   backup taken while the server runs restores it.
-- Restore: stop the game, copy a backup over `data/last-day-of-calder.db`,
-  start it again.
+- Restore a backup, in this order:
+  1. Stop the game, and make sure it stays stopped:
+     `sudo systemctl stop last-day-of-calder`.
+  2. Delete `data/last-day-of-calder.db-wal` and
+     `data/last-day-of-calder.db-shm` if they are there. After a crash they
+     still hold the newest changes, and the game would apply them over the
+     backup without a word.
+  3. Copy the backup from `data/backups/` over `data/last-day-of-calder.db`,
+     as the user the game runs as (`sudo -u flagstone cp ...`).
+  4. Start the game: `sudo systemctl start last-day-of-calder`.
+
+  With Docker, stop and start the `game` service instead. The files are in
+  the `game_data` volume, at `/game/data`.
 
 ## Docs for players
 
