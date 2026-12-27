@@ -113,7 +113,7 @@ Other changes since the packet:
   | #14 | Dialogue text fills only `{player}` and `{speaker}` | #84 |
   | #15 | No tint on an entity's sprite | #85 |
   | #16 | The inside of the dialogue and quest panels has inline styles only | #86 |
-  | none yet, sent to the director | The quest tracker shows every active quest | #124 |
+  | engine issue 292 | The quest tracker shows every active quest | #124 |
 
 ## Modules
 
@@ -249,9 +249,19 @@ about 250 ms per tile (twice the townsfolk's speed); the timings in
 
 ## Open engine issues
 
-Sent to the Flagstone Director on 2026-12-27, to be passed on to
-flagstone-engine, with no public issue yet: #108, #120, #124, #127, #128,
-#139, #140 and #141.
+Eight more reached flagstone-engine on 2026-12-27. Its issue numbers are
+plain words here, so that GitHub links nothing to them:
+
+| Game issue | Engine issue |
+| --- | --- |
+| #108 lamps light the roof above them | engine issue 290 |
+| #120 speech cut at 40 characters | engine issue 270 |
+| #124 a quest cannot be left out of the tracker | engine issue 292 |
+| #127 the page on phones | engine issue 234 for the viewport tag (fixed after 1.4.0, not released yet), 293 for the rest |
+| #128 windows that open only with a key | engine issue 279 |
+| #139 names go dark at night | engine issue 276 |
+| #140 names have one small size | engine issue 236 |
+| #141 no reduced motion | engine issue 287 |
 
 One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
 
@@ -356,4 +366,5 @@ Known engine problems with no stand-in here, checked on 1.4.0:
   page out 980 px wide and shrinks it, so 14 px text looks 5.6 px high.
 - **Stand-in in the game:** `fitPhone` in `modules/loop/theme.ts` adds the
   tag as the client loads, with sizes for fingers on the login page.
-- **Game issue:** #127. Checked up to 1.4.0: no fix there.
+- **Game issue:** #127. Checked up to 1.4.0: no fix there. The tag is
+  fixed after it (engine issue 234), not released yet.
