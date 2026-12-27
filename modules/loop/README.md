@@ -72,9 +72,11 @@ Actions: `hear`, `witness`, `open_board`, `news`, `set_today`,
 
 Players:
 
-- `/loop:plan <text>` posts a plan on the Wakers' Board (120 characters).
-- `/loop:hour` tells the time, the loop and the flood hour.
-- `/loop:guide` sums up how to play.
+- `/plan <text>` posts a plan on the Wakers' Board (120 characters).
+- `/hour` tells the time, the loop and the flood hour.
+- `/guide` sums up how to play.
+
+They are aliases: `/loop:plan`, `/loop:hour` and `/loop:guide` work too.
 
 Admins, for testing and support:
 

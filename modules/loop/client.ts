@@ -332,7 +332,7 @@ export const loop = defineClient(loopModule, (ctx) => {
       }
     }
     list.append(heading(`Plans for today · warned ${board.warned} of 15`, 'warned', '#e8e6df', '#e8d080'));
-    if (board.plans.length === 0) list.append(el('div', 'font-style:italic;', 'No plans yet. Post one with /loop:plan.'));
+    if (board.plans.length === 0) list.append(el('div', 'font-style:italic;', 'No plans yet. Post one with /plan.'));
     for (const p of board.plans) list.append(el('div', '', `${p.name}: ${p.text}`));
     boardBody.append(list);
   };

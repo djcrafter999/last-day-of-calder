@@ -15,7 +15,7 @@ players: you are the **wakers**.
 - At the flood the water rises in three waves. Then everyone wakes in bed
   at 06:00 and the town starts its day again, word for word.
 - The clock at the top of the screen shows the time, the loop number and
-  when the flood comes. `/loop:hour` says the same in chat.
+  when the flood comes. `/hour` says the same in chat.
 
 ## What you keep and what you lose
 
@@ -63,7 +63,7 @@ The slate board in the inn hall is shared by every waker. Press **B**
 near it.
 
 - The first waker to learn a secret pins it, so others can hear of it.
-- `/loop:plan <text>` posts your plan for this loop (120 characters). A
+- `/plan <text>` posts your plan for this loop (120 characters). A
   new plan replaces your old one; the reset clears them.
 - Plans are chat: a muted player cannot post one, and blocked words are
   starred.
