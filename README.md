@@ -44,8 +44,33 @@ The game ships the engine's deploy files (see the engine's
   loop number, mended sorrows, the board) lives in the same database, so
   one backup holds everything. `tools/check-backup.sh` checks that a
   backup taken while the server runs restores it.
-- Restore: stop the game, copy a backup over `data/last-day-of-calder.db`,
-  start it again.
+- Restore a backup in the order below. After a crash the newest changes are
+  still in `last-day-of-calder.db-wal`, and the game would apply them over
+  the backup without a word, so that file and `last-day-of-calder.db-shm`
+  must go first. Everything saved since the backup is lost.
+
+With systemd, from `/srv/last-day-of-calder` (`ls data/backups` lists the
+backups):
+
+```sh
+sudo systemctl stop last-day-of-calder
+sudo -u flagstone sh -c 'cp data/backups/last-day-of-calder-<time>.db data/restore.db && rm -f data/last-day-of-calder.db data/last-day-of-calder.db-wal data/last-day-of-calder.db-shm && mv data/restore.db data/last-day-of-calder.db'
+sudo systemctl start last-day-of-calder
+```
+
+With Docker, from the game folder. Only `game` stops; Caddy keeps running,
+because the game uses its network:
+
+```sh
+docker compose -f deploy/compose.yaml stop game
+docker compose -f deploy/compose.yaml run --rm --no-deps game ls data/backups
+docker compose -f deploy/compose.yaml run --rm --no-deps game sh -c 'cp data/backups/last-day-of-calder-<time>.db data/restore.db && rm -f data/last-day-of-calder.db data/last-day-of-calder.db-wal data/last-day-of-calder.db-shm && mv data/restore.db data/last-day-of-calder.db'
+docker compose -f deploy/compose.yaml start game
+```
+
+Don't put the backup in place with `docker compose cp`, or as root: the file
+then belongs to root, the game can't write to it, and every login fails.
+Afterwards, log in with an account older than the backup to check it.
 
 ## Docs for players
 

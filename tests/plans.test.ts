@@ -10,9 +10,9 @@ scenario('R35: two plans from one player leave the second; 121 characters are re
   const alice = await world.bot('alice');
   const bob = await world.bot('bob');
   await world.advance({ seconds: 1 });
-  expect((await alice.command('/loop:plan Sluice at five with Hal')).ok).toBe(true);
-  expect((await alice.command('/loop:plan Bridge at noon, then the ferry')).ok).toBe(true);
-  expect((await alice.command(`/loop:plan ${'x'.repeat(121)}`)).ok).toBe(false);
+  expect((await alice.command('/plan Sluice at five with Hal')).ok).toBe(true);
+  expect((await alice.command('/plan Bridge at noon, then the ferry')).ok).toBe(true);
+  expect((await alice.command(`/plan ${'x'.repeat(121)}`)).ok).toBe(false);
   await world.advance({ ticks: 2 });
   expect(bob.heard().some((l) => l.text === 'alice plans: Bridge at noon, then the ferry')).toBe(true);
   expect(await alice.moveTo(45, 81)).toEqual({ ok: true });
@@ -26,7 +26,7 @@ scenario('R35: two plans from one player leave the second; 121 characters are re
   expect(await alice.intent('loop:board', {})).toEqual({ ok: true });
   await world.advance({ ticks: 2 });
   expect(board().plans).toEqual([]);
-  const hour = await alice.command('/loop:hour');
+  const hour = await alice.command('/hour');
   expect(hour.output).toMatch(/^It is 06:\d\d, loop 2\. The flood comes at 20:00\.$/);
 });
 

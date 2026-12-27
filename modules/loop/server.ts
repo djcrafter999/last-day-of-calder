@@ -1119,12 +1119,13 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   const starBlocked = (text: string) => (blocked === null ? text : text.replace(blocked, (x) => '*'.repeat(x.length)));
   ctx.command({
     name: 'loop:plan',
+    aliases: ['plan'],
     role: 'player',
     usage: '<text...>',
     description: "Posts your plan for this loop on the Wakers' Board (120 characters).",
     run: (args, actor) => {
       const text = args.join(' ').trim();
-      if (text === '') return { ok: false, output: 'Usage: /loop:plan <what you mean to do this loop>' };
+      if (text === '') return { ok: false, output: 'Usage: /plan <what you mean to do this loop>' };
       if (text.length > 120) return { ok: false, output: `A plan is at most 120 characters (that one is ${text.length}).` };
       // Plans are chat (#67): a muted player cannot post one, and blocked words are starred as in chat.
       if (chat.muted(actor.name) > 0) return { ok: false, output: 'You are muted and cannot post a plan.' };
@@ -1137,6 +1138,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
   });
   ctx.command({
     name: 'loop:guide',
+    aliases: ['guide'],
     role: 'player',
     usage: '',
     description: 'How to play, in short (press H for the whole guide).',
@@ -1146,12 +1148,13 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
         'Every loop runs from 06:00 to the flood at 20:00; then everyone wakes at six again. You keep your memories; the town forgets.',
         'Overhear and ask about secrets, use them to mend the seven sorrows; a mended sorrow stays mended for the Cycle.',
         "Keys: E talk, J journal (T turns the page), B the Wakers' Board (near it), H the guide, Enter chat, / commands.",
-        'Commands: /loop:plan <text> posts your plan on the board; /loop:hour tells the time and the flood hour.',
+        'Commands: /plan <text> posts your plan on the board; /hour tells the time and the flood hour.',
       ].join('\n'),
     }),
   });
   ctx.command({
     name: 'loop:hour',
+    aliases: ['hour'],
     role: 'player',
     usage: '',
     description: 'Tells the time, the loop and when the flood comes.',
