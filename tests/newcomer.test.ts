@@ -68,7 +68,7 @@ scenario(
       await stage.nextLoop('piper');
       // Day 5: the finale with the four.
       await w.talk('elias', 'workshop', ['You asked for help', 'Continue']);
-      await w.go('square', 3); // out of the workshop: whoever stands inside its one door shuts it for everyone (#132)
+      await w.bot.moveTo(71, 67, 0); // just inside the workshop's only door, where a waker once shut everyone in (#132)
       await w.until('19:30');
       await w.go('rookery_hill', 6);
       await w.waitFor('Calder Mere', () => w.bot.mapId() === `${NS}calder_mere`, 400);

@@ -118,7 +118,9 @@ export default (b: MapBuilder): string => {
   for (let i = 0; i < 20; i++) {
     const x = 10 + (i % 10);
     const y = i < 10 ? 44 : 52;
-    mark(m, `bed_${i + 1}`, x === 10 && y === 44 ? 11 : x, y, 1);
+    // The stairs take the first bed's place: bed 1 is the foot of bed 2, so that nobody wakes on another's tile.
+    if (i === 0) mark(m, 'bed_1', 11, 45, 1);
+    else mark(m, `bed_${i + 1}`, x, y, 1);
   }
   m.place({ id: 'start', type: 'spawn_point', x: 16, y: 48 });
   // Crowds: market folk in the square, neighbours on Low Lane (three each).

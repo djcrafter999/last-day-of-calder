@@ -4,7 +4,7 @@
   {"id":"mark_inn_hall","type":"calder_mark","x":48,"y":80,"props":{"place":"inn_hall"}},
   {"id":"mark_inn_door","type":"calder_mark","x":54,"y":80,"props":{"place":"inn_door"}},
   {"id":"mark_inn_rooms","type":"calder_mark","x":46,"y":80,"floor":1,"props":{"place":"inn_rooms"}},
-  {"id":"mark_bed_1","type":"calder_mark","x":43,"y":76,"floor":1,"props":{"place":"bed_1"}},
+  {"id":"mark_bed_1","type":"calder_mark","x":43,"y":77,"floor":1,"props":{"place":"bed_1"}},
   {"id":"mark_bed_2","type":"calder_mark","x":43,"y":76,"floor":1,"props":{"place":"bed_2"}},
   {"id":"mark_bed_3","type":"calder_mark","x":44,"y":76,"floor":1,"props":{"place":"bed_3"}},
   {"id":"mark_bed_4","type":"calder_mark","x":45,"y":76,"floor":1,"props":{"place":"bed_4"}},

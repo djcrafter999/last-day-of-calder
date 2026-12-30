@@ -266,8 +266,12 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     flags.set(entity, 'loop.last', loopNumber);
     flags.set(entity, 'cycle.seen', w.cycle);
     if (woke) quests.progress(entity, 'custom', 'woke_again');
+    else chat.system('You wake in a bed at the Drowsy Heron. Tamsin, the innkeeper, may know what day it is.', [entity]); // R7
     sendJournal(entity);
   };
+
+  /** What a returning waker reads when a Cycle begins, or at their first login in it (R34). */
+  const newCycleLine = () => `Cycle ${w.cycle} has begun. The town has forgotten its mended sorrows, and you your memories. Some secrets may not be where you left them.`;
 
   /** The reset list (R4), in order. */
   const reset = () => {
@@ -298,7 +302,7 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     lastPhase = 'day';
     for (const fn of resetListeners) fn(w.loop);
     play('wake_chime');
-    chat.system(`Morning. The same morning. Loop ${w.loop}.`, 'all');
+    chat.system(w.loop === 1 ? `Morning. ${newCycleLine()}` : `Morning. The same morning. Loop ${w.loop}.`, 'all');
     broadcast();
     refreshBoard();
   };
@@ -891,6 +895,10 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
     quests.objectives(s.player, `${NS}:${config.epilogueQuest}`).some((o) => o.text === 'Sit with Elias and Wren' && !o.done),
   );
 
+  // Players walk through one another (R41), so nobody standing still in a doorway shuts anyone in. Set at every
+  // login: the engine makes each character a blocker as it enters. Townsfolk still block the way.
+  ctx.onPlayerEnter((instance, entity) => instance.entities.set(entity, Blocker, { movement: false, sight: false }));
+
   // Login (R6, R7): a character that missed a reset, or a new one, wakes in a bed at the current hour.
   ctx.onPlayerEnter((instance, entity) => {
     const name = ctx.players().find((p) => p.entity === entity)?.name ?? String(entity);
@@ -899,7 +907,9 @@ export const loop = defineServer(loopModule, (ctx): LoopApi => {
       if (instance.mapId === config.map) instance.requestTransfer(entity, mereArrival());
       return;
     }
-    if (flags.get(entity, 'loop.last') !== w.loop || flags.get(entity, 'cycle.seen') !== w.cycle) resetCharacter(instance, entity, name, w.loop);
+    const seen = flags.get(entity, 'cycle.seen');
+    if (flags.get(entity, 'loop.last') !== w.loop || seen !== w.cycle) resetCharacter(instance, entity, name, w.loop);
+    if (seen !== 0 && seen !== w.cycle) chat.system(newCycleLine(), [entity]);
   });
 
   // Nobody makes small talk in the flood or the ending.
