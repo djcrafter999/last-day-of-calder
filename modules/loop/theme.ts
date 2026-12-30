@@ -14,14 +14,6 @@ export const PAPER_BG = '#f3ead6';
 export const BRASS = '#a88a4a';
 export const RED = '#9a2a1c';
 
-/** White letters on the login page's buttons: the engine's own blue and red are 3.1 and 3.6 to 1 under them. */
-export const LOGIN_BUTTON = '#3d5cc8';
-export const LOGIN_DANGER = '#b23434';
-const LOGIN_CSS = `
-.tw-ui-panel button:not(.tw-ui-link) { background: ${LOGIN_BUTTON}; }
-.tw-ui-panel button.tw-ui-danger { background: ${LOGIN_DANGER}; }
-`;
-
 /** For fingers, on the login page too. Text fields under 16px make Safari zoom the page in when they are tapped. */
 const TOUCH_CSS = `
 @media (pointer: coarse) {
@@ -100,7 +92,7 @@ export const THEME_CSS = `
 /* The engine writes these colours for a dark window, on the elements themselves. On paper they were 1.2 to 1. */
 [data-panel="quests:log"] .tw-window-body div { color: ${INK} !important; }
 [data-panel="quests:log"] .tw-window-body button { background: #ebdfc2; color: ${INK}; border: 1px solid ${BRASS}; border-radius: 4px; padding: 3px 9px; font-size: 14px; cursor: pointer; }
-[data-panel="quests:log"] .tw-window-body { box-sizing: border-box; max-width: calc(100vw - 20px); max-height: calc(100dvh - 60px); overflow-y: auto; }
+[data-panel="quests:log"] .tw-window-body { box-sizing: border-box; max-width: calc(100vw - 20px); }
 
 /* Phones: the chat leaves room to see the town. */
 @media (max-width: 480px) {
@@ -118,29 +110,23 @@ export const THEME_CSS = `
   .tw-chat { width: min(300px, 40vw) !important; }
   [data-panel="dialogue:window"] .tw-window-body { max-height: calc(100dvh - 56px); }
 }
-/* Two open windows one over the other: under each other they would not fit. */
+/* Two open windows one over the other: under each other they would not fit. They may use the whole height, and scroll inside. */
 @media (max-width: 480px), (max-height: 900px) {
-  .tw-dock-center { display: grid; grid-template-columns: 100vw; max-width: none; justify-items: center; }
-  .tw-dock-center > * { grid-area: 1 / 1; }
+  .tw-dock-center { display: grid; grid-template-columns: 100vw; max-width: none; justify-items: center; grid-template-rows: minmax(0, 1fr); max-height: calc(100% - 8px); }
+  .tw-dock-center > * { grid-area: 1 / 1; max-height: 100%; box-sizing: border-box; }
 }
 ${TOUCH_CSS}
 ${FOLD_CSS}
 ${EPILOGUE_CSS}`;
 
 /**
- * Fits the page to a phone, from the login page on.
- * ENGINE-GAP: #127. The engine's page has no viewport tag, so a phone lays it out
- * 980px wide and shrinks it. Remove when the page has one (docs/engine-notes.md, gap 8).
+ * Fits the login page to a phone, before the theme is there.
+ * ENGINE-GAP: #127. The login panel has no largest width and its text fields and
+ * buttons are small for a finger. Remove when the engine's are not (docs/engine-notes.md, gap 8).
  */
-export const fitPhone = () => {
-  if (document.querySelector('meta[name=viewport]') === null) {
-    const meta = document.createElement('meta');
-    meta.name = 'viewport';
-    meta.content = 'width=device-width, initial-scale=1';
-    document.head.append(meta);
-  }
+export const fitLogin = () => {
   const style = document.createElement('style');
-  style.textContent = `${TOUCH_CSS}${LOGIN_CSS}.tw-ui-panel { box-sizing: border-box; max-width: calc(100vw - 16px); max-height: 100dvh; overflow-y: auto; }
+  style.textContent = `${TOUCH_CSS}.tw-ui-panel { box-sizing: border-box; max-width: calc(100vw - 16px); max-height: 100dvh; overflow-y: auto; }
 .tw-ui-row input { min-width: 0; }`;
   document.head.append(style);
 };

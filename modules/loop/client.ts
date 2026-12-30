@@ -6,7 +6,7 @@ import { foldChat } from './chat-fold.ts';
 import { renderGuide } from './guide.ts';
 import { markRing } from './mark-ring.ts';
 import { onPanelOpen } from './panels.ts';
-import { applyTheme, fitPhone, sign } from './theme.ts';
+import { applyTheme, fitLogin, sign } from './theme.ts';
 import { AMBIENT, BoardIntent, BoardSent, Fade, JournalSent, type LoopState, MARK_LIGHT, type MemoryLine, StateChanged, TakeIntent, loopModule, minutesOf, musicFor, nearestAmbient } from './shared.ts';
 
 type Journal = z.output<(typeof JournalSent)['schema']>;
@@ -63,8 +63,7 @@ const where = (m: MemoryLine) => `${m.place.replace(/_/g, ' ')}, ${m.from}-${m.t
 
 // On the login page (before any module starts): a "How to play" link that opens the guide.
 if (typeof document !== 'undefined' && document.getElementById('calder-guide-link') === null) {
-  document.title = 'The Last Day of Calder'; // the login screen's heading and the tab
-  fitPhone();
+  fitLogin();
   const overlay = el('div', 'position:fixed;inset:0;background:rgba(20,18,14,0.6);display:none;z-index:30;align-items:center;justify-content:center;');
   const card = el('div', `${PAPER}padding:14px 18px;width:min(560px,90vw);box-sizing:border-box;max-height:calc(100dvh - 24px);overflow-y:auto;font-size:14px;line-height:1.4;position:relative;`);
   const close = el('button', 'position:sticky;float:right;top:0;padding:8px 14px;font-family:Georgia,serif;cursor:pointer;', 'Close');
@@ -395,7 +394,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     key: 'KeyH',
     position: 'center',
     mount: (root) => {
-      const body = el('div', `${PAPER}box-sizing:border-box;padding:14px 18px;width:min(560px,calc(100vw - 36px));max-height:calc(100dvh - 72px);overflow-y:auto;font-size:14px;line-height:1.4;`);
+      const body = el('div', `${PAPER}box-sizing:border-box;padding:14px 18px;width:min(560px,calc(100vw - 36px));font-size:14px;line-height:1.4;`);
       body.append(renderGuide());
       root.append(body);
       return () => undefined;
@@ -416,11 +415,11 @@ export const loop = defineClient(loopModule, (ctx) => {
       ] as const) {
         const b = el('button', `${PAPER}padding:4px 10px;min-height:32px;font-size:14px;cursor:pointer;`, label);
         b.dataset.opens = id;
-        b.addEventListener('click', () => {
+        b.addEventListener('click', (e) => {
           // One at a time: two windows do not fit on a phone.
           for (const other of [journalPanel, guidePanel]) if (other !== panel) other.close();
           panel.toggle();
-          b.blur(); // so Enter opens the chat, not this window again
+          if (e.detail > 0) b.blur(); // clicked: no focus ring on it while the player walks on with the keys
         });
         row.append(b);
       }
