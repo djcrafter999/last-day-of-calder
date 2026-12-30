@@ -23,9 +23,8 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 - When a rule, map or system changes, update `docs/design.md` in the same
   commit. Ideas and bugs for later become issues, not notes.
 - Commits are small, one change each, with an imperative subject
-  (`maps: add the mill`). CI (`.github/workflows/ci.yml`) runs the
-  public check, validate, test and build on every pull request, and
-  `privacy.yml` the shared privacy check.
+  (`maps: add the mill`). CI (`.github/workflows/ci.yml`) runs both
+  privacy checks, validate, test and build on every pull request.
 - Commit `package-lock.json`: CI installs from it with `npm ci`.
 
 ## Rules

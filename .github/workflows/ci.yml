@@ -22,6 +22,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Privacy check # here too, as main requires only this job
+        if: github.event_name == 'pull_request'
+        run: node .github/privacy-check.mjs
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
       - name: Public check
         run: node tools/public-check.ts ${PUBLIC_CHECK_BASE:+--base "$PUBLIC_CHECK_BASE"}
         env:
