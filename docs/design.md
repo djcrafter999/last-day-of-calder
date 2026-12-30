@@ -690,8 +690,7 @@ finale, journal and HUD) and **`schedule`** (routines). See
   the dialogue window.
 - J, or the Journal button under the clock, opens the journal; H, or the
   Guide button, the guide; B opens the board panel when within 3 tiles of
-  the Wakers' Board; L the quest log; O the sound window; Enter to chat;
-  Escape closes the window that opened last.
+  the Wakers' Board; L the quest log; O the sound window; Enter to chat.
 - `/plan <text>`, `/hour` (prints the time and the flood hour) are
   player commands from the `loop` module.
 - Every window fits the screen it is on, down to 320 x 568 upright and
