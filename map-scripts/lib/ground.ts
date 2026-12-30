@@ -4,11 +4,11 @@ import type { Ed } from './houses.ts';
 export type OutdoorTile = keyof typeof OUTDOORS;
 export const out = (name: OutdoorTile) => `outdoors/${OUTDOORS[name]}`;
 
-/** The same x, y and seed give the same number in [0, 1) on every run (as pixelkit's noise). */
+/** A number in [0, 1) that depends only on x, y and the seed: the same one as `noise` in art-scripts/lib/draw.mjs. */
 export const noise = (x: number, y: number, seed: number): number => {
-  let n = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263) ^ Math.imul(seed + 1, 1274126177);
-  n = Math.imul(n ^ (n >>> 13), 1103515245);
-  return ((n ^ (n >>> 16)) >>> 0) / 2 ** 32;
+  const mixed = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263) ^ Math.imul(seed + 1, 1274126177);
+  const stirred = Math.imul(mixed ^ (mixed >>> 13), 1103515245);
+  return ((stirred ^ (stirred >>> 16)) >>> 0) / 0x100000000;
 };
 
 /** The plain ground tiles `wear` looks for, as global IDs. */

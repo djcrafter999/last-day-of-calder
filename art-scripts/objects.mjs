@@ -17,7 +17,7 @@
  *   node art-scripts/objects.mjs   -> data/art-out/objects.png, modules/loop/icons.ts
  */
 import { writeFileSync } from 'node:fs';
-import { Canvas, noise } from './lib/pixelkit.mjs';
+import { Canvas, noise } from './lib/draw.mjs';
 import { SIGNS } from './signs.mjs';
 
 const F = 32;

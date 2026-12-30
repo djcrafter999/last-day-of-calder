@@ -4,8 +4,8 @@ Every piece of art, sound and music in `content/`, where it came from and
 its license. Add a line whenever you import something.
 
 Since M5 all of it is original and made in code in this repository: the
-art with `pixelkit` (the `pixel-art` skill of the flagstone-studio
-plugin), the sound and music with a small synthesizer. Nothing comes from
+art with a small drawing library (`art-scripts/lib/draw.mjs`), the sound
+and music with a small synthesizer. Nothing comes from
 an art or sound pack, so nothing here needs a third-party credit or
 license. It is the game's own work, under the same terms as the rest of
 this repository. How each script works is in
@@ -22,7 +22,6 @@ this repository. How each script works is in
 | People: the wakers, 16 townsfolk, two crowds in three colours each, the Drowned Clockmaker, Elias and Wren sitting | `sprites/<name>.png` | Original, drawn by `art-scripts/people.mjs` in this repository | the game's own |
 | Objects: the board, benches, Tide Bell, lamp, cart, seven memorial stones, Biscuit the cat | `sprites/objects.png` | Original, drawn by `art-scripts/objects.mjs` in this repository | the game's own |
 | Signs and panel icons | `modules/loop/icons.ts` (and carved on the stones) | Original, drawn as art rows in `art-scripts/signs.mjs` in this repository | the game's own |
-| `pixelkit` (the drawing toolkit, not art) | `art-scripts/lib/pixelkit.mjs` | Copied from the flagstone-studio plugin's `pixel-art` skill (djcrafter999/flagstone-studio) | that repository's terms |
 
 ## Sound and music
 

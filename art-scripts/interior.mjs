@@ -11,7 +11,7 @@
  */
 import { BLUE, BRASS, COBBLE, CREAM, GLASS, GREEN, HONEY, INK, OAK, PETALS, RED, SHADE, SLATE } from './lib/palette.mjs';
 import { namedSheet } from './lib/named-sheet.mjs';
-import { noise } from './lib/pixelkit.mjs';
+import { noise } from './lib/draw.mjs';
 
 const S = 16;
 const sheet = namedSheet('interior');
