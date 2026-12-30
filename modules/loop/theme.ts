@@ -14,6 +14,14 @@ export const PAPER_BG = '#f3ead6';
 export const BRASS = '#a88a4a';
 export const RED = '#9a2a1c';
 
+/** White letters on the login page's buttons: the engine's own blue and red are 3.1 and 3.6 to 1 under them. */
+export const LOGIN_BUTTON = '#3d5cc8';
+export const LOGIN_DANGER = '#b23434';
+const LOGIN_CSS = `
+.tw-ui-panel button:not(.tw-ui-link) { background: ${LOGIN_BUTTON}; }
+.tw-ui-panel button.tw-ui-danger { background: ${LOGIN_DANGER}; }
+`;
+
 /** For fingers, on the login page too. Text fields under 16px make Safari zoom the page in when they are tapped. */
 const TOUCH_CSS = `
 @media (pointer: coarse) {
@@ -81,13 +89,17 @@ export const THEME_CSS = `
 /* The chat: paper tabs over a dark ink wash, so its coloured lines stay readable. */
 .tw-chat { font: 13px/1.4 Georgia, serif !important; }
 .tw-chat-tabs button { background: #e4d3ab !important; color: #5a4a30 !important; border-color: ${BRASS} !important; font-family: Georgia, serif !important; }
-.tw-chat-tabs button.active { background: ${PAPER_BG} !important; color: ${INK} !important; }
-.tw-chat-log { background: rgba(38, 30, 22, 0.72) !important; border: 1px solid ${BRASS}; color: #f3ead6; }
+.tw-chat-tabs button.active { background: ${PAPER_BG} !important; color: ${INK} !important; font-weight: bold !important; text-decoration: underline; text-underline-offset: 3px; }
+.tw-chat-log { background: rgba(38, 30, 22, 0.88) !important; border: 1px solid ${BRASS}; color: #f3ead6; }
 .tw-chat-input { background: ${PAPER_BG} !important; color: ${INK} !important; border-color: ${BRASS} !important; font-family: Georgia, serif !important; }
+.tw-chat-input::placeholder { color: #5a4a30; opacity: 1; }
 .tw-status { font-family: Georgia, serif; }
 
 /* The quest tracker and log share the paper. */
 [data-panel^="quests"] { color: ${INK}; }
+/* The engine writes these colours for a dark window, on the elements themselves. On paper they were 1.2 to 1. */
+[data-panel="quests:log"] .tw-window-body div { color: ${INK} !important; }
+[data-panel="quests:log"] .tw-window-body button { background: #ebdfc2; color: ${INK}; border: 1px solid ${BRASS}; border-radius: 4px; padding: 3px 9px; font-size: 14px; cursor: pointer; }
 [data-panel="quests:log"] .tw-window-body { box-sizing: border-box; max-width: calc(100vw - 20px); max-height: calc(100dvh - 60px); overflow-y: auto; }
 
 /* Phones: the chat leaves room to see the town. */
@@ -128,7 +140,7 @@ export const fitPhone = () => {
     document.head.append(meta);
   }
   const style = document.createElement('style');
-  style.textContent = `${TOUCH_CSS}.tw-ui-panel { box-sizing: border-box; max-width: calc(100vw - 16px); max-height: 100dvh; overflow-y: auto; }
+  style.textContent = `${TOUCH_CSS}${LOGIN_CSS}.tw-ui-panel { box-sizing: border-box; max-width: calc(100vw - 16px); max-height: 100dvh; overflow-y: auto; }
 .tw-ui-row input { min-width: 0; }`;
   document.head.append(style);
 };

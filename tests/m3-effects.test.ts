@@ -4,6 +4,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { LightSource } from '@flagstone-engine/lighting/shared';
+import { MARK_LIGHT } from '../modules/loop/shared.ts';
 import { expect } from 'vitest';
 import { type Bot, choose, put, talkTo, whereIs } from './helpers.ts';
 
@@ -161,7 +162,7 @@ scenario('Two-player moments: each mark glows during its window, and not after',
   const town = world.instance('last-day-of-calder:calder')!;
   const lightsAt = (place: string) => {
     const p = world.server.modules.use('schedule').place(place)!;
-    return town.index.inArea(p.floor, p.x, p.y, p.x, p.y).filter((e) => town.entities.has(e, LightSource)).length;
+    return town.index.inArea(p.floor, p.x, p.y, p.x, p.y).filter((e) => town.entities.get(e, LightSource)?.color === MARK_LIGHT).length; // the client draws its ring by this colour
   };
   await skip(world, '15:59');
   await world.advance({ seconds: 2 });

@@ -233,6 +233,9 @@ export const BoardSent = defineEvent({
 /** The ending's white fade (R31): `white` fades the screen out, `clear` brings it back. */
 export const Fade = defineEvent({ name: 'loop:fade', schema: z.strictObject({ to: z.enum(['white', 'clear']) }), broadcast: false });
 
+/** The colour of the light on an open mark of a two-player moment. No other light has it: the client finds the marks by it. */
+export const MARK_LIGHT = '#9fd8ff';
+
 /** `loop:board {}`: open the board panel (within 3 tiles of the Wakers' Board). */
 export const BoardIntent = defineIntent({ name: 'loop:board', schema: z.strictObject({}) });
 /** `loop:take {secret}`: take a pinned secret to heart from the board (R36). */

@@ -271,13 +271,15 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#13](https://github.com/djcrafter999/flagstone-engine/issues/13) no walk-to for NPCs (gap 1): `schedule` plans walks itself, with a large `leash` (#81).
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
-- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86).
+- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86), also for the quest log, whose line colours are made for a dark window.
 - The quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
 - A lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
 
 Known engine problems with no stand-in here, checked on 1.4.0:
 
 - Local chat floats only the first 40 characters of a line over the speaker (chat 1.4.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
+- Names and speech over heads are darkened with the town, so from 20:00 they are nearly black (#139), and their size is fixed at 10 and 11 px (#140). No stand-in.
+- The client does not heed a player's reduced-motion setting for flickering lights, animated tiles and rising text (#141). No stand-in; what moves is mild.
 - The quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
 
 ## Engine gaps
