@@ -23,8 +23,9 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 - When a rule, map or system changes, update `docs/design.md` in the same
   commit. Ideas and bugs for later become issues, not notes.
 - Commits are small, one change each, with an imperative subject
-  (`maps: add the mill`). CI (`.github/workflows/ci.yml`) runs validate,
-  test and build on every pull request.
+  (`maps: add the mill`). CI (`.github/workflows/ci.yml`) runs the
+  public check, validate, test and build on every pull request, and
+  `privacy.yml` the shared privacy check.
 - Commit `package-lock.json`: CI installs from it with `npm ci`.
 
 ## Rules
@@ -38,6 +39,36 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   `npx flagstone art` imports into `content/` is committed. List every
   art, sound and music source with its license in `CREDITS.md`. A
   repository holding paid art stays private.
+
+## What stays out of this repository
+
+Everything here counts as public: files, pictures, commit messages and
+authors, branch names, pull requests, issues, comments and logs. Never put
+in any of them:
+
+- keys, tokens or passwords
+- the owner's name, email address, job, home, money or health (write "the
+  owner")
+- links to private pages, projects or sessions, or text from chats
+- names, links, issue numbers or code from private repositories, except
+  the plugin setting in `.claude/settings.json`
+- security problems that aren't public yet
+
+Commits use a GitHub no-reply address, as author and as committer: set it
+with `git config user.email` before the first commit.
+
+Two checks look for this on every pull request. `.github/privacy-check.mjs`
+is shared by several repositories: never change the copy.
+`tools/public-check.ts` adds what only this repository looks for.
+
+- Before every push: `node .github/privacy-check.mjs` and
+  `node tools/public-check.ts --base origin/main`. Before posting a pull
+  request, issue or comment, run both with `--text <file>`. A match is fixed,
+  not skipped. Loosening either check needs the owner's yes.
+- Rewrite the unpushed commit that holds a match, as an earlier commit is
+  public too, and don't describe the match in public.
+- Neither can read what a picture shows or tell code copied from elsewhere:
+  look for those yourself.
 
 ## Team rules
 
