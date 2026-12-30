@@ -58,7 +58,7 @@ with `git config user.email` before the first commit.
 
 Two checks look for this on every pull request. `.github/privacy-check.mjs`
 is shared by several repositories: never change the copy.
-`tools/public-check.ts` adds what only this repository looks for.
+`tools/public-check.ts` looks for the few things that one can miss.
 
 - Before every push: `node .github/privacy-check.mjs` and
   `node tools/public-check.ts --base origin/main`. Before posting a pull
