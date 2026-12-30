@@ -11,7 +11,7 @@
  * `tags`, and `frames` (animation: the tile names to show in turn, and `ms`).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { Canvas } from './pixelkit.mjs';
+import { Canvas } from './draw.mjs';
 
 const S = 16;
 

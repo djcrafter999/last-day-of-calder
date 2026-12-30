@@ -60,9 +60,8 @@ it out.
 - **When:** placeholder art and sounds from M1 to M4. M5 swaps
   everything.
 - **Made (M5):** issue #55 chose free packs, but M5 draws every tile,
-  sprite and icon in code with the flagstone-studio `pixel-art` skill
-  (`art-scripts/`) and synthesizes every sound and music cue
-  (`sound-scripts/`). No pack is used. How each script works is in
+  sprite and icon in code (`art-scripts/`) and synthesizes every sound and
+  music cue (`sound-scripts/`). No pack is used. How each script works is in
   [art-sources.md](art-sources.md); `CREDITS.md` lists every file.
 
 ## Asset list

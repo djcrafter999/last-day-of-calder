@@ -17,7 +17,7 @@
  * darker and greener with a pale foam edge).
  */
 import { COBBLE, EARTH, FLOOD, FOAM, GRASS_FLOWER, HONEY, LEAF, MOSS, OAK, RIVER, SAND, SLATE, STUBBLE } from './lib/palette.mjs';
-import { noise, tileSheet } from './lib/pixelkit.mjs';
+import { noise, tileSheet } from './lib/draw.mjs';
 
 const S = 16;
 const ground = (t, tones, seed, amount = 0.08) => t.speckle(tones[1], tones[0], tones[2], seed, amount);

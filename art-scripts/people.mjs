@@ -16,7 +16,7 @@
  * Import commands: docs/art-sources.md. Colours: docs/art-and-audio.md,
  * Character style (one strong colour each).
  */
-import { Canvas } from './lib/pixelkit.mjs';
+import { Canvas } from './lib/draw.mjs';
 
 const W = 16;
 const H = 24;

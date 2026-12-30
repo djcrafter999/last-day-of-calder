@@ -12,7 +12,7 @@
  */
 import { BLUE, BRASS, CREAM, GLASS, GREEN, HONEY, INK, OAK, PETALS, PLASTER, RED, SLATE, SLATE_MOSS, SLATE_WARM } from './lib/palette.mjs';
 import { namedSheet } from './lib/named-sheet.mjs';
-import { noise } from './lib/pixelkit.mjs';
+import { noise } from './lib/draw.mjs';
 
 const S = 16;
 const sheet = namedSheet('buildings');

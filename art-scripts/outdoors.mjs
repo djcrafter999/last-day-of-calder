@@ -14,7 +14,7 @@
  */
 import { BLUE, BRASS, COBBLE, CREAM, EARTH, FOAM, GLASS, GRASS_FLOWER, GREEN, HONEY, INK, LEAF, MOSS, OAK, PETALS, RED, RIVER, SHADE, STUBBLE } from './lib/palette.mjs';
 import { namedSheet } from './lib/named-sheet.mjs';
-import { noise } from './lib/pixelkit.mjs';
+import { noise } from './lib/draw.mjs';
 
 const S = 16;
 const sheet = namedSheet('outdoors');

@@ -3,15 +3,14 @@
 Every asset in [art-and-audio.md](art-and-audio.md) is made in code in
 this repository (M5, issues #56-#62). Issue #55 had chosen free packs;
 the art sites were out of reach of the build environment, and the game
-moved to drawing with the flagstone-studio `pixel-art` skill, so the
-packs were dropped (see `CREDITS.md`). The scripts are the source of the
-art and sound: re-running them gives the same files byte for byte.
+moved to drawing its art in code, so the packs were dropped (see
+`CREDITS.md`). The scripts are the source of the art and sound: re-running them gives the same files byte for byte.
 
-## Art: `art-scripts/` (pixelkit)
+## Art: `art-scripts/`
 
-`art-scripts/lib/pixelkit.mjs` is copied from the flagstone-studio
-plugin's `pixel-art` skill (the game builds without the plugin). Art is
-drawn on a 16 px grid per tile and saved at scale 2, so one drawn pixel
+`art-scripts/lib/draw.mjs` is the small drawing library the scripts share
+(a picture, repeatable noise, a tile sheet, PNG files). Art
+is drawn on a 16 px grid per tile and saved at scale 2, so one drawn pixel
 is 2 x 2 screen pixels. Each script names its palette at the top.
 
 | Script | Draws | Import |
