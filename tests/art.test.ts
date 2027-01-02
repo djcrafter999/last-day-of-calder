@@ -46,16 +46,18 @@ test('ui: text on the paper, slate and chat panels passes a contrast check', asy
   expect(contrast(RED, PAPER_BG)).toBeGreaterThan(4.5); // the speaker's name
   expect(contrast(INK, '#ebdfc2')).toBeGreaterThan(7); // dialogue choices
   expect(contrast('#e8e6df', '#2c3438')).toBeGreaterThan(7); // the board's chalk on slate
-  // The chat's ink wash (rgba(38,30,22,0.88)) over the brightest ground (paper-white light): still dark enough for each channel's colour (chat 1.4.0) and its errors.
+  // The chat's ink wash (rgba(38,30,22,0.88)) over the brightest ground (paper-white light): still dark enough for each channel's colour (chat 1.6.0) and its errors.
   const wash = (c: number, under: number) => Math.round(c * 0.88 + under * 0.12);
   const over = `#${[38, 30, 22].map((c) => wash(c, 255).toString(16).padStart(2, '0')).join('')}`;
   for (const line of ['#f3ead6', '#f2f2f2', '#ffd78a', '#e39bff', '#8ad4ff', '#ff8a80']) expect(contrast(line, over), line).toBeGreaterThan(4.5);
 });
 
 test('ui: the login buttons pass the same check under their white letters', async () => {
-  const { LOGIN_BUTTON, LOGIN_DANGER } = await import('../modules/loop/theme.ts');
-  expect(contrast('#ffffff', LOGIN_BUTTON)).toBeGreaterThan(4.5);
-  expect(contrast('#ffffff', LOGIN_DANGER)).toBeGreaterThan(4.5);
+  // The engine's own colours since 1.5.0, read from its stylesheet; the game sets none.
+  const { UI_STYLE } = await import('@flagstone-engine/ui');
+  const under = (rule: string) => UI_STYLE.split('\n').find((l) => l.startsWith(`${rule} {`))?.match(/background: var\(--tw-ui-\w+, (#[0-9a-f]{6})\)/)?.[1] ?? '#ffffff';
+  expect(contrast('#ffffff', under('.tw-ui-panel button'))).toBeGreaterThan(4.5);
+  expect(contrast('#ffffff', under('.tw-ui-panel button.tw-ui-danger'))).toBeGreaterThan(4.5);
 });
 
 test('ui: the quest log is ink on paper, whatever colours the engine gives its lines', async () => {

@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
-import { expect } from 'vitest';
+import { expect, test } from 'vitest';
 import { choices, talkTo } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -29,4 +30,9 @@ scenario("#107: a late second answer to Moll's bet is refused, so the wager is n
   const mill = choices(alice).findIndex((c) => c.includes('The mill.'));
   expect(await alice.intent('dialogue:choose', { choice: mill, turn: alice.self().get(OpenDialogue)?.turn })).toEqual({ ok: true });
   expect(lost()).toBe(1);
+});
+
+test('#124: the tracker lists Second Morning only on Calder Mere, where it can be walked', () => {
+  const quest = JSON.parse(readFileSync(new URL('../content/quests/second_morning.json', import.meta.url), 'utf8')) as { tracker?: unknown };
+  expect(quest.tracker).toEqual(['last-day-of-calder:calder_mere']);
 });

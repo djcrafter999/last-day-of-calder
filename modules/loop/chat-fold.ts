@@ -13,7 +13,8 @@ export const FOLD_CSS = `
 [data-panel="loop-chat-peek"], [data-panel="loop-chat-button"], .calder-chat-peek { display: none; }
 @media ${PHONE} {
   body:not([data-chat-open]) .tw-chat { display: none; }
-  .tw-dock-bottom-left { bottom: 8px; }
+  /* The engine leaves room for its status line, which a phone does not show (theme.ts). */
+  .tw-dock-bottom-left { bottom: 8px !important; }
   [data-panel="loop-chat-peek"], [data-panel="loop-chat-button"] { display: block; }
   body:not([data-chat-open]) .calder-chat-peek:not(:empty) {
     display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;
@@ -83,9 +84,9 @@ export const foldChat = (ctx: Pick<ClientContext<typeof loopModule>, 'panel' | '
       toggle.type = 'button';
       toggle.className = 'calder-chat-button';
       toggle.setAttribute('style', `${button}min-height:40px;`);
-      toggle.addEventListener('click', () => {
+      toggle.addEventListener('click', (e) => {
         setOpen(!isOpen());
-        toggle?.blur();
+        if (e.detail > 0) toggle?.blur(); // as the buttons under the clock (client.ts)
       });
       root.append(toggle);
       draw();

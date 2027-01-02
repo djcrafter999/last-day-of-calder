@@ -115,6 +115,78 @@ Other changes since the packet:
   | #16 | The inside of the dialogue and quest panels has inline styles only | #86 |
   | not public | The quest tracker shows every active quest | #124 |
 
+### v1.5.0 (tried 2026-12-30, never merged)
+
+- **The database changes once.** The server migrates it at its first start
+  on 1.5.0 (character IDs are never used again), and older versions then
+  refuse it: back up first (`npx flagstone db backup`). A save made on
+  1.4.0, with a finished Cycle and a second one under way, loads with
+  nothing lost or changed.
+- **Phones** (#127): the engine's page has the viewport tag, so `fitPhone`
+  no longer adds it.
+- **Speech over heads** (#120) wraps and is shown whole.
+- **Login page:** the engine's buttons are now dark enough for their white
+  letters (4.9 and 5.0 to 1) and its page is titled with the game's name,
+  so the game sets neither. `tests/art.test.ts` reads the engine's colours.
+- **Enter** after a mouse click on a button belongs to the game again, and
+  presses the button for a player who went to it with Tab. The game's
+  buttons now give up the focus only after a click: kept, it drew a ring
+  around the button as soon as the player walked on with the keys.
+- **Windows** now end inside the page and scroll. The engine leaves 64 px
+  free around the centre ones, and as the theme lays two windows over each
+  other on small screens (a grid), ours ran up to 25 px off the bottom
+  there. The theme now gives them the whole height, as before. It also
+  keeps the Chat button at the bottom of a phone, where the engine would
+  leave room for its hidden status line.
+- **Escape** closes the window that opened last. The game binds nothing to
+  it and closes no window on it itself.
+- **A planned restart** of the server no longer puts players out: checked in
+  the browser, the clock, the darkening and the windows are there once, and
+  walking works.
+- Looked at, nothing to do here: default `mana` and bonuses to maximum
+  health (no stats, no combat); the order of effect layers (the game's one
+  layer draws only lines); sounds at an entity out of view (every
+  positional sound names a tile); NPCs that trade places (townsfolk walk by
+  `schedule`); the restore steps (the README has had the right order since
+  #144); `minTiles` (the zoom stays as it was). A HUD element with a class
+  of its own is not kept clear of by the engine; the game has none.
+- **The gaps still open**, checked against the installed 1.5.0 packages:
+  this game's #81, #84, #85, #86 and #89 are as the 1.4.0 table above says,
+  and #108, #124, #128, #139, #140, #141 and the rest of #127 are as listed
+  below.
+
+### v1.6.0 (upgraded 2027-01-02)
+
+- The game went from 1.4.0 straight to 1.6.0; 1.5.0 was never merged. No
+  second database change: a 1.4.0 save loads with nothing lost or changed.
+- **The quest tracker** (#124): Second Morning names Calder Mere under
+  `tracker` in its content file, so the style rules that hid it are gone.
+- **Windows by touch** (#128): the engine's row of window buttons is off
+  (`windowButtons: 'never'`). It repeated the game's own Journal and Guide
+  buttons and pushed the clock down 42 px on a phone. In its place touch
+  screens get a Quests and a Sound button beside those two, which open the
+  engine's windows with `ctx.openPanel`.
+- **Phones** (#127): the engine makes a window's x 44 px, login fields 16 px
+  and the login page no wider than the screen, so the game no longer does.
+  One thing is left, gap 8.
+- **Less motion** (#141): lights, animated tiles and rising text stand still
+  for a player whose system asks for it. The game has no particles to mark
+  `essential`, and its own fades are slow and stay.
+- **Keyboard focus:** a window that opens takes it and gives it back. Checked
+  for the journal, board, guide, quest log and sound window: walking goes
+  on, Escape closes them, and a journal tab keeps the focus when the
+  journal is redrawn (`data-tab`). On small screens, where windows lie over
+  each other, the one with the focus is on top, so Escape closes the one
+  the player sees.
+- **Keys 1 to 9** answer in a dialogue. The game binds no number.
+- **Darkness and size of names** (#139, #140): `mapText` can now draw names
+  above the dark and larger. Not used yet, as it changes the look.
+- Looked at, nothing to do here: TW1080 (no stats, no warnings), `teleport`
+  (no script uses it, only tests and tools), `uiTextScale`, `ws` 8.23.4.
+- **Still open**, checked against the installed 1.6.0 packages: #81, #84,
+  #85, #86 and #89, as the 1.4.0 table above says, #108, and what is left
+  of #127.
+
 ## Modules
 
 The game lists its modules one by one; it does not use `kit-rpg`,
@@ -255,13 +327,13 @@ engine issue, so the game's own issue is the one to follow:
 | Game issue | State |
 | --- | --- |
 | #108 lamps light the roof above them | open |
-| #120 speech cut at 40 characters | open |
-| #124 a quest cannot be left out of the tracker | open |
-| #127 the page on phones | the viewport tag is fixed after 1.4.0, not released yet; the rest is open |
-| #128 windows that open only with a key | open |
-| #139 names go dark at night | open |
-| #140 names have one small size | open |
-| #141 no reduced motion | open |
+| #120 speech cut at 40 characters | fixed in 1.5.0 |
+| #124 a quest cannot be left out of the tracker | fixed in 1.6.0 |
+| #127 the page on phones | fixed in 1.5.0 and 1.6.0, but for the character page (gap 8) |
+| #128 windows that open only with a key | fixed in 1.6.0 |
+| #139 names go dark at night | 1.6.0 has a setting; not used yet |
+| #140 names have one small size | 1.6.0 has a setting; not used yet |
+| #141 no reduced motion | fixed in 1.6.0 |
 
 One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
 
@@ -270,15 +342,11 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#14](https://github.com/djcrafter999/flagstone-engine/issues/14) no dialogue placeholders: the morning news is a chat line from the `news` action (#84).
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86), also for the quest log, whose line colours are made for a dark window.
-- The quests module cannot leave a quest out of its tracker, so `EPILOGUE_CSS` in `modules/loop/theme.ts` hides Second Morning there away from Calder Mere (#124).
 - A lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
 
-Known engine problems with no stand-in here, checked on 1.4.0:
+What 1.6.0 can do and the game does not use yet:
 
-- Local chat floats only the first 40 characters of a line over the speaker (chat 1.4.0), so the ending's lines stop short there. The chat window has them whole. No stand-in (#120).
-- Names and speech over heads are darkened with the town, so from 20:00 they are nearly black (#139), and their size is fixed at 10 and 11 px (#140). No stand-in.
-- The client does not heed a player's reduced-motion setting for flickering lights, animated tiles and rising text (#141). No stand-in; what moves is mild.
-- The quest log (L) and the sound window (O) open only with a key, so a phone cannot open them (#128). No stand-in.
+- Names and speech over heads are darkened with the town, so from 20:00 they are nearly black (#139), and they are 10 and 11 px high (#140). `mapText` can change both.
 
 ## Engine gaps
 
@@ -362,11 +430,11 @@ Known engine problems with no stand-in here, checked on 1.4.0:
 - **Engine issue draft:** only if the check fails: "dialogue: allow
   several players to talk to one NPC at once."
 
-### 8. No viewport tag on the page
+### 8. The character page does not fit a small phone
 
-- **Needed for:** playing on a phone. Without the tag a phone lays the
-  page out 980 px wide and shrinks it, so 14 px text looks 5.6 px high.
-- **Stand-in in the game:** `fitPhone` in `modules/loop/theme.ts` adds the
-  tag as the client loads, with sizes for fingers on the login page.
-- **Game issue:** #127. Checked up to 1.4.0: no fix there. The tag is
-  fixed after it, not released yet.
+- **Needed for:** playing on a phone. The field for a new character's name
+  does not shrink, so on a page under 380 px wide "Create" runs off it.
+  Checked on 1.6.0, in a new game too.
+- **Stand-in in the game:** the rule for `.tw-ui-row input` in `fitLogin`
+  (`modules/loop/theme.ts`), there since #127.
+- **Game issue:** #127. Everything else in it is fixed in 1.5.0 and 1.6.0.

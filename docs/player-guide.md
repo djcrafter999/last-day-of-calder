@@ -81,9 +81,13 @@ comes. What happens next is for you to find out.
 | --- | --- |
 | Arrows or WASD, or click | Walk |
 | E, or click someone | Talk |
+| 1 to 9, or click | Answer |
 | J | Journal (T turns the page) |
 | B | The Wakers' Board, near it |
 | H, or the Guide button | This guide |
+| L, or the Quests button on a phone | Quest log |
+| O, or the Sound button on a phone | Sound |
+| Esc | Close the window that opened last |
 | Enter, or the Chat button on a phone | Chat |
 | / | A command (`/help` lists them) |
 
