@@ -179,8 +179,12 @@ Other changes since the packet:
   each other, the one with the focus is on top, so Escape closes the one
   the player sees.
 - **Keys 1 to 9** answer in a dialogue. The game binds no number.
-- **Darkness and size of names** (#139, #140): `mapText` can now draw names
-  above the dark and larger. Not used yet, as it changes the look.
+- **Darkness and size of names** (#139, #140): `mapText` in
+  `flagstone.config.ts` draws names and speech above the dark, names at 12 px
+  (they were 10) and speech at 14 (it was 11). Names of 14 px were tried and
+  cover each other more where people stand side by side, as in the Pike.
+  `aboveDark: 'all'` shows every name, not only the player's own: nobody in
+  Calder hides in the dark. Names under a roof stay hidden.
 - Looked at, nothing to do here: TW1080 (no stats, no warnings), `teleport`
   (no script uses it, only tests and tools), `uiTextScale`, `ws` 8.23.4.
 - **Still open**, checked against the installed 1.6.0 packages: #81, #84,
@@ -331,8 +335,8 @@ engine issue, so the game's own issue is the one to follow:
 | #124 a quest cannot be left out of the tracker | fixed in 1.6.0 |
 | #127 the page on phones | fixed in 1.5.0 and 1.6.0, but for the character page (gap 8) |
 | #128 windows that open only with a key | fixed in 1.6.0 |
-| #139 names go dark at night | 1.6.0 has a setting; not used yet |
-| #140 names have one small size | 1.6.0 has a setting; not used yet |
+| #139 names go dark at night | fixed in 1.6.0 (`mapText`) |
+| #140 names have one small size | fixed in 1.6.0 (`mapText`) |
 | #141 no reduced motion | fixed in 1.6.0 |
 
 One line per open issue on djcrafter999/flagstone-engine, with what in the game waits on it and its game issue.
@@ -343,10 +347,6 @@ One line per open issue on djcrafter999/flagstone-engine, with what in the game 
 - [#15](https://github.com/djcrafter999/flagstone-engine/issues/15) no per-entity sprite tint: the crowds' colours are separate sprites that `scripts/crowd.ts` hands out, and the player colour variants wait on it (#85).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) module panels have no class names: `theme.ts` uses `!important` and inline-style selectors (#86), also for the quest log, whose line colours are made for a dark window.
 - A lamp indoors lights the outside of the roof above it, seen from the street at dusk (#108). No stand-in.
-
-What 1.6.0 can do and the game does not use yet:
-
-- Names and speech over heads are darkened with the town, so from 20:00 they are nearly black (#139), and they are 10 and 11 px high (#140). `mapText` can change both.
 
 ## Engine gaps
 

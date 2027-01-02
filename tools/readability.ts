@@ -7,7 +7,7 @@
  *   node tools/readability.ts [--url http://127.0.0.1:5199] [--out data/captures/readability] [--only 390x664] [--browser <chromium>]
  *
  * Names and speech over heads are drawn by the engine on the canvas and are not
- * covered here. It moves the clock on and its own characters about with admin commands.
+ * covered here: `mapText` in flagstone.config.ts sets them (tests/engine.test.ts). It moves the clock on and its own characters about with admin commands.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
