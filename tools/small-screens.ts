@@ -168,6 +168,7 @@ const play = async (browser: Browser, size: Size, who: string, row: number) => {
     ['09-journal', 'KeyJ', 'loop-journal'],
     ['10-guide', 'KeyH', 'loop-guide'],
     ['11-questlog', 'KeyL', 'quests:log'],
+    ['11-sound', 'KeyO', 'audio:settings'],
   ] as const) {
     await step(n, async () => {
       const button = page.locator(`[data-opens="${panel}"]`);

@@ -2,6 +2,7 @@
   "name": "Second Morning",
   "description": "Calder Mere, the morning after. The stones along the shore have something to say.",
   "repeatable": false,
+  "tracker": ["last-day-of-calder:calder_mere"],
   "stages": [
     {
       "text": "Hear the seven stones.",

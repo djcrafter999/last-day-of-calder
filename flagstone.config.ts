@@ -21,6 +21,8 @@ export default defineGame({
   startPosition: { x: 52, y: 52 },
   // A 1536x730 laptop window shows 48 tiles across: a smaller radius leaves black strips and people popping in at the edges.
   viewRadius: 26,
+  // The game's own buttons under the clock open the same windows (modules/loop/client.ts).
+  windowButtons: 'never',
   player: { sprite: 'last-day-of-calder:character', speedMs: 250 },
   modules: [
     // Seven engine modules, listed one by one (docs/engine-notes.md, Modules).

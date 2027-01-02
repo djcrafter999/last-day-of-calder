@@ -109,10 +109,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     music = want;
     audio?.loop('loop-music', want);
   };
-  ctx.onMapEnter(() => {
-    setMusic();
-    document.body.dataset.calderMap = ctx.map()?.id ?? ''; // theme.ts asks which map this is
-  });
+  ctx.onMapEnter(setMusic);
   ctx.onAnyEvent((name, data) => {
     // The ending scene plays its own music once (R31): the phase music makes way for it.
     if (name === 'audio:play' && String((data as { id?: unknown }).id).endsWith(':music_ending')) {
@@ -146,7 +143,7 @@ export const loop = defineClient(loopModule, (ctx) => {
     hud: true,
     position: 'top-left',
     mount: (root) => {
-      const box = el('div', `${PAPER}display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;margin:6px;`);
+      const box = el('div', `${PAPER}display:flex;width:fit-content;align-items:center;gap:8px;padding:4px 10px 4px 4px;margin:6px;`);
       clockCanvas = el('canvas') as HTMLCanvasElement;
       clockCanvas.width = 56;
       clockCanvas.height = 56;
@@ -266,6 +263,7 @@ export const loop = defineClient(loopModule, (ctx) => {
       ['town', 'The Town'],
     ] as const) {
       const b = el('button', `${PAPER}padding:2px 8px;cursor:pointer;min-height:32px;${tab === id ? 'font-weight:bold;' : 'opacity:0.7;'}`, label);
+      b.dataset.tab = id; // so the engine keeps the keyboard focus on it in the redrawn journal
       b.addEventListener('click', () => {
         tab = id;
         drawJournal();
@@ -352,6 +350,7 @@ export const loop = defineClient(loopModule, (ctx) => {
         row.append(el('span', '', `${p.text} (${where(p)}; ${p.by}, loop ${p.loop})`));
         if ((known.get(p.secret) ?? 0) === 0) {
           const take = el('button', 'cursor:pointer;font:12px Georgia,serif;background:transparent;color:#e8d080;border:1px dashed #e8d080;border-radius:3px;padding:5px 7px;white-space:nowrap;', 'Take it to heart');
+          take.dataset.secret = p.secret;
           take.addEventListener('click', () => void ctx.send(TakeIntent, { secret: p.secret }));
           row.append(take);
         }
@@ -401,14 +400,16 @@ export const loop = defineClient(loopModule, (ctx) => {
     },
   });
 
-  // Buttons for the journal and the guide under the clock: a phone has no J or H.
+  // Buttons for the journal and the guide under the clock, and on touch screens for the quest log and the sound: a phone has no J, H, L or O.
+  // They stand in the place of the engine's own row (windowButtons in flagstone.config.ts).
   ctx.panel({
     id: 'loop-buttons',
     title: 'Journal and guide',
     hud: true,
     position: 'top-left',
     mount: (root) => {
-      const row = el('div', 'display:flex;gap:6px;margin:0 6px;');
+      // Two on a line: a longer row covers the tiles beside the player on a small phone held sideways.
+      const row = el('div', 'display:flex;flex-wrap:wrap;gap:6px;margin:0 6px;max-width:160px;');
       for (const [id, label, panel] of [
         ['loop-journal', 'Journal', journalPanel],
         ['loop-guide', 'Guide', guidePanel],
@@ -420,6 +421,20 @@ export const loop = defineClient(loopModule, (ctx) => {
           for (const other of [journalPanel, guidePanel]) if (other !== panel) other.close();
           panel.toggle();
           if (e.detail > 0) b.blur(); // clicked: no focus ring on it while the player walks on with the keys
+        });
+        row.append(b);
+      }
+      for (const [id, label] of [
+        ['quests:log', 'Quests'],
+        ['audio:settings', 'Sound'],
+      ] as const) {
+        const b = el('button', `${PAPER}padding:4px 10px;min-height:32px;font-size:14px;cursor:pointer;`, label);
+        b.className = 'calder-touch-only';
+        b.dataset.opens = id;
+        b.addEventListener('click', (e) => {
+          for (const other of [journalPanel, guidePanel]) other.close();
+          ctx.openPanel(id);
+          if (e.detail > 0) b.blur();
         });
         row.append(b);
       }
