@@ -23,6 +23,9 @@ export default defineGame({
   viewRadius: 26,
   // The game's own buttons under the clock open the same windows (modules/loop/client.ts).
   windowButtons: 'never',
+  // Names and speech over heads stay light after dark, when players look for people to warn (#139). Names are
+  // 12 px, the least the game uses anywhere: larger ones cover each other where people stand close (#140).
+  mapText: { names: 12, floating: 14, aboveDark: 'all' },
   player: { sprite: 'last-day-of-calder:character', speedMs: 250 },
   modules: [
     // Seven engine modules, listed one by one (docs/engine-notes.md, Modules).

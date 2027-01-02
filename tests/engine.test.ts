@@ -5,6 +5,7 @@ import type {} from '@flagstone-engine/flags/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect, test } from 'vitest';
+import config from '../flagstone.config.ts';
 import { choices, talkTo } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -35,4 +36,10 @@ scenario("#107: a late second answer to Moll's bet is refused, so the wager is n
 test('#124: the tracker lists Second Morning only on Calder Mere, where it can be walked', () => {
   const quest = JSON.parse(readFileSync(new URL('../content/quests/second_morning.json', import.meta.url), 'utf8')) as { tracker?: unknown };
   expect(quest.tracker).toEqual(['last-day-of-calder:calder_mere']);
+});
+
+test('#139, #140: names and speech over heads are at least 12 px and stay light in the dark', () => {
+  expect(config.mapText?.aboveDark).toBe('all');
+  expect(config.mapText?.names).toBeGreaterThanOrEqual(12);
+  expect(config.mapText?.floating).toBeGreaterThanOrEqual(12);
 });
